@@ -1,0 +1,7 @@
+{
+ "perfil": "",
+ "explicacao": "Controle dos posts do perfil indicado (opcional). Cada post aparece uma vez só. status: fila, publicado, ja-no-app, sem-artigo, nao-achado.",
+ "ultimoLoteAntigos": null,
+ "ultimaVerificacao": null,
+ "posts": []
+}

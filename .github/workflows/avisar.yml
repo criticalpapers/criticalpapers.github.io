@@ -1,0 +1,40 @@
+name: Avisar edição nova
+
+on:
+  push:
+    branches: [main]
+    paths: ['edicoes/index.json']
+  workflow_dispatch:
+    inputs:
+      mensagem:
+        description: 'Mensagem livre para todos os aparelhos (vazio = avisar a edição mais nova)'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save web-push@3
+      - name: Enviar notificações
+        env:
+          VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
+          MENSAGEM: ${{ github.event.inputs.mensagem }}
+        run: |
+          if [ -n "$MENSAGEM" ]; then node scripts/avisar.mjs mensagem "$MENSAGEM"; else node scripts/avisar.mjs edicao; fi
+      - name: Guardar o registro do aviso
+        run: |
+          git config user.name "leitura-cientifica[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add avisos/
+          git diff --cached --quiet || (git commit -m "Avisos: registro do envio" && git pull --rebase && git push)

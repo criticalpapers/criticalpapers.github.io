@@ -1,0 +1,13 @@
+{
+  "nome": "Leitura Científica",
+  "marca": "SEU NOME",
+  "dono": "SEU NOME",
+  "repo": "SEU-USUARIO/artigos",
+  "site": "https://SEU-USUARIO.github.io/artigos/",
+  "email": "seu-email@exemplo.com",
+  "vapidPublica": "",
+  "indicados": {
+    "nome": "um especialista",
+    "curto": "Indicados"
+  }
+}

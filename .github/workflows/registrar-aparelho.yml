@@ -1,0 +1,46 @@
+name: Registrar aparelho para os avisos
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  registrar:
+    # Só aceita pedidos do dono ou de membros da organização
+    if: startsWith(github.event.issue.title, 'Aparelho') && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save web-push@3
+      - name: Guardar a inscrição
+        id: reg
+        env:
+          CORPO: ${{ github.event.issue.body }}
+        run: node scripts/registrar.mjs
+      - name: Salvar no repositório
+        run: |
+          git config user.name "leitura-cientifica[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add avisos/aparelhos.json
+          git diff --cached --quiet || (git commit -m "Avisos: aparelho ${{ steps.reg.outputs.id }} registrado" && git pull --rebase && git push)
+      - name: Notificação de teste
+        env:
+          VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
+        run: node scripts/avisar.mjs teste ${{ steps.reg.outputs.id }}
+      - name: Fechar o pedido
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "✓ Aparelho registrado (${{ steps.reg.outputs.nome }}). A notificação de teste foi enviada."
+          gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }}
