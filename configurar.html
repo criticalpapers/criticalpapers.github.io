@@ -31,16 +31,16 @@ ol{padding-left:20px;margin:8px 0 0;color:var(--ink2);font-size:15px}li{margin:5
 </head>
 <body>
 <div class="wrap">
-  <h1>Configurar a <span>Leitura Científica</span></h1>
+  <h1>Configurar <span>Critical Papers</span></h1>
   <p class="sub">Preencha uma vez. Esta página gera as chaves dos avisos no seu próprio navegador: nada é enviado para lugar nenhum.</p>
 
   <div id="ja" class="aviso" style="display:none;margin-bottom:16px">Este app já tem uma chave de avisos no config.json. Se gerar outra, todos os aparelhos precisam ativar os avisos de novo.</div>
 
   <section class="box">
     <h2><span class="n">1</span>Seus dados</h2>
-    <label>Nome do app<input id="nome" value="Leitura Científica"></label>
+    <label>Nome do app<input id="nome" value="Critical Papers"></label>
     <label>Seu nome ou marca<small>Aparece no topo da tela inicial.</small><input id="marca" placeholder="Ex.: João Silva"></label>
-    <label>Quem libera os avisos dos amigos<small>Aparece no pedido que os amigos mandam pelo WhatsApp.</small><input id="dono" placeholder="Ex.: João"></label>
+    <label>Nome do responsável<small>Opcional; identifica o responsável pelo app.</small><input id="dono" placeholder="Ex.: João"></label>
     <label>Seu usuário no GitHub<input id="usuario" placeholder="Ex.: joaosilva" autocapitalize="off"></label>
     <label>Nome do repositório<input id="repo" value="artigos" autocapitalize="off"></label>
     <label>Seu e-mail<small>Exigido pelo padrão das notificações. Não aparece no app.</small><input id="email" type="email" placeholder="voce@exemplo.com" autocapitalize="off"></label>
@@ -64,7 +64,7 @@ ol{padding-left:20px;margin:8px 0 0;color:var(--ink2);font-size:15px}li{margin:5
     </section>
     <section class="box">
       <h2><span class="n">4</span>Pronto</h2>
-      <ol><li>Espere 1 ou 2 minutos e abra o app: <a id="linkApp" target="_blank" rel="noopener"></a></li><li>No celular, coloque o app na tela inicial e vá em <b>Avisos → Ativar avisos</b>.</li></ol>
+      <ol><li>Espere 1 ou 2 minutos e abra o app: <a id="linkApp" target="_blank" rel="noopener"></a></li><li>No iPhone, coloque o app na tela inicial e vá em <b>Avisos → Ativar avisos</b>. Siga os passos para guardar a inscrição como segredo PUSH_IPHONE.</li></ol>
     </section>
   </div>
 </div>

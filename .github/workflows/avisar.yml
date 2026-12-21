@@ -6,8 +6,13 @@ on:
     paths: ['edicoes/index.json']
   workflow_dispatch:
     inputs:
+      teste:
+        description: 'Enviar notificação de teste ao iPhone'
+        type: boolean
+        default: true
       mensagem:
-        description: 'Mensagem livre para todos os aparelhos (vazio = avisar a edição mais nova)'
+        description: 'Mensagem livre (opcional; desmarque teste)'
+        type: string
         required: false
 
 permissions:
@@ -19,22 +24,33 @@ concurrency:
 
 jobs:
   avisar:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install --no-save web-push@3
-      - name: Enviar notificações
+      - run: npm install --no-save --ignore-scripts web-push@3.6.7
+      - name: Enviar notificação privada
         env:
           VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
-          MENSAGEM: ${{ github.event.inputs.mensagem }}
+          PUSH_IPHONE: ${{ secrets.PUSH_IPHONE }}
+          TESTE: ${{ inputs.teste }}
+          MENSAGEM: ${{ inputs.mensagem }}
         run: |
-          if [ -n "$MENSAGEM" ]; then node scripts/avisar.mjs mensagem "$MENSAGEM"; else node scripts/avisar.mjs edicao; fi
-      - name: Guardar o registro do aviso
+          if [ "$TESTE" = "true" ]; then
+            node scripts/avisar.mjs teste
+          elif [ -n "$MENSAGEM" ]; then
+            node scripts/avisar.mjs mensagem "$MENSAGEM"
+          else
+            node scripts/avisar.mjs edicao
+          fi
+      - name: Guardar somente datas de envio
         run: |
-          git config user.name "leitura-cientifica[bot]"
+          git config user.name "critical-papers[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add avisos/
+          for f in avisos/ultimo-aviso.txt avisos/ultimo-aviso-menno.txt; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           git diff --cached --quiet || (git commit -m "Avisos: registro do envio" && git pull --rebase && git push)

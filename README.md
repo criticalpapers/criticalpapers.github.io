@@ -1,4 +1,4 @@
-# Leitura Científica
+# Critical Papers
 
 App (PWA) com 3 artigos científicos por semana, prioritariamente sobre terapia intensiva e medicina de emergência, incluindo clínica médica e fisiopatologia e medicina baseada em evidências, explicados em português, com questões avançadas de raciocínio clínico e notificação no celular.
 
@@ -11,14 +11,16 @@ Os dados de quem usa o app (nome, repositório, chave pública dos avisos) ficam
 - Cada artigo tem: ficha de qualidade, números principais, o artigo explicado em português seção por seção, limitações, aplicação prática, glossário e perguntas para refletir.
 - Marcar como lido, dar estrelas e escrever anotações próprias. Tudo fica guardado no aparelho de cada pessoa, com backup em arquivo (aba Avisos → Backup). Amigos que usam o mesmo app não veem as marcações uns dos outros.
 - Aba **Questões**: questões no estilo de prova de faculdade, com gabarito comentado.
-- Notificação no celular quando sai uma edição nova.
+- Seção **Fora da curva**: comentário original por edição, em medicina intensiva, com provocação clínica, fisiopatologia, evidência, aplicação, limites e referências.
+- Notificação privada no iPhone quando sai uma edição nova.
 
 ## Como as edições entram
 Uma tarefa agendada de IA roda todo sábado de manhã (prompt em `PROMPT-2-EDICAO-SEMANAL.md`, no kit):
 1. escolhe 3 artigos no PubMed com critérios de qualidade;
 2. cria `edicoes/AAAA-MM-DD.json` (mesmo formato do modelo e das edições anteriores);
 3. roda `python3 scripts/gerar-indice.py` (atualiza `edicoes/index.json` e confere os campos e as questões);
-4. faz o commit e o push. O push em `edicoes/index.json` dispara o workflow **Avisar edição nova**.
+4. publica a análise editorial em `comentarios/AAAA-MM-DD.json` e atualiza `comentarios/index.json` (sem mudar o formato ou o validador de edições);
+5. faz o commit e o push. O push em `edicoes/index.json` dispara o workflow **Avisar edição nova**.
 
 Sem tarefa agendada, dá para fazer o mesmo à mão: pedir a edição à IA, subir o arquivo em `edicoes/`, rodar o `gerar-indice.py` (ou pedir à IA o `index.json` atualizado) e subir os dois. O aviso sai sozinho.
 
@@ -36,10 +38,14 @@ O app pode ter uma seção **📌 Indicados por…** com os estudos que um espec
 - O nome que aparece no app vem de `indicados` em `config.json`.
 - A seção só aparece quando existe pelo menos um lote.
 
-## Notificações (Web Push)
-- Chave pública: `vapidPublica` em `config.json`.
-- Chave privada: segredo do repositório **`VAPID_PRIVADA`** (Settings → Secrets and variables → Actions).
-- Cada aparelho se registra pelo app (aba Avisos → Ativar avisos). O dono registra direto pelo GitHub. Amigos mandam um pedido pelo WhatsApp com um link pronto, e o dono só toca em **Create**. O workflow **Registrar aparelho** guarda a inscrição em `avisos/aparelhos.json` e manda uma notificação de teste. Só aceita pedidos do dono ou de colaboradores do repositório.
-- Inscrições expiradas são removidas sozinhas no próximo envio.
-- Para mandar uma mensagem manual: Actions → Avisar edição nova → Run workflow.
-- No iPhone, o app precisa estar na tela inicial (Safari → Compartilhar → Adicionar à Tela de Início).
+## Fora da curva
+Cada edição tem um comentário independente e original, inspirado na abordagem crítica do EMCrit/PulmCrit (Josh Farkas), nunca atribuído ao autor. Em `comentarios/AAAA-MM-DD.json`, mantenha o esquema da edição anterior: id, titulo, resumo, minutos, abertura, pontos (titulo, artigo, provocacao, fisiologia, evidencia, beiraLeito, limite), fechamento e referencias (titulo, url). Acrescente a entrada id, titulo, resumo, minutos a `comentarios/index.json` em ordem decrescente de data. Não trate uma extrapolação fisiológica como resultado comprovado. Links HTTPS e referências primárias verificáveis. O comentário não modifica os arquivos em `edicoes/` nem o validador.
+
+## Notificações privadas (Web Push)
+- Chave pública: `vapidPublica` em `config.json`. Chave privada: segredo **VAPID_PRIVADA** em Settings → Secrets and variables → Actions. Não gere outras chaves se as atuais funcionam.
+- No iPhone, abra pelo Safari, toque em Compartilhar → Adicionar à Tela de Início e abra o ícone instalado. Na aba Avisos → Ativar avisos → Permitir.
+- Toque em Copiar inscrição privada, abra Novo segredo no GitHub e crie **PUSH_IPHONE** com o conteúdo copiado no campo Secret (não em config.json, issues, variáveis, mensagens ou arquivos). Se já existir, atualize o segredo.
+- Para testar, abra Actions → Avisar edição nova → Run workflow (main), deixe o teste marcado e execute. Confirme no app apenas depois de receber a notificação. Não há consulta pública à inscrição.
+- O workflow só usa a inscrição privada na branch main. Guarda exclusivamente datas de envio no repositório, não escreve endpoints ou chaves nos logs. A publicação não depende de o aparelho estar cadastrado.
+- Um iPhone por vez. Se trocar de aparelho, reative e atualize PUSH_IPHONE. Se a inscrição expirar, o workflow indica que é preciso atualizar o segredo. Para desligar, desative no app e remova PUSH_IPHONE no GitHub.
+- Para mandar uma mensagem manual: Actions → Avisar edição nova → Run workflow, desmarque teste, preencha a mensagem e execute. Não coloque dados pessoais na mensagem.

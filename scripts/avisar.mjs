@@ -1,63 +1,55 @@
-// Envia a notificação para todos os aparelhos registrados em avisos/aparelhos.json.
-// Uso (no GitHub Actions):
-//   node scripts/avisar.mjs edicao            -> avisa a edição mais nova e o lote mais novo de indicados, se ainda não avisou
-//   node scripts/avisar.mjs teste <id>        -> notificação de teste só para um aparelho
-//   node scripts/avisar.mjs mensagem "texto"  -> mensagem livre para todos
-// Precisa do segredo VAPID_PRIVADA no repositório.
+// A inscrição é lida unicamente de GitHub Actions Secret PUSH_IPHONE.
+// Nunca registre o endpoint, as chaves da inscrição, o corpo do erro ou a chave VAPID.
 import fs from 'node:fs';
 import webpush from 'web-push';
 
-// Dados do app em config.json (preenchido pela página configurar.html)
+const [modo, arg] = process.argv.slice(2);
 const CFG = JSON.parse(fs.readFileSync('config.json', 'utf8'));
 const PUBLICA = CFG.vapidPublica;
 const PRIVADA = process.env.VAPID_PRIVADA;
+const INSCRICAO = process.env.PUSH_IPHONE;
 const SITE = CFG.site || `https://${CFG.repo.split('/')[0].toLowerCase()}.github.io/${CFG.repo.split('/')[1]}/`;
-const NOME = CFG.nome || 'Leitura Científica';
+const NOME = CFG.nome || 'Critical Papers';
 const INDICADOS = (CFG.indicados && CFG.indicados.nome) || 'Indicados';
-if (!PRIVADA || !PUBLICA) { console.log('Falta a chave pública em config.json ou o segredo VAPID_PRIVADA. Nenhum aviso enviado.'); process.exit(0); }
-webpush.setVapidDetails('mailto:' + (CFG.email || 'avisos@example.com'), PUBLICA, PRIVADA);
+const falhar = msg => { console.error(msg); process.exit(1); };
+if (!PUBLICA || !PRIVADA || !INSCRICAO) {
+  console.log('Falta a configuração privada de notificações. Nenhuma inscrição foi acessada ou enviada.');
+  process.exit(modo === 'edicao' ? 0 : 1);
+}
+let sub;
+try {
+  sub = JSON.parse(INSCRICAO);
+  const url = new URL(sub.endpoint);
+  const host = url.hostname;
+  if (url.protocol !== 'https:' || url.username || url.password || url.port || !(host === 'push.apple.com' || host.endsWith('.push.apple.com')) || !sub.keys || !/^[A-Za-z0-9_-]+$/.test(sub.keys.p256dh) || !/^[A-Za-z0-9_-]+$/.test(sub.keys.auth)) throw new Error('invalid');
+  if (Buffer.from(sub.keys.p256dh, 'base64url').length !== 65 || Buffer.from(sub.keys.auth, 'base64url').length !== 16) throw new Error('invalid');
+  webpush.setVapidDetails('mailto:' + (CFG.email || 'avisos@example.com'), PUBLICA, PRIVADA);
+} catch { falhar('Inscrição do iPhone ou configuração VAPID inválida. Confira os segredos sem divulgá-los.'); }
 
-const ARQ = 'avisos/aparelhos.json', ULT = 'avisos/ultimo-aviso.txt';
-const reg = JSON.parse(fs.readFileSync(ARQ, 'utf8'));
-const [modo, arg] = process.argv.slice(2);
-
-const ULT_MENNO = 'avisos/ultimo-aviso-menno.txt';
+const ULT = 'avisos/ultimo-aviso.txt', ULT_MENNO = 'avisos/ultimo-aviso-menno.txt';
 const lerUlt = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : '';
-let alvo = reg.aparelhos; const msgs = [];
+const msgs = [];
 if (modo === 'edicao') {
   const idx = JSON.parse(fs.readFileSync('edicoes/index.json', 'utf8'));
   const ed = idx.edicoes[0];
-  if (ed && ed.id > lerUlt(ULT)) {
-    msgs.push({ title: `📚 ${ed.titulo}: 3 artigos novos${ed.questoes ? ` e ${ed.questoes} questões` : ''}`, body: ed.chamada, url: SITE + '#/', tag: 'edicao-' + ed.id });
-    fs.writeFileSync(ULT, ed.id + '\n');
-  }
-  // Lotes de artigos indicados (lista "menno" do índice) (lista "menno" do índice)
+  if (ed && ed.id > lerUlt(ULT)) msgs.push({ marker: ULT, id: ed.id, data: { title: `📚 ${ed.titulo}: ${ed.artigos.length} artigos novos`, body: ed.chamada, url: SITE + '#/', tag: 'edicao-' + ed.id } });
   const lote = (idx.menno || [])[0];
-  if (lote && lote.id > lerUlt(ULT_MENNO)) {
-    const n = lote.artigos.length;
-    msgs.push({ title: `📌 ${INDICADOS}: ${n} artigo${n === 1 ? '' : 's'}${lote.questoes ? ` e ${lote.questoes} questões` : ''} no app`, body: lote.chamada || lote.artigos.map(a => a.titulo).join(' · '), url: SITE + '#/', tag: 'menno-' + lote.id });
-    fs.writeFileSync(ULT_MENNO, lote.id + '\n');
-  }
-  if (!msgs.length) { console.log('Nada novo para avisar.'); process.exit(0); }
+  if (lote && lote.id > lerUlt(ULT_MENNO)) msgs.push({ marker: ULT_MENNO, id: lote.id, data: { title: `📌 ${INDICADOS}: novos artigos`, body: lote.chamada || lote.artigos.map(a => a.titulo).join(' · '), url: SITE + '#/', tag: 'menno-' + lote.id } });
 } else if (modo === 'teste') {
-  alvo = reg.aparelhos.filter(a => a.id === arg);
-  msgs.push({ title: '🔔 Avisos ativados', body: 'Pronto! Quando sair uma edição nova, a notificação chega aqui.', url: SITE + '#/ajustes', tag: 'teste' });
-} else {
-  msgs.push({ title: NOME, body: arg || 'Mensagem de teste', url: SITE, tag: 'mensagem' });
-}
-
-let ok = 0; const mortos = new Set();
-for (const msg of msgs) for (const a of alvo) {
-  if (mortos.has(a.id)) continue;
-  try { await webpush.sendNotification(a.inscricao, JSON.stringify(msg), { TTL: 60 * 60 * 24 * 3, urgency: 'normal' }); ok++; console.log('Enviado:', msg.tag, a.nome, a.id); }
-  catch (e) {
-    console.log('Falhou:', a.nome, a.id, e.statusCode, (e.body || '').slice(0, 120));
-    if (e.statusCode === 404 || e.statusCode === 410) mortos.add(a.id);
+  msgs.push({ data: { title: '🔔 Critical Papers', body: 'Notificações configuradas! Você receberá as novas edições neste iPhone.', url: SITE + '#/ajustes', tag: 'teste' } });
+} else if (modo === 'mensagem') {
+  msgs.push({ data: { title: NOME, body: arg || 'Mensagem de teste', url: SITE, tag: 'mensagem' } });
+} else falhar('Modo de aviso desconhecido.');
+if (!msgs.length) { console.log('Nada novo para avisar.'); process.exit(0); }
+let enviadas = 0;
+for (const msg of msgs) {
+  try {
+    await webpush.sendNotification(sub, JSON.stringify(msg.data), { TTL: 60 * 60 * 24 * 3, urgency: 'normal' });
+    if (msg.marker) fs.writeFileSync(msg.marker, msg.id + '\n');
+    enviadas++;
+  } catch (erro) {
+    const status = Number.isInteger(erro?.statusCode) ? erro.statusCode : 'desconhecido';
+    falhar(status === 404 || status === 410 ? 'A inscrição expirou. Reative os avisos no iPhone e atualize PUSH_IPHONE.' : `O serviço push recusou a notificação (status ${status}). Nenhum dado privado foi registrado.`);
   }
 }
-if (mortos.size) {
-  reg.aparelhos = reg.aparelhos.filter(a => !mortos.has(a.id));
-  fs.writeFileSync(ARQ, JSON.stringify(reg, null, 1) + '\n');
-  console.log('Aparelhos removidos (inscrição expirada):', [...mortos].join(', '));
-}
-console.log(`Notificações enviadas: ${ok} (${msgs.length} mensagem(ns) × ${alvo.length} aparelho(s))`);
+console.log(`Notificações aceitas pelo serviço push: ${enviadas}. A entrega final depende do aparelho.`);
