@@ -1,1 +1,56 @@
-{"atualizado": null, "edicoes": [], "menno": []}
+{
+  "atualizado": "2026-12-21",
+  "edicoes": [
+    {
+      "id": "2026-12-21",
+      "numero": 1,
+      "data": "2026-12-21",
+      "titulo": "Edição nº 1",
+      "chamada": "Três decisões de plantão: volume ou vasopressor no choque séptico, bicarbonato na acidemia metabólica e mucoativos na ventilação mecânica.",
+      "dica": "Resultado neutro não é sinônimo de equivalência",
+      "questoes": 7,
+      "artigos": [
+        {
+          "id": "2026-12-21-arise-fluids",
+          "area": "medicina-emergencia",
+          "titulo": "Vasopressores ou fluidos no choque séptico precoce: ensaio ARISE FLUIDS",
+          "umaLinha": "Na ressuscitação inicial do choque séptico, antecipar vasopressores e limitar fluidos reduziu o volume administrado, mas não aumentou os dias vivos fora do hospital em 90 dias; houve menos edema pulmonar relatado.",
+          "nota": "Alta, com ressalvas para cegamento e desfechos secundários",
+          "nivel": 3,
+          "minutos": 9,
+          "revista": "New England Journal of Medicine",
+          "ano": 2026,
+          "doi": "10.1056/NEJMoa2516225",
+          "tipo": "Ensaio clínico randomizado multicêntrico, de superioridade, aberto"
+        },
+        {
+          "id": "2026-12-21-soda-bic",
+          "area": "fisiopatologia-mbe",
+          "titulo": "Bicarbonato de sódio na acidose metabólica com choque: estudo SODa-BIC",
+          "umaLinha": "Em adultos na UTI usando vasopressores e com acidose metabólica, bicarbonato titulado para corrigir acidemia não reduziu o composto de morte, terapia renal substitutiva ou disfunção renal persistente em 30 dias versus placebo.",
+          "nota": "Alta, com imprecisão para efeitos menores e subgrupos",
+          "nivel": 3,
+          "minutos": 10,
+          "revista": "New England Journal of Medicine",
+          "ano": 2026,
+          "doi": "10.1056/NEJMoa2600526",
+          "tipo": "Ensaio clínico randomizado pragmático, adaptativo, duplo-cego e controlado por placebo"
+        },
+        {
+          "id": "2026-12-21-march",
+          "area": "terapia-intensiva",
+          "titulo": "Carbocisteína ou salina hipertônica na insuficiência respiratória aguda: estudo MARCH",
+          "umaLinha": "Em pacientes críticos ventilados com secreção difícil de remover, nem carbocisteína nem solução salina hipertônica nebulizada reduziram significativamente o tempo de ventilação; ambas apresentaram sinais de dano.",
+          "nota": "Alta, com ressalvas para desenho aberto e segurança",
+          "nivel": 3,
+          "minutos": 10,
+          "revista": "New England Journal of Medicine",
+          "ano": 2026,
+          "doi": "10.1056/NEJMoa2603406",
+          "tipo": "Ensaio randomizado multicêntrico de fase 3, aberto, fatorial 2 × 2"
+        }
+      ]
+    }
+  ],
+  "menno": []
+}

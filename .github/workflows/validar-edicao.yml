@@ -1,0 +1,19 @@
+name: Validar edição científica
+on:
+  push:
+    branches: [validacao-edicao-1]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Executar validador original
+        run: |
+          cp edicoes/index.json /tmp/index-antes.json
+          python3 scripts/gerar-indice.py
+          python3 - <<'PY'
+          import json
+          assert json.load(open('/tmp/index-antes.json')) == json.load(open('edicoes/index.json')), 'Índice publicado divergente'
+          PY
