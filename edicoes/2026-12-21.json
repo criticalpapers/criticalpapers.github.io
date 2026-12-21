@@ -1,0 +1,289 @@
+{
+  "id": "2026-12-21",
+  "numero": 1,
+  "data": "2026-12-21",
+  "titulo": "Edição nº 1",
+  "chamada": "Três decisões de plantão: volume ou vasopressor no choque séptico, bicarbonato na acidemia metabólica e mucoativos na ventilação mecânica.",
+  "dica": {
+    "titulo": "Resultado neutro não é sinônimo de equivalência",
+    "texto": [
+      "Em um ensaio de superioridade, um valor de p acima de 0,05 significa que a comparação não forneceu evidência suficiente de superioridade. Não significa que os tratamentos sejam idênticos. Pergunte sempre: qual é a estimativa do efeito e que benefícios ou danos ainda são compatíveis com o intervalo de confiança?",
+      "Escolha previamente uma diferença clinicamente importante. Compare-a com o intervalo: se ele inclui tanto benefícios importantes quanto danos, o estudo é impreciso para essa decisão. Se exclui ganhos de magnitude relevante, um resultado neutro pode ser informativo mesmo sem demonstrar equivalência formal.",
+      "Não confunda uma melhora de variável intermediária (como pH, volume infundido ou viscosidade do muco) com melhora de um desfecho que importa ao doente. Um tratamento pode produzir o efeito fisiológico desejado e ainda não reduzir a mortalidade, o tempo de ventilação ou a necessidade de suporte orgânico.",
+      "Exercício: nos três ensaios desta edição, localize o desfecho primário, a medida de efeito e o IC 95%. Depois pergunte quais desfechos secundários são sinais úteis para decisão individual, sem transformá-los automaticamente em resultados confirmatórios."
+    ]
+  },
+  "artigos": [
+    {
+      "id": "2026-12-21-arise-fluids",
+      "area": "medicina-emergencia",
+      "titulo": "Vasopressores ou fluidos no choque séptico precoce: ensaio ARISE FLUIDS",
+      "original": "Vasopressors or Fluids in Early Septic Shock",
+      "autores": "ARISE FLUIDS Investigators; ANZICS Clinical Trials Group; ACEM Clinical Trials Network",
+      "revista": "New England Journal of Medicine",
+      "ano": 2026,
+      "ref": "395(14):1387–1398",
+      "doi": "10.1056/NEJMoa2516225",
+      "pmid": "42274006",
+      "pmc": "",
+      "acesso": "Resumo do PubMed e página do periódico conferidos; protocolo completo aberto em BMJ Open (doi:10.1136/bmjopen-2025-101215) e plano estatístico no PMC12741368. Texto integral dos resultados não disponível na consulta.",
+      "tipo": "Ensaio clínico randomizado multicêntrico, de superioridade, aberto",
+      "minutos": 9,
+      "nota": "Alta, com ressalvas para cegamento e desfechos secundários",
+      "nivel": 3,
+      "umaLinha": "Na ressuscitação inicial do choque séptico, antecipar vasopressores e limitar fluidos reduziu o volume administrado, mas não aumentou os dias vivos fora do hospital em 90 dias; houve menos edema pulmonar relatado.",
+      "porque": "A escolha entre mais volume e noradrenalina precoce é uma decisão recorrente no pronto-socorro e na transição para a UTI. O estudo ajuda a separar o efeito hemodinâmico esperado de uma estratégia de ressuscitação de seu impacto em desfechos centrados no paciente. Não é uma disputa entre hidratar e nunca hidratar: os protocolos permitem adaptação ao estado clínico.",
+      "ficha": [
+        ["Desenho", "Multicêntrico, dois braços paralelos, alocação 1:1; protocolo e plano estatístico publicados."],
+        ["População", "Adultos que chegaram à emergência com choque séptico precoce. O protocolo exigia hipotensão persistente após pelo menos 1.000 mL de fluido inicial; não é um teste de vasopressor versus nenhum fluido desde a chegada."],
+        ["Randomização", "Ocultação central da sequência, em blocos de tamanho variável e estratificada por centro, conforme protocolo BMJ Open."],
+        ["Cegamento", "Aberto. A estratégia era visível à equipe; dias vivos fora do hospital é um desfecho menos dependente de julgamento do que a atribuição clínica de edema pulmonar."],
+        ["Registro", "ClinicalTrials.gov NCT04569942; protocolo e análise estatística consultados."],
+        ["Cálculo amostral", "Plano: 1.000 participantes, permitindo perdas e buscando 90% de poder para uma diferença planejada de sete dias; a meta de recrutamento foi atingida."],
+        ["Perdas", "1.000 randomizados; 37 sem consentimento posterior, restando 963 na população de análise. Três participantes do braço de fluidos não completaram o acompanhamento primário."],
+        ["Estatística", "Diferença de medianas com IC 95%; análise de desfechos secundários sem correção geral para multiplicidade, segundo plano publicado."],
+        ["Financiamento e conflitos", "Financiadores públicos australiano e neozelandês (NHMRC/MRFF e Health Research Council). A revista disponibiliza formulários individuais de conflitos; não foi possível conferir integralmente cada declaração."],
+        ["Fontes conferidas", "PubMed 42274006; NEJM doi:10.1056/NEJMoa2516225; BMJ Open doi:10.1136/bmjopen-2025-101215; PMC12741368 (plano de análise). A contextualização clínica é interpretação editorial, não uma transcrição da discussão integral."]
+      ],
+      "numeros": [
+        {"v": "1.000", "l": "pacientes randomizados; 963 na população de análise após consentimento"},
+        {"v": "76 × 76 dias", "l": "mediana de dias vivos fora do hospital em 90 dias; diferença 0,0 (IC 95% −2,7 a +2,7; p=1,00)"},
+        {"v": "−1.108 mL", "l": "diferença mediana no volume IV em 24 h, estratégia vasopressora menos estratégia de fluidos (IC 95% −1.395 a −850)"},
+        {"v": "0,6% × 5,0%", "l": "edema pulmonar relatado: vasopressor precoce versus fluidos; p<0,001, desfecho de segurança"}
+      ],
+      "secoes": [
+        {"t": "A pergunta", "p": [
+          "Em adultos com hipotensão séptica persistente após ressuscitação inicial, uma estratégia que inicia o vasopressor mais cedo e evita parte do volume adicional melhora a recuperação em 90 dias? O comparador foi maior expansão volêmica inicial, com introdução posterior de vasopressor conforme necessidade.",
+          "A lógica fisiológica é plausível nas duas direções: na vasoplegia, aumentar o tônus vascular pode melhorar pressão de perfusão; na hipovolemia efetiva, repor volume pode aumentar o fluxo. A sobrecarga hídrica, porém, tem custo potencial. São mecanismos distintos e a resposta de uma variável arterial não resolve toda a questão de perfusão tecidual."
+        ]},
+        {"t": "Como fizeram (métodos)", "p": [
+          "O protocolo selecionou pacientes em fase inicial do atendimento, depois de hidratação prévia. O braço restritivo priorizou vasopressor e permitiu doses adicionais de fluido quando a avaliação clínica justificasse. O outro braço priorizou ressuscitação volêmica; não proibia vasopressores em situações críticas. O tratamento alocado se estendeu por pelo menos seis e, quando aplicável, até 24 horas.",
+          "A randomização equilibra confundidores, mas o desenho aberto permite diferenças em decisões de leito. O desfecho primário considera sobreviver e permanecer fora da internação até o 90º dia. Isso evita avaliar sucesso apenas pela pressão alcançada no atendimento inicial.",
+          "A análise por grupo atribuído, com as exclusões relacionadas ao consentimento, estima o efeito da estratégia proposta, não o efeito isolado de uma dose específica de noradrenalina ou de um tipo específico de cristalóide."
+        ]},
+        {"t": "O que encontraram (resultados)", "p": [
+          "A intervenção realmente alterou a exposição: a diferença entre estratégias foi de aproximadamente 1,1 L de fluido em 24 horas, e a proporção exposta a vasopressores aumentou em 18,9 pontos percentuais (IC 95% 13,3 a 24,5). Portanto, um resultado neutro não decorreu simplesmente de ausência de contraste terapêutico.",
+          "As medianas do desfecho primário coincidiram em 76 dias; o IC da diferença entre medianas foi de −2,7 a +2,7 dias. O estudo não mostrou ganho de superioridade, e o intervalo torna improvável uma vantagem mediana tão grande quanto a planejada de sete dias naquele contexto.",
+          "O edema pulmonar foi menos relatado no grupo que recebeu menos fluido. A diferença absoluta observada de 4,4 pontos percentuais corresponde, de forma exploratória, a cerca de um episódio a menos para cada 23 pacientes tratados com aquela estratégia. Não é NNT confirmatório para sobrevida; o desenho aberto e o caráter de segurança exigem cautela."
+        ]},
+        {"t": "O que os autores discutem", "p": [
+          "A conclusão disponível na publicação não privilegia nenhuma estratégia como superior no desfecho primário. O resultado reforça que limitar fluido não é automaticamente melhor para todos, mesmo quando reduz exposição a volume. Esta síntese não atribui aos autores argumentos de uma discussão integral não consultada.",
+          "Na prática, separar responsividade a volume de necessidade de volume é essencial: um paciente responsivo pode já ter perfusão adequada, e um paciente congesto pode não tolerar expansão. A diretriz SSC 2026 recomenda reavaliação frequente, medidas dinâmicas e individualização; permite vasopressor concomitante ao fluido quando o choque é instável. Fonte complementar: diretriz adulta SSC 2026 (SCCM/ESICM)."
+        ]},
+        {"t": "Conclusão", "p": [
+          "Entre as estratégias ensaiadas em um cenário de emergência, antecipar vasopressor e reduzir volume não melhorou os dias vivos fora do hospital em 90 dias. A menor ocorrência de edema pulmonar pode ajudar na individualização, mas não estabelece superioridade global."
+        ]}
+      ],
+      "limitacoes": [
+        "Ensaio aberto, com risco de viés de desempenho e de avaliação de eventos mais subjetivos.",
+        "A população já havia recebido fluido; não se deve extrapolar para ausência de ressuscitação inicial, hemorragia ou choque cardiogênico.",
+        "A exclusão pós-randomização de pacientes sem consentimento e as perdas exigem atenção, embora pequenas em proporção.",
+        "O estudo testa estratégias complexas de 6–24 horas, não a melhor dose, droga, via ou concentração de vasopressor isolada.",
+        "Sinais de segurança e subgrupos não têm o mesmo peso inferencial do desfecho primário. Resumo e protocolo foram acessíveis, mas não todo o relatório final."
+      ],
+      "aplicacao": [
+        "Em hipotensão séptica persistente, reavaliar perfusão, pressão arterial, congestão e responsividade com métodos dinâmicos; a escolha de volume adicional ou vasopressor deve ser individualizada.",
+        "Não atrasar controle do foco, antibióticos e suporte hemodinâmico. A diretriz SSC 2026 mantém cristalóide inicial com reavaliação e admite início concomitante de vasopressores quando há instabilidade grave.",
+        "Em pacientes com alto risco de sobrecarga hídrica, o sinal de menor edema pulmonar é uma razão para discutir uma estratégia cuidadosa de fluidos, não prova de menor mortalidade.",
+        "Registrar a indicação de cada bolus e a resposta objetiva. Evitar perseguir normalização isolada de lactato com fluidos sem reavaliar outras causas de hipoperfusão."
+      ],
+      "glossario": [
+        ["Vasoplegia", "Redução patológica do tônus vascular, contribuindo para hipotensão distributiva."],
+        ["Responsividade a fluidos", "Capacidade de elevar volume sistólico ou débito cardíaco após aumento transitório da pré-carga; não equivale a uma indicação automática de expansão."],
+        ["Dias vivos fora do hospital", "Desfecho que procura integrar sobrevivência e recuperação sem necessidade de internação."],
+        ["Diferença absoluta de risco", "Subtração das proporções de eventos nos dois grupos; expressa em pontos percentuais."],
+        ["Ensaio de superioridade", "Estudo planejado para testar se uma intervenção melhora um desfecho em relação ao comparador; resultado neutro não prova equivalência."]
+      ],
+      "perguntas": [
+        "Em um paciente congesto com hipotensão séptica, quais dados adicionais mudariam a decisão sobre volume?",
+        "Quanto da diferença de edema pulmonar poderia refletir o próprio diagnóstico em um ensaio aberto?",
+        "A redução de cerca de 1,1 L em 24 horas justificaria mudar um protocolo local mesmo sem melhora do desfecho primário? Quais critérios usaria?"
+      ]
+    },
+    {
+      "id": "2026-12-21-soda-bic",
+      "area": "fisiopatologia-mbe",
+      "titulo": "Bicarbonato de sódio na acidose metabólica com choque: estudo SODa-BIC",
+      "original": "Sodium Bicarbonate for Critically Ill Adults with Metabolic Acidosis and Shock",
+      "autores": "SODa-BIC Investigators; Australian and New Zealand Intensive Care Society Clinical Trials Group",
+      "revista": "New England Journal of Medicine",
+      "ano": 2026,
+      "ref": "395(11):1062–1074",
+      "doi": "10.1056/NEJMoa2600526",
+      "pmid": "42283370",
+      "pmc": "",
+      "acesso": "Resumo do PubMed e página do periódico conferidos. Protocolo e plano estatístico abertos no PMC12143817 (doi:10.1016/j.ccrj.2025.100108); não foi possível consultar todo o relato final.",
+      "tipo": "Ensaio clínico randomizado pragmático, adaptativo, duplo-cego e controlado por placebo",
+      "minutos": 10,
+      "nota": "Alta, com imprecisão para efeitos menores e subgrupos",
+      "nivel": 3,
+      "umaLinha": "Em adultos na UTI usando vasopressores e com acidose metabólica, bicarbonato titulado para corrigir acidemia não reduziu o composto de morte, terapia renal substitutiva ou disfunção renal persistente em 30 dias versus placebo.",
+      "porque": "O pH baixo é frequente no choque e pode tornar a decisão de usar bicarbonato tentadora. O SODa-BIC pergunta se corrigir precocemente o meio ácido, em uma população mais ampla que a de acidemia muito grave e lesão renal aguda (LRA), melhora um desfecho clínico renal. Útil para discutir gasometria, ventilação, perfusão e a diferença entre variável intermediária e benefício ao paciente.",
+      "ficha": [
+        ["Desenho", "Randomizado, duplo-cego, placebo, adaptativo e multicêntrico. 55 UTIs de sete países."],
+        ["Participantes", "Adultos em vasopressor, pH <7,30, excesso de bases ≤−4 mmol/L e PaCO₂ ≤45 mmHg sem intubação ou ≤50 mmHg com intubação."],
+        ["Registro prévio", "NCT05697770, registrado em janeiro de 2023, antes do recrutamento; protocolo disponível no PMC12143817."],
+        ["Randomização", "Sequência computadorizada independente, blocos variáveis, estratificação por centro, pH e creatinina conforme protocolo."],
+        ["Cegamento", "Duplo-cego, com placebo de solução glicosada a 5%; reduz vieses de desempenho e de decisão sobre intervenções subsequentes."],
+        ["Amostra", "500 randomizados (245 bicarbonato, 255 placebo), com 498 avaliados no desfecho primário. Planejamento de 90% de poder para diferença absoluta de 14 pontos percentuais, com reestimativa amostral cega."],
+        ["Estatística", "Diferenças absolutas ajustadas e IC 95%; desfechos secundários exploratórios, sem ajuste de multiplicidade previsto no plano."],
+        ["Financiamento e conflitos", "National Health and Medical Research Council da Austrália. Formulários de declaração disponíveis junto ao artigo; não foram conferidos integralmente."],
+        ["Aplicabilidade", "O protocolo excluiu cetoacidose diabética, perda importante de bicarbonato digestiva/urinária, intoxicações, TRS imediata ou já em curso, DRC avançada e determinadas alterações eletrolíticas graves. Ver critérios completos no protocolo."],
+        ["Fontes conferidas", "PubMed 42283370; NEJM doi:10.1056/NEJMoa2600526; protocolo PMC12143817; contextualização com SSC 2026 e BICARICU-2 (PMID 41159812). A discussão editorial não substitui o texto integral."]
+      ],
+      "numeros": [
+        {"v": "500", "l": "adultos randomizados em 55 UTIs, sete países"},
+        {"v": "40,2% × 39,4%", "l": "MAKE30: bicarbonato versus placebo; diferença ajustada +1,2 p.p. (IC 95% −7,1 a +9,4; p=0,78)"},
+        {"v": "16,8% × 20,9%", "l": "terapia renal substitutiva em 30 dias; diferença ajustada −3,9 p.p. (IC −10,6 a +2,7)"},
+        {"v": "25,4% × 24,0%", "l": "mortalidade intra-hospitalar até o dia 30; diferença ajustada +1,8 p.p. (IC −5,6 a +9,2)"}
+      ],
+      "secoes": [
+        {"t": "A pergunta", "p": [
+          "Na UTI, o bicarbonato é usado para elevar o pH, mas uma reação ácido-base favorável não demonstra proteção renal ou melhora da sobrevida. O estudo testou o uso precoce em pacientes com acidose metabólica que dependiam de vasopressor, independentemente de preencherem todos os critérios de acidemia muito grave e LRA avançada.",
+          "A fisiologia ajuda a interpretar o problema. A neutralização de íons H⁺ por bicarbonato gera CO₂, que precisa ser eliminado pela ventilação. A administração também adiciona sódio. Numa pessoa com reserva ventilatória limitada, congestão ou distúrbios eletrolíticos, o balanço entre efeito tampão e riscos é diferente. O estudo não testou todos esses cenários isoladamente."
+        ]},
+        {"t": "Como fizeram (métodos)", "p": [
+          "Os pacientes foram randomizados para bicarbonato ou placebo. O protocolo de estudo titulava a infusão por até cinco horas para metas gasométricas (pH ≥7,30 e excesso de bases ≥0 mmol/L). Não se trata de recomendação de metas ou posologia para todo paciente de UTI.",
+          "O desfecho principal foi MAKE30, um composto de três ocorrências clinicamente relevantes: óbito, início de terapia renal substitutiva (TRS) ou persistência de disfunção renal em 30 dias. Um paciente com um ou mais desses eventos conta uma vez no composto.",
+          "A amostra foi planejada para detectar um ganho absoluto relativamente grande. Uma adaptação pré-especificada permitia reavaliar a amostra com base na frequência agregada dos eventos, preservando o cegamento. Essa característica não significa que os pesquisadores escolhessem o resultado após ver qual braço estava melhor."
+        ]},
+        {"t": "O que encontraram (resultados)", "p": [
+          "O composto renal aconteceu em 98 de 244 pacientes com bicarbonato e 100 de 254 com placebo. O efeito ajustado de +1,2 ponto percentual não demonstra benefício; o intervalo inclui uma redução de até 7,1 pontos e um aumento de até 9,4 pontos.",
+          "A estimativa de menos TRS favoreceu o bicarbonato, mas o intervalo cruza a ausência de diferença. O ensaio não prova redução de diálise nessa população. A mortalidade tampouco apresentou diferença clara.",
+          "Foram registrados efeitos adversos em quatro pacientes (1,6%) no braço bicarbonato e em nenhum no placebo (p=0,06). Com poucos eventos, a precisão é limitada; não se deve afirmar nem ausência de risco nem aumento estatisticamente demonstrado a partir desse dado isolado."
+        ]},
+        {"t": "O que os autores discutem", "p": [
+          "A conclusão do resumo publicado é que não houve redução do MAKE30 com bicarbonato. A pergunta do estudo é diferente de tratar uma indicação específica, como perda de bicarbonato, intoxicação selecionada ou uma urgência dialítica. O texto integral da discussão não foi consultado; o raciocínio abaixo integra protocolo e fontes complementares.",
+          "O BICARICU-2 (JAMA, 2025) estudou pacientes com pH ≤7,20 e LRA moderada a grave: não mostrou redução de mortalidade em 90 dias, mas houve menos início de TRS, desfecho secundário. A SSC 2026 sugere evitar bicarbonato como estratégia para melhorar hemodinâmica ou reduzir vasopressores na acidemia láctica por hipoperfusão, mantendo sugestão condicional, de certeza muito baixa, em choque séptico com pH ≤7,2 e AKIN 2 ou 3. O SODa-BIC amplia a evidência, mas não autoriza apagar automaticamente essa distinção.",
+          "É importante distinguir indicação de TRS de reversibilidade real da lesão renal. A correção da acidemia pode modificar um gatilho para iniciar TRS sem necessariamente reparar o rim. O efeito sobre cada componente deve ser interpretado ao lado do composto, da segurança e do tempo de seguimento."
+        ]},
+        {"t": "Conclusão", "p": [
+          "Em pacientes críticos em vasopressor com acidose metabólica, bicarbonato precoce não foi superior ao placebo para prevenir MAKE30. Não sustenta uso rotineiro nessa população: decisões em acidemia profunda, LRA e outras indicações devem considerar contexto e evidências específicas."
+        ]}
+      ],
+      "limitacoes": [
+        "O intervalo de confiança permite efeitos menores clinicamente relevantes; não se demonstrou equivalência formal.",
+        "A população incluiu acidemia de diferentes gravidades; não permite afirmar ausência de benefício em cada subgrupo de acidemia muito grave e LRA.",
+        "Composto inclui eventos de gravidade distinta; redução isolada de TRS não implica redução de mortalidade.",
+        "Início de TRS depende de decisão clínica, parcialmente influenciada por gravidade e capacidade local de suporte.",
+        "Diversas indicações clássicas de reposição de bicarbonato e urgências dialíticas foram excluídas. O relatório integral final e os formulários individuais de conflitos não foram acessados."
+      ],
+      "aplicacao": [
+        "Antes de considerar bicarbonato, identificar o mecanismo da acidose (ânion gap, lactato, função renal, perdas de base e componente ventilatório) e tratar a causa de base.",
+        "Não usar a correção isolada do pH como justificativa de melhora renal ou hemodinâmica. Avaliar a trajetória de perfusão, eletrólitos, balanço hídrico e capacidade de eliminar CO₂.",
+        "Distinguir a acidemia láctica por hipoperfusão da acidemia grave com LRA avançada. A SSC 2026 tem recomendações distintas para esses cenários, ambas com incerteza e necessidade de individualização.",
+        "Não adiar terapia renal substitutiva quando houver indicação definitiva. O estudo excluía pacientes em TRS ou com início iminente planejado."
+      ],
+      "glossario": [
+        ["Acidemia", "pH sanguíneo abaixo da faixa fisiológica; não é sinônimo de acidose, que descreve um processo acidificante."],
+        ["Excesso de bases", "Estimativa do distúrbio metabólico na gasometria; valores negativos sugerem déficit de base."],
+        ["MAKE30", "Composto de eventos renais adversos maiores avaliados em até 30 dias."],
+        ["TRS", "Terapia renal substitutiva, como modalidades contínuas ou intermitentes de suporte renal extracorpóreo."],
+        ["Desenho adaptativo", "Planejamento que permite mudanças pré-especificadas conforme dados acumulados, sem invalidar a inferência quando respeita as regras."],
+        ["Intervalo de confiança", "Faixa de estimativas de efeito compatíveis com os dados e pressupostos do método; não é uma declaração de equivalência."]
+      ],
+      "perguntas": [
+        "Em acidemia com ventilação alveolar limitada, como a administração de bicarbonato pode modificar a carga de CO₂?",
+        "Por que um desfecho composto renal pode não acompanhar a taxa de início de TRS?",
+        "Que diferenças entre o SODa-BIC e o BICARICU-2 impedem tratar os resultados como se fossem uma única população?"
+      ]
+    },
+    {
+      "id": "2026-12-21-march",
+      "area": "terapia-intensiva",
+      "titulo": "Carbocisteína ou salina hipertônica na insuficiência respiratória aguda: estudo MARCH",
+      "original": "Carbocisteine or Hypertonic Saline for Acute Respiratory Failure",
+      "autores": "Connolly B, Dickson N, Campbell C, et al.; MARCH Trial Investigators",
+      "revista": "New England Journal of Medicine",
+      "ano": 2026,
+      "ref": "395(8):739–752",
+      "doi": "10.1056/NEJMoa2603406",
+      "pmid": "42267821",
+      "pmc": "PMC7619674",
+      "acesso": "Texto integral do manuscrito gratuito no PubMed Central e resumo da versão atualizada do periódico; protocolo publicado no PMC12163365.",
+      "tipo": "Ensaio randomizado multicêntrico de fase 3, aberto, fatorial 2 × 2",
+      "minutos": 10,
+      "nota": "Alta, com ressalvas para desenho aberto e segurança",
+      "nivel": 3,
+      "umaLinha": "Em pacientes críticos ventilados com secreção difícil de remover, nem carbocisteína nem solução salina hipertônica nebulizada reduziram significativamente o tempo de ventilação; ambas apresentaram sinais de dano.",
+      "porque": "A secreção espessa na via aérea artificial é um problema cotidiano. O raciocínio de fluidificar o muco é atraente, mas não garante desmame mais rápido. O MARCH testa diretamente uma prática habitual e ensina como interpretar um ensaio fatorial, eventos adversos raros e desfechos influenciados pela morte e por decisões de desmame.",
+      "ficha": [
+        ["Desenho", "Fase 3 pragmática, quatro grupos em arranjo 2 × 2, 71 centros no Reino Unido. Cada intervenção foi analisada como fator, comparando sua presença com sua ausência."],
+        ["População", "Pacientes com pelo menos 16 anos, ventilados por insuficiência respiratória aguda e com secreção de difícil eliminação segundo avaliação clínica."],
+        ["Registro prévio", "ISRCTN17683568, registrado em novembro de 2021, antes do recrutamento. Protocolo PMC12163365."],
+        ["Randomização", "Sistema central automatizado, blocos permutados e estratificação por centro; sequência ocultada. Alocação 1:1:1:1."],
+        ["Cegamento", "Aberto para equipe, participantes e avaliadores. A duração do suporte ventilatório tem definição padronizada, mas o conhecimento da intervenção pode afetar decisões de sedação e desmame."],
+        ["Cálculo amostral", "1.956 participantes planejados, visando detectar redução de 24 horas de ventilação com 90% de poder, incluindo perdas. Não houve inflação para detectar interação."],
+        ["Análise", "Modelo de Cox ajustado, intenção de tratar com dados observados. Teste de interação antes das comparações principais; ICs de desfechos secundários sem ajuste para multiplicidade."],
+        ["Perdas", "1.956 randomizados; 1.903 incluídos na análise primária (472, 474, 479 e 478 nos quatro grupos)."],
+        ["Financiamento e conflitos", "NIHR Health Technology Assessment Programme e Belfast Health and Social Care Trust Charitable Trust Fund. Financiamento verificado; os formulários individuais de conflito não foram integralmente revisados."],
+        ["Fontes conferidas", "PubMed 42267821; NEJM doi:10.1056/NEJMoa2603406; manuscrito PMC7619674 (métodos, resultados e discussão); protocolo PMC12163365. Recomendações de higiene brônquica contextualizadas pela diretriz AARC de aspiração de via aérea artificial (PMID 35078900)."]
+      ],
+      "numeros": [
+        {"v": "1.956", "l": "participantes randomizados nos quatro braços, 71 centros"},
+        {"v": "HR 0,96", "l": "carbocisteína versus não carbocisteína: duração da VM; IC 95% 0,87–1,05; p=0,34"},
+        {"v": "HR 1,00", "l": "salina hipertônica versus não salina hipertônica: duração da VM; IC 95% 0,91–1,10; p=0,98"},
+        {"v": "4,1% × 0,3%", "l": "hipoxemia durante nebulização, com versus sem hipertônica; RR 13,29 (IC 95% 4,12–42,83)"}
+      ],
+      "secoes": [
+        {"t": "A pergunta", "p": [
+          "A via aérea artificial e a ventilação invasiva prejudicam mecanismos naturais de remoção de secreções. Alguns serviços usam agentes que modificam o muco, mas uma secreção aparentemente mais fluida não garante recuperação pulmonar ou liberação ventilatória. O objetivo foi saber se adicionar carbocisteína ou salina hipertônica ao cuidado habitual reduz tempo de ventilação em uma população selecionada por dificuldade de depuração de secreções.",
+          "Carbocisteína é um mucorregulador; a solução hipertônica busca modificar a hidratação do muco por efeito osmótico. A plausibilidade desses mecanismos torna ainda mais importante avaliar desfechos clínicos, não apenas aparência do aspirado."
+        ]},
+        {"t": "Como fizeram (métodos)", "p": [
+          "O estudo sorteou quatro grupos: cuidado usual, carbocisteína, solução salina hipertônica, ou os dois fármacos junto ao cuidado usual. A estrutura fatorial permite examinar os dois fatores numa única amostra: para avaliar carbocisteína, combina-se quem recebeu carbocisteína com ou sem hipertônica e compara-se com os participantes sem carbocisteína. O raciocínio é análogo para a hipertônica.",
+          "O protocolo previa uso enteral de carbocisteína ou nebulização com solução de NaCl a 6–7%, conforme o braço, por até 28 dias. Esses são detalhes da intervenção pesquisada, não uma recomendação de prescrição. O desfecho primário foi tempo até respiração sem assistência ventilatória bem-sucedida, com seguimento e análise que consideravam a possibilidade de morte.",
+          "O estudo avaliou também uma possível interação entre as intervenções. Não havia evidência estatística de interação (HR 1,01; IC 95% 0,83–1,22; p=0,91), permitindo interpretar as comparações principais como planejado; isso não prova ausência de todo efeito de interação possível."
+        ]},
+        {"t": "O que encontraram (resultados)", "p": [
+          "A duração mediana da ventilação foi 186,1 horas com carbocisteína e 172,7 horas sem o agente. A comparação ajustada não mostrou diferença estatisticamente demonstrada. Com solução hipertônica, foram 184,5 versus 174,3 horas, também sem efeito favorável claro no modelo ajustado.",
+          "O estudo encontrou eventos de segurança em direções coerentes com possíveis efeitos indesejados: sangramento digestivo alto clinicamente importante com carbocisteína (13/965 versus 2/966; RR 6,51; IC 1,47–28,76); broncoconstrição que exigiu broncodilatador com hipertônica (23/967 versus 4/964; RR 5,73; IC 1,99–16,52).",
+          "Hipoxemia durante nebulização também ocorreu mais no grupo hipertônico. O risco relativo elevado convive com baixas frequências absolutas: 40 de 967 versus 3 de 964. O IC amplo de cada evento raro recomenda cautela quanto à magnitude exata, sem ignorar o sinal de segurança."
+        ]},
+        {"t": "O que os autores discutem", "p": [
+          "A discussão reconhece que medidas de fisioterapia respiratória e práticas de desmame podem variar e que houve algum uso cruzado dos agentes. Isso pode atenuar diferenças entre braços. A ausência de cegamento também permite influência das decisões de sedação e extubação na duração ventilatória.",
+          "O artigo considera a morte um risco competitivo importante na interpretação do tempo até liberação ventilatória, com análise de sensibilidade planejada e apresentação separada de sobreviventes e não sobreviventes. Não se deve celebrar menor tempo de ventilação se ele resulta de óbito em vez de recuperação.",
+          "Mesmo que um agente mucoativo tenha utilidade em outra indicação respiratória, o resultado não respalda o seu uso rotineiro nesta população. Este ensaio não comparou técnicas específicas de higiene brônquica, nem exclui todo benefício individual em condições diferentes das estudadas."
+        ]},
+        {"t": "Conclusão", "p": [
+          "Nos pacientes selecionados com insuficiência respiratória aguda, os agentes estudados não aceleraram demonstravelmente a liberação ventilatória e estiveram associados a eventos adversos. O resultado favorece evitar sua adoção rotineira apenas com a finalidade de encurtar ventilação, mantendo avaliação individual e cuidado usual de vias aéreas."
+        ]}
+      ],
+      "limitacoes": [
+        "Estudo aberto; a decisão de retirar suporte ventilatório e a avaliação de alguns eventos podem sofrer viés.",
+        "A intensidade e a técnica da fisioterapia respiratória não foram totalmente padronizadas; uso cruzado de mucoativos pode reduzir contraste.",
+        "O ensaio não foi dimensionado para excluir interações menores ou todos os efeitos em subgrupos.",
+        "Eventos adversos raros têm intervalos amplos; análises secundárias não foram ajustadas para multiplicidade.",
+        "A amostra excluiu pessoas com doenças respiratórias crônicas que exigiam mucoativos rotineiramente, uso prévio prolongado e reações conhecidas; não extrapolar para esses cenários."
+      ],
+      "aplicacao": [
+        "Priorizar identificação da causa de retenção de secreções e avaliação da via aérea artificial, umidificação, permeabilidade e aspiração quando indicada (AARC, PMID 35078900).",
+        "Não introduzir rotineiramente carbocisteína ou hipertônica apenas para abreviar VM com base em plausibilidade fisiológica. Se houver outra indicação, discutir risco-benefício individual e evidência própria.",
+        "Monitorar broncoespasmo e dessaturação quando houver nebulização por indicação clínica. O aumento de eventos respiratórios torna inadequado considerar a hipertônica inofensiva.",
+        "Avaliar a possível contribuição de sangramento digestivo com carbocisteína em pacientes de alto risco. O resultado é um sinal de segurança, não uma estimativa precisa do risco individual."
+      ],
+      "glossario": [
+        ["Mucoativo", "Agente que interfere em propriedades do muco, sua hidratação ou eliminação."],
+        ["Ensaio fatorial 2 × 2", "Randomização de duas intervenções, cada uma presente ou ausente, produzindo quatro combinações."],
+        ["Interação", "Situação em que o efeito de uma intervenção se modifica conforme a presença da outra."],
+        ["Hazard ratio", "Razão das taxas instantâneas de ocorrência do evento modelado ao longo do seguimento. Não equivale à diferença simples das medianas."],
+        ["Risco competitivo", "Evento que impede a ocorrência de outro desfecho de interesse, como morte antes de liberação ventilatória."],
+        ["Risco relativo", "Razão entre proporções de eventos em grupos. Deve ser lido junto ao risco absoluto."]
+      ],
+      "perguntas": [
+        "Como um ensaio de quatro braços consegue estudar dois tratamentos sem limitar a comparação ao grupo de cuidado usual isolado?",
+        "Se um paciente melhora a viscosidade aparente da secreção, que dado demonstraria benefício clínico real?",
+        "Por que morte durante ventilação precisa ser considerada quando o desfecho é duração do suporte?"
+      ]
+    }
+  ],
+  "questoes": [
+    {"id":"q1","tipo":"multipla","estilo":"Caso clínico de ressuscitação hemodinâmica","banca":"Faculdade · FMB–UFBA","nivel":"aplicar","artigos":["2026-12-21-arise-fluids"],"enunciado":"Um paciente com provável foco urinário e choque séptico permanece hipotenso após 1 L de cristalóide. Está com enchimento capilar prolongado, lactato elevado e sinais de congestão. Há monitorização e suporte disponíveis. À luz do ARISE FLUIDS e da diretriz SSC 2026, qual interpretação é a mais adequada?","alternativas":["O estudo demonstrou superioridade dos vasopressores precoces para reduzir dias de internação e óbito.","Avaliar a perfusão e responsividade a volume, ponderar a congestão e iniciar/escalar vasopressor conforme a instabilidade, sem considerar nenhum braço universalmente superior.","Prosseguir com bolus seriados até normalizar o lactato, independentemente da responsividade.","Evitar qualquer administração adicional de fluido, pois a estratégia restritiva elimina a necessidade de expansão.","Esperar a instalação de acesso venoso central antes de iniciar suporte vasopressor, mesmo em choque instável."],"correta":1,"resposta":"<b>B.</b> O ensaio comparou duas estratégias após hidratação prévia e não demonstrou superioridade no desfecho principal; a SSC 2026 apoia avaliação dinâmica e individualização e admite vasopressor concomitante ao fluido no choque instável. A extrapola o resultado neutro de dias vivos fora do hospital. C usa lactato isoladamente e ignora tolerância. D confunde restrição com proibição de volume, não prevista no protocolo. E contraria a possibilidade de início periférico quando indicado e monitorizado. A pergunta testa a decisão hemodinâmica, não uma posologia universal.","releia":"ARISE FLUIDS: Como fizeram; O que encontraram; Na prática clínica."},
+    {"id":"q2","tipo":"multipla","estilo":"Interpretação de diferença absoluta de risco","banca":"Medicina · Leitura crítica de ensaios","nivel":"analisar","artigos":["2026-12-21-arise-fluids"],"enunciado":"No ARISE FLUIDS, edema pulmonar foi relatado em 0,6% no grupo vasopressor precoce e em 5,0% no grupo de fluidos. Qual interpretação quantitativa e metodológica está correta?","alternativas":["A redução relativa é 4,4%, com NNT de aproximadamente 4.","O aumento absoluto é 4,4 pontos percentuais e favorece o grupo de fluidos.","A redução absoluta é 4,4 pontos percentuais e o NNT descritivo é aproximadamente 23, mas trata-se de um desfecho de segurança sujeito a limitações do estudo aberto.","O NNT é 23 para prevenir uma morte, pois edema pulmonar equivale ao desfecho principal.","A incidência de edema não pode ser comparada porque o desfecho primário teve p=1,00."],"correta":2,"resposta":"<b>C.</b> Redução absoluta = 0,050 − 0,006 = 0,044; 1/0,044 = 22,73, aproximadamente 23 pacientes por evento de edema a menos, se o efeito observado for válido e aplicável. A confunde porcentagem relativa com pontos percentuais. B inverte a direção. D transforma um evento de segurança em mortalidade, não estudada nessa comparação como efeito confirmado. E incorre em erro de inferência: resultado primário neutro não impede investigar segurança, mas exige cautela e transparência quanto a multiplicidade e viés de avaliação.","releia":"ARISE FLUIDS: Os números que importam; O que encontraram; Limitações."},
+    {"id":"q3","tipo":"multipla","estilo":"Gasometria e interpretação do desfecho primário","banca":"Faculdade · FMB–UFBA","nivel":"analisar","artigos":["2026-12-21-soda-bic"],"enunciado":"Um ensaio duplo-cego encontrou MAKE30 de 40,2% com bicarbonato e 39,4% com placebo. A diferença absoluta ajustada foi +1,2 ponto percentual (IC 95% −7,1 a +9,4; p=0,78). Que conclusão é sustentada pelo resultado?","alternativas":["O bicarbonato comprovadamente aumenta os eventos renais maiores em 1,2 ponto percentual.","O intervalo comprova equivalência entre os tratamentos, com tolerância de 9,4 pontos percentuais.","A hipótese de superioridade foi confirmada porque a proporção de TRS foi menor com bicarbonato.","Não houve evidência de redução de MAKE30; o intervalo é compatível tanto com redução quanto com aumento do risco em magnitudes potencialmente relevantes.","A probabilidade de que os tratamentos sejam iguais é de 78%."],"correta":3,"resposta":"<b>D.</b> O IC inclui zero e efeitos nas duas direções. A confunde a estimativa pontual com certeza de aumento. B declara equivalência sem margem pré-especificada e desenho apropriado. C substitui o desfecho principal por um secundário cujo IC também cruza zero. E interpreta erroneamente o p como probabilidade da hipótese nula. O desfecho composto inclui morte, TRS e disfunção persistente; não equivale exclusivamente a TRS.","releia":"SODa-BIC: O que encontraram; ficha de estatística; dica da edição."},
+    {"id":"q4","tipo":"multipla","estilo":"Fisiopatologia aplicada e validade externa","banca":"Biomedicina · Bioquímica clínica","nivel":"analisar","artigos":["2026-12-21-soda-bic"],"enunciado":"Um médico pretende generalizar o SODa-BIC, que avaliou acidose metabólica em pacientes sob vasopressor, a um doente com perda gastrointestinal importante de bicarbonato. Qual alternativa identifica uma limitação da extrapolação e um mecanismo relevante da infusão?","alternativas":["A perda de bicarbonato digestiva foi excluída; neutralizar H⁺ com bicarbonato gera CO₂ cuja eliminação depende da ventilação alveolar.","A perda digestiva foi incluída como estrato principal; a infusão elimina CO₂ diretamente pelo rim.","O ensaio exigia cetoacidose diabética; o bicarbonato reduz carga de sódio no extracelular.","O estudo incluiu pacientes com início imediato de TRS; por isso exclui necessidade de diálise em qualquer acidemia.","O protocolo selecionou acidose respiratória isolada; corrigir o pH garante recuperação da função renal."],"correta":0,"resposta":"<b>A.</b> O protocolo excluiu perdas digestivas/urinárias relevantes de base. A reação H⁺ + HCO₃⁻ → CO₂ + H₂O exige capacidade ventilatória para remover CO₂; a carga de sódio é outro aspecto. B inverte os critérios e a via de eliminação do CO₂. C cita uma exclusão como inclusão e inverte o efeito da carga de sódio. D ignora exclusão de TRS iminente e superinterpreta o resultado. E confunde acidose metabólica com respiratória e aceita um desfecho substituto como garantia de recuperação renal.","releia":"SODa-BIC: A pergunta; ficha de aplicabilidade; Na prática clínica."},
+    {"id":"q5","tipo":"multipla","estilo":"Desenho fatorial e interpretação estatística","banca":"Medicina · Epidemiologia clínica","nivel":"analisar","artigos":["2026-12-21-march"],"enunciado":"O MARCH randomizou os pacientes em quatro grupos: cuidado usual, carbocisteína, hipertônica ou ambos. O teste de interação não encontrou evidência estatística de interação. Qual contraste estimou o efeito principal da carbocisteína?","alternativas":["Carbocisteína isolada versus hipertônica isolada, excluindo os demais grupos.","Combinação dos dois mucoativos versus cuidado usual, sem os braços isolados.","Hipertônica isolada mais combinação versus carbocisteína isolada mais cuidado usual.","Carbocisteína isolada mais combinação versus hipertônica isolada mais cuidado usual.","Carbocisteína isolada versus cuidado usual, considerando que a combinação não foi randomizada."],"correta":3,"resposta":"<b>D.</b> A comparação principal agrupa os pacientes conforme receberam ou não carbocisteína, mantendo a distribuição randomizada do outro fator. A compara tratamentos ativos entre si. B testa uma comparação diferente, de dois fármacos simultâneos. C é o contraste principal da própria hipertônica. E restringe a análise a dois braços e erra ao afirmar que o grupo combinado não foi randomizado. O teste de interação não prova ausência de todas as interações, mas integra o plano fatorial pré-especificado.","releia":"MARCH: Como fizeram; glossário de desenho fatorial e interação."},
+    {"id":"q6","tipo":"multipla","estilo":"Caso clínico de via aérea artificial e segurança","banca":"Fisioterapia · Terapia respiratória","nivel":"aplicar","artigos":["2026-12-21-march"],"enunciado":"Paciente ventilado por insuficiência respiratória aguda com secreção espessa. A equipe discute introduzir salina hipertônica de forma rotineira para abreviar a VM. No MARCH, o HR do desfecho principal foi 1,00 (IC 95% 0,91–1,10); hipoxemia na nebulização ocorreu em 4,1% versus 0,3%. Qual conduta interpretativa é mais adequada?","alternativas":["Adotar hipertônica na rotina, pois o HR=1 comprova ausência de eventos adversos.","Evitar adoção rotineira com a finalidade de reduzir VM; avaliar mecanismos de retenção, umidificação, permeabilidade e técnicas de remoção de secreção indicadas individualmente.","Abandonar aspiração e outras técnicas de remoção de secreção, pois todas foram testadas e consideradas ineficazes.","Substituir a hipertônica por carbocisteína, comprovadamente superior no ensaio e sem riscos.","Interpretar o risco relativo de hipoxemia como probabilidade individual de 13,29%, independentemente do risco basal."],"correta":1,"resposta":"<b>B.</b> Não foi demonstrada redução de duração de VM, e a hipertônica apresentou maior frequência de hipoxemia durante nebulização e broncoconstrição. A confunde desfecho primário com segurança e declara equivalência. C extrapola um estudo de fármacos para técnicas que não foram diretamente comparadas. D não é sustentada: carbocisteína também não melhorou o desfecho e apresentou sinal de sangramento digestivo. E confunde razão de risco com risco absoluto: 4,1% e 0,3% são as frequências observadas; 13,29 é a razão estimada.","releia":"MARCH: O que encontraram; Na prática clínica; Limitações."},
+    {"id":"q7","tipo":"discursiva","estilo":"Discussão integrada de caso e medicina baseada em evidências","banca":"Faculdade · FMB–UFBA","nivel":"avaliar","artigos":["2026-12-21-arise-fluids","2026-12-21-soda-bic","2026-12-21-march"],"enunciado":"Um paciente com choque séptico é transferido da emergência para a UTI após hidratação inicial, em vasopressor, com acidemia metabólica e ventilação invasiva. Apresenta secreções de difícil remoção. Durante a visita, três propostas são feitas: proibir fluidos adicionais porque ARISE FLUIDS mostrou menos edema; prescrever bicarbonato rotineiramente para evitar TRS; iniciar hipertônica nebulizada para acelerar o desmame. Redija um parecer crítico. Diferencie a evidência sobre desfechos primários, possíveis sinais de segurança e critérios clínicos que devem orientar as três decisões.","resposta":"<b>Padrão de resposta:</b> (1) ARISE FLUIDS: menor exposição a volume, mas mediana de dias vivos fora do hospital de 76 em ambos os braços. Menos edema como sinal de segurança, sem exigir proibição de fluidos; reavaliar perfusão, responsividade dinâmica, congestão, antimicrobianos e foco infeccioso. (2) SODa-BIC: diferença ajustada de MAKE30 +1,2 p.p. (IC −7,1 a +9,4). A estimativa de TRS favoreceu bicarbonato, mas não excluiu ausência de efeito. Definir etiologia, gravidade da acidemia, LRA, ventilação e indicação específica antes de decidir; não usar correção do pH como prova de benefício nem adiar TRS indicada. (3) MARCH: ausência de benefício demonstrado para tempo de ventilação e sinais de segurança respiratórios com hipertônica, digestivos com carbocisteína. Priorizar medidas de manejo de secreções de acordo com a avaliação clínica, sem instituir mucoativos rotineiramente só para reduzir VM. (4) Integrar: nenhum dos três resultados neutros prova equivalência ou que intervenções nunca sejam úteis; distinguir população, exposição, IC e desfecho primário de sinais secundários. Reavaliar o paciente e aplicar protocolos locais, não copiar os braços dos estudos como prescrição universal.","releia":"Os três artigos: resultados, limitações e aplicações; dica da semana sobre superioridade versus equivalência."}
+  ]
+}

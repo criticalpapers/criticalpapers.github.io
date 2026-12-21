@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leitura Científica</title>
+<title>Critical Papers</title>
 <meta name="description" content="3 artigos científicos por semana sobre terapia intensiva, medicina de emergência, clínica médica e fisiopatologia e medicina baseada em evidências, explicados em português.">
 <meta name="theme-color" content="#f6f3ee">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Leitura Científica">
+<meta name="apple-mobile-web-app-title" content="Critical Papers">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -260,7 +260,7 @@ nav.tab .dot{position:absolute;top:2px;left:calc(50% + 8px);width:9px;height:9px
 'use strict';
 /* ====== Configuração ====== */
 // Os dados de cada pessoa ficam em config.json (preencha pela página configurar.html).
-const CONFIG = { nome: 'Leitura Científica', marca: '', dono: '', repo: '', vapidPublica: '', indicados: { nome: 'um especialista', curto: 'Indicados' } };
+const CONFIG = { nome: 'Critical Papers', marca: '', dono: '', repo: '', vapidPublica: '', indicados: { nome: 'um especialista', curto: 'Indicados' } };
 async function carregarConfig() {
   try { const c = await (await fetch('config.json', { cache: 'no-store' })).json(); Object.assign(CONFIG, c, { indicados: Object.assign({}, CONFIG.indicados, c.indicados || {}) }); } catch (e) {}
   document.title = CONFIG.marca ? `${CONFIG.nome} · ${CONFIG.marca}` : CONFIG.nome;
@@ -341,7 +341,7 @@ function telaInicio() {
   const antigas = INDICE.edicoes.slice(1);
   return `
   <header class="mast"><div class="top"><span>${esc(CONFIG.marca)}</span><span>${dataBR(ed.data)}</span></div>
-    <h1>Leitura <span>Científica</span></h1><div class="sub">3 artigos por semana · terapia intensiva e medicina de emergência</div></header>
+    <h1>${esc(CONFIG.nome)}</h1><div class="sub">3 artigos por semana · terapia intensiva e medicina de emergência</div></header>
   <div class="stats">
     <div class="stat">${anel(tot.length ? lidos / tot.length : 0)}<span>da biblioteca lida</span></div>
     <div class="stat mg"><b>${lidos}</b><span>artigos lidos<br>de ${tot.length}</span></div>
@@ -524,14 +524,14 @@ async function telaArtigo(id) {
   <section class="box texto"><h2><span class="ic">📖</span>O artigo em português</h2>${a.secoes.map((s, i) => `<h3><span class="n">${i + 1}</span>${esc(s.t)}</h3>${s.p.map(p => `<p>${rico(p)}</p>`).join('')}`).join('')}</section>
 
   <section class="box lim"><h2><span class="ic" style="background:#fde68a">⚠️</span>Limitações</h2><ul class="lista">${a.limitacoes.map(x => `<li>${rico(x)}</li>`).join('')}</ul></section>
-  <section class="box apl"><h2><span class="ic">🏋️</span>Na prática do treino</h2><ul class="lista">${a.aplicacao.map(x => `<li>${rico(x)}</li>`).join('')}</ul></section>
+  <section class="box apl"><h2><span class="ic">🩺</span>Na prática clínica</h2><ul class="lista">${a.aplicacao.map(x => `<li>${rico(x)}</li>`).join('')}</ul></section>
   <section class="box glos"><h2><span class="ic">🔤</span>Glossário</h2>${a.glossario.map(([t, d]) => `<details><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join('')}</section>
   <section class="box perg"><h2><span class="ic" style="background:#ede9fe">💭</span>Para refletir</h2><ul class="lista">${a.perguntas.map(x => `<li>${rico(x)}</li>`).join('')}</ul></section>
 
   ${(() => { const qs = (ed.questoes || []).map((q, i) => ({ q, i })).filter(x => x.q.artigos.includes(a.id)); return qs.length ? `<section class="box"><h2><span class="ic" style="background:#ede9fe">📝</span>Questões sobre este artigo</h2>${qs.map(({ q, i }) => `<a class="qitem ${statusQ(q, gidQ(resumo.edicao, q.id))}" href="#/q/${resumo.edicao}/${encodeURIComponent(q.id)}"><div class="row"><span class="chip qe">Questão ${i + 1}</span>${chipSt(statusQ(q, gidQ(resumo.edicao, q.id)))}${q.artigos.length > 1 ? `<span class="chip st">🔗 ${q.artigos.length} artigos</span>` : ''}</div><p>${esc(resumoTexto(q.enunciado))}</p></a>`).join('')}</section>` : ''; })()}
   <section class="box minha" id="minha"><h2><span class="ic" style="background:#f5f5f4">✍️</span>Minhas observações</h2>
     <div class="estrelas" id="estrelas" aria-label="Sua nota para o artigo">${[1, 2, 3, 4, 5].map(i => `<button data-e="${i}" class="${i <= est ? 'on' : ''}" aria-label="${i} estrela${i > 1 ? 's' : ''}">★</button>`).join('')}</div>
-    <textarea id="nota" placeholder="O que você achou? O que vai aplicar com seus alunos? Dúvidas para pesquisar depois…">${esc(nota.t || '')}</textarea>
+    <textarea id="nota" placeholder="O que você achou? O que vai incorporar à sua prática clínica? Dúvidas para pesquisar depois…">${esc(nota.t || '')}</textarea>
     <div class="salvo" id="salvo">${nota.em ? 'Salvo em ' + new Date(nota.em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'Salva sozinho enquanto você escreve.'}</div></section>
   </div>
   <div class="fixo"><button class="btn full ${lido ? 'feito' : 'ink'}" id="marcar" data-id="${a.id}">${lido ? '✓ Lido em ' + new Date(lido).toLocaleDateString('pt-BR') + ' · desmarcar' : 'Marcar como lido'}</button></div>`;
@@ -705,7 +705,7 @@ document.addEventListener('click', async e => {
     if (EU.lidos[id]) { delete EU.lidos[id]; toast('Desmarcado'); }
     else {
       EU.lidos[id] = Date.now(); toast('Marcado como lido ✓');
-      if (!(EU.notas[id] && EU.notas[id].t)) setTimeout(() => modal('<h3>Boa leitura! ✓</h3><p>Quer anotar o que vai levar deste artigo para o treino dos seus alunos? Anotar ajuda a fixar.</p>', [{ t: 'Agora não' }, { t: 'Anotar', cls: 'prim', f: () => { $('#nota').focus(); $('#minha').scrollIntoView({ behavior: 'smooth' }); } }]), 300);
+      if (!(EU.notas[id] && EU.notas[id].t)) setTimeout(() => modal('<h3>Boa leitura! ✓</h3><p>Quer anotar o que vai levar deste artigo para sua prática clínica? Anotar ajuda a fixar.</p>', [{ t: 'Agora não' }, { t: 'Anotar', cls: 'prim', f: () => { $('#nota').focus(); $('#minha').scrollIntoView({ behavior: 'smooth' }); } }]), 300);
     }
     salvar();
     const lido = EU.lidos[id];
