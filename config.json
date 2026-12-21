@@ -1,11 +1,11 @@
 {
-  "nome": "Leitura Científica",
-  "marca": "SEU NOME",
-  "dono": "SEU NOME",
-  "repo": "SEU-USUARIO/artigos",
-  "site": "https://SEU-USUARIO.github.io/artigos/",
-  "email": "seu-email@exemplo.com",
-  "vapidPublica": "",
+  "nome": "Critical Papers",
+  "marca": "AXISMED",
+  "dono": "AXISMED",
+  "repo": "fabiogonzagas/artigos",
+  "site": "https://fabiogonzagas.github.io/artigos/",
+  "email": "fabiogonzaga.consultoria@gmail.com",
+  "vapidPublica": "BGqJp_TBvLKawiE6oFiz7kyCs5coCZ-XbAVaSR0y8-CWVeVOGDLlVkwZMkGD9TsthFdP9Xg8CRm14BJyHJJpqjA",
   "indicados": {
     "nome": "um especialista",
     "curto": "Indicados"
