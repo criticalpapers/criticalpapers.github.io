@@ -260,6 +260,8 @@ nav.tab .dot{position:absolute;top:2px;left:calc(50% + 8px);width:9px;height:9px
 .qnav a{font-weight:700;color:#6d28d9;text-decoration:none;font-size:15px}
 .qcta{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f5f3ff;border:1.5px solid #ddd6fe;border-radius:var(--r);padding:14px 16px;margin-top:14px;text-decoration:none;color:var(--ink)}
 .qcta b{display:block;font-size:16px} .qcta small{color:var(--ink2);font-size:13px} .qcta .seta{font-size:22px;color:#6d28d9}
+
+.cp-account-strip{display:flex;justify-content:flex-end;padding:12px 0 0;min-height:32px}.cp-account-link{font-size:13px;text-decoration:none;display:flex;align-items:center;gap:6px;color:#315855;font-weight:750;padding:5px 10px;border:1px solid #c7ded9;background:#f4faf7;border-radius:40px}.cp-dot{display:inline-block;border-radius:50%;width:7px;height:7px;background:#9ca3af}.cp-dot.connected{background:#19805f}.cp-auth{max-width:530px;margin-left:auto;margin-right:auto;display:block}.cp-auth h2{margin:0 0 12px}.cp-auth p{color:var(--ink2);font-size:15px;line-height:1.6}.cp-auth label{display:flex;flex-direction:column;gap:6px;font-weight:650;font-size:14px;color:var(--ink);margin:12px 0}.cp-auth input{width:100%;min-height:48px;font:inherit;box-sizing:border-box;border:1px solid var(--rule);border-radius:12px;padding:11px 13px;background:var(--card);color:var(--ink)}.cp-auth button.full{margin:12px 0 0}.cp-auth button:disabled{opacity:.55;cursor:not-allowed}.cp-google{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--rule);border-radius:13px;background:#fff;color:#252525;font:650 15px Inter,system-ui;cursor:pointer}.cp-google-g{font-size:22px;font-weight:750;color:#4285f4}.cp-or{text-align:center;margin:13px 0;color:var(--ink3);font-size:13px}.cp-text-btn{display:block;margin:16px auto 0;text-decoration:underline;color:#146b5d;background:transparent;border:0;cursor:pointer;font-weight:650}.cp-skip{display:block;text-align:center;margin:16px 0 0;color:#146b5d;text-decoration:none;font-size:15px;font-weight:650}.cp-feedback{background:#fff7e6;border:1px solid #f2d6ab;padding:10px 12px;border-radius:10px;font-size:14px!important}.cp-auth small{display:block;color:var(--ink3);font-size:12px;margin:8px 0}.cp-user-email{overflow-wrap:anywhere;font-weight:650}.cp-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 0}.cp-metrics div{padding:10px 5px;border-radius:12px;background:#edf6f3;text-align:center}.cp-metrics strong{font-size:22px;color:#165d51}.cp-metrics small{margin:0;font-size:11px}.cp-danger{color:#a12626!important;border-color:#cda7a7!important}.cp-auth #cp-sync-status{color:#146b5d;font-size:13px}
 </style>
 </head>
 <body>
@@ -267,6 +269,7 @@ nav.tab .dot{position:absolute;top:2px;left:calc(50% + 8px);width:9px;height:9px
 <nav class="tab" id="nav"></nav>
 <div class="toast" id="toast"></div>
 
+<script src="conta.js"></script>
 <script>
 'use strict';
 /* ====== Configuração ====== */
@@ -287,9 +290,10 @@ const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov'
 
 /* ====== Dados do leitor (guardados neste aparelho) ====== */
 const CHAVE = 'leitura-cientifica.v1';
-let EU = (() => { try { return Object.assign({ lidos: {}, notas: {}, estrelas: {}, questoes: {}, vistoAte: '', backupEm: 0 }, JSON.parse(localStorage.getItem(CHAVE) || '{}')); } catch (e) { return { lidos: {}, notas: {}, estrelas: {}, questoes: {}, vistoAte: '', backupEm: 0 }; } })();
+function lerVisitante() { try { return Object.assign({lidos:{},notas:{},estrelas:{},questoes:{},vistoAte:'',backupEm:0}, JSON.parse(localStorage.getItem(CHAVE)||'{}')); } catch { return {lidos:{},notas:{},estrelas:{},questoes:{},vistoAte:'',backupEm:0}; } }
+let EU = lerVisitante();
 if (!EU.questoes) EU.questoes = {};
-function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(EU)); } catch (e) { toast('Não deu para salvar neste aparelho'); } }
+function salvar() { if (window.CPConta?.active()) { window.CPConta.save(EU); return; } try { localStorage.setItem(CHAVE, JSON.stringify(EU)); } catch (e) { toast('Não deu para salvar neste aparelho'); } }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 /* ====== Utilitários ====== */
@@ -592,7 +596,7 @@ function telaAjustes() {
   <section class="box"><h2><span class="ic" style="background:var(--mg-l)">🔔</span>Avisos de edição nova</h2><p style="margin:0;color:var(--ink2);font-size:15px">Todo sábado de manhã chegam 3 artigos novos. Ative para receber uma notificação neste aparelho.</p>${blocoNotif}</section>
   ${!instalado ? `<section class="box"><h2><span class="ic" style="background:var(--mg-l)">📲</span>Colocar na tela inicial</h2><ol class="passos">${ios ? '<li>No Safari, toque em <b>Compartilhar</b>.</li><li>Toque em <b>Adicionar à Tela de Início</b>.</li>' : '<li>No Chrome, toque nos <b>três pontinhos</b>.</li><li>Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li>'}</ol><div class="btns" id="instalar"></div></section>` : ''}
   <section class="box"><h2><span class="ic" style="background:#e9f8ef">💾</span>Backup das suas anotações</h2>
-    <p style="margin:0;color:var(--ink2);font-size:15px">Os artigos lidos, as estrelas e as anotações ficam guardados neste aparelho (${Object.keys(EU.lidos).length} lido${Object.keys(EU.lidos).length === 1 ? '' : 's'}, ${nNotas} anotaç${nNotas === 1 ? 'ão' : 'ões'}). Faça um backup de vez em quando e use “Restaurar” para levar para outro aparelho.</p>
+    <p style="margin:0;color:var(--ink2);font-size:15px">${window.CPConta?.active()?'A conta sincroniza seus dados; este arquivo é uma cópia de segurança':'Como visitante, os dados ficam guardados neste aparelho'} (${Object.keys(EU.lidos).length} lido${Object.keys(EU.lidos).length === 1 ? '' : 's'}, ${nNotas} anotaç${nNotas === 1 ? 'ão' : 'ões'}). Faça um backup de vez em quando e use “Restaurar” para levar para outro aparelho.</p>
     ${EU.backupEm ? `<div class="status">Último backup: ${new Date(EU.backupEm).toLocaleDateString('pt-BR')}</div>` : ''}
     <div class="btns"><button class="btn ink" id="exportar">Salvar backup</button><button class="btn line" id="importar">Restaurar</button></div>
     <input type="file" id="arquivo" accept="application/json,.json" hidden></section>
@@ -703,19 +707,21 @@ async function render() {
     else if (h === '#/questoes') { html = await telaQuestoes(); aba = 'quest'; }
     else if (h.startsWith('#/questoes/')) { html = await telaQuestoes(decodeURIComponent(h.slice(11))); aba = ''; }
     else if (h.startsWith('#/q/')) { const [qe, qq] = h.slice(4).split('/'); if (QATUAL !== h) { QSEL = null; QATUAL = h; } html = await telaQuestao(qe, decodeURIComponent(qq || '')); aba = ''; }
+    else if (h === '#/conta' && window.CPConta) { html = `<div class="sec-t" style="margin-top:18px"><h2>Perfil</h2></div>${window.CPConta.form()}`; aba = ''; }
     else if (h === '#/notas') { html = telaNotas(); aba = 'notas'; }
     else if (h === '#/ajustes') { html = telaAjustes(); aba = 'ajustes'; }
     else html = telaInicio();
   } catch (e) {
     html = `<div class="vazio">Não deu para carregar as edições. Confira a internet e tente de novo.<br><br><button class="btn ink" onclick="location.reload()">Tentar de novo</button></div>`;
   }
-  app.innerHTML = html; nav(aba);
+  app.innerHTML = (window.CPConta ? window.CPConta.bar() : '') + html; nav(aba);
   if (aba === 'inicio' && INDICE && INDICE.edicoes[0]) {
     montarDica(INDICE.edicoes[0].id, $('#dica'));
     // a edição mais nova conta como vista depois de aberta a tela inicial
-    if (ehNovo(INDICE.edicoes[0])) { setTimeout(() => { EU.vistoAte = INDICE.edicoes[0].id; salvar(); }, 1500); }
+    const leitorAtual=EU;
+    if (ehNovo(INDICE.edicoes[0])) { setTimeout(() => { if(EU!==leitorAtual)return; EU.vistoAte = INDICE.edicoes[0].id; salvar(); }, 1500); }
     const m0 = (INDICE.menno || [])[0];
-    if (m0 && ehNovoMenno(m0)) { setTimeout(() => { EU.vistoMenno = m0.id; salvar(); }, 1500); }
+    if (m0 && ehNovoMenno(m0)) { setTimeout(() => { if(EU!==leitorAtual)return; EU.vistoMenno = m0.id; salvar(); }, 1500); }
   }
   if (h.startsWith('#/e/')) montarDica(h.slice(4), $('#dica'));
   if (aba === 'bib') listaBiblioteca();
@@ -764,10 +770,8 @@ document.addEventListener('input', e => {
   if (e.target.id === 'nota') {
     const id = $('#marcar').dataset.id, v = e.target.value;
     $('#salvo').textContent = 'Salvando…';
-    clearTimeout(tNota); tNota = setTimeout(() => {
-      if (v.trim()) EU.notas[id] = { t: v, em: Date.now() }; else delete EU.notas[id];
-      salvar(); $('#salvo').textContent = 'Salvo ✓ ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-    }, 500);
+    if (v.trim()) EU.notas[id] = { t:v, em:Date.now() }; else delete EU.notas[id];
+    salvar(); if ($('#salvo')) $('#salvo').textContent = window.CPConta?.active() ? 'Salvo neste aparelho · sincronização automática' : 'Salvo ✓ ' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'});
   }
 });
 addEventListener('scroll', () => { const b = $('#bar'); if (b) { const d = document.documentElement; b.style.width = Math.min(100, (scrollY / Math.max(1, d.scrollHeight - innerHeight)) * 100) + '%'; } }, { passive: true });
@@ -780,6 +784,7 @@ document.addEventListener('visibilitychange', async () => {
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 render();
+if(window.CPConta) window.CPConta.boot({guest:lerVisitante,current:()=>EU,update:state=>{EU=state; QSEL=null; QATUAL='';},render:()=>{const y=scrollY; render().then(()=>scrollTo(0,y));}});
 </script>
 </body>
 </html>

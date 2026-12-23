@@ -51,3 +51,10 @@ Em `comentarios/AAAA-MM-DD.json` use id, titulo, resumo, minutos, abertura, seco
 - O workflow só usa a inscrição privada na branch main. Guarda exclusivamente datas de envio no repositório, não escreve endpoints ou chaves nos logs. A publicação não depende de o aparelho estar cadastrado.
 - Um iPhone por vez. Se trocar de aparelho, reative e atualize PUSH_IPHONE. Se a inscrição expirar, o workflow indica que é preciso atualizar o segredo. Para desligar, desative no app e remova PUSH_IPHONE no GitHub.
 - Para mandar uma mensagem manual: Actions → Avisar edição nova → Run workflow, desmarque teste, preencha a mensagem e execute. Não coloque dados pessoais na mensagem.
+
+
+## Contas de leitores (Supabase)
+
+O site continua público para visitantes. A tela Perfil permite usar contas individuais. `auth-config.json` contém somente URL e chave **publicável** (não é chave de administração); não coloque senhas, tokens privados, chaves de serviço, credenciais Google ou SMTP no repositório. O cliente oficial do Supabase é carregado em versão fixada. As operações de conta são direcionadas ao Supabase por HTTPS. `conta.js` separa os registros por conta, salva mudanças por item e conserva dados de visitante em armazenamento separado. Importação do visitante requer escolha explícita. As anotações são educacionais; não inclua dados identificáveis de pacientes. O administrador dispõe de função de estatísticas agregadas, sem leitura de notas na interface. Ative RLS e teste o isolamento antes de disponibilizar a criação de contas. Não altere `conta.js`, `auth-config.json` nem regras do Supabase durante as publicações semanais.
+
+O envio de confirmação e recuperação para leitores externos depende de SMTP transacional configurado (mantenha confirmação obrigatória). Só defina emailPublicSignup como true após testes de entrega. Google depende de Client ID/Secret configurados privadamente no Supabase e publicação do app OAuth no Google; só defina googleEnabled como true após testar. O modo de visitante nunca depende de login. As notificações múltiplas ainda precisam de configuração de backend; o registro privado original não foi alterado.

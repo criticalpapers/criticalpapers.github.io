@@ -1,8 +1,8 @@
 // Leitura Científica — service worker
 // Páginas e edições: busca a versão nova na rede e usa a cópia guardada sem internet.
 // Ícones e fontes: usa a cópia guardada.
-const CACHE = 'leitura-cientifica-v2';
-const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png', './edicoes/index.json', './config.json', './comentarios/index.json'];
+const CACHE = 'leitura-cientifica-v3';
+const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png', './edicoes/index.json', './config.json', './comentarios/index.json', './conta.js', './auth-config.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(BASE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))));
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
     if (url.pathname === base.pathname || url.pathname === base.pathname + 'index.html') e.respondWith(redePrimeiro(req, './index.html'));
     return;
   }
-  if (url.origin === location.origin && url.pathname.endsWith('.json')) { e.respondWith(redePrimeiro(req)); return; }
+  if (url.origin === location.origin && (url.pathname.endsWith('.json') || url.pathname.endsWith('/conta.js'))) { e.respondWith(redePrimeiro(req)); return; }
   const fonte = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin === location.origin || fonte) {
     e.respondWith(caches.match(req).then(h => h || fetch(req).then(r => {
