@@ -1,75 +1,97 @@
 {
   "id": "2026-12-21",
-  "titulo": "O monitor melhora. E o paciente?",
-  "resumo": "Três armadilhas da UTI: responsividade a volume sem necessidade de volume, pH corrigido sem causa tratada e secreção fluida sem via aérea desobstruída.",
-  "minutos": 5,
-  "abertura": "Os três ensaios desta edição desafiam um hábito confortável: tratar um número ou um mecanismo isolado e esperar que isso se traduza automaticamente em benefício clínico. O mais interessante não é decretar que fluidos, bicarbonato ou mucoativos sejam inúteis. É reconhecer o ponto em que uma intervenção deixa de ser a solução para o problema do paciente e passa a ser uma nova fonte de problemas.",
-  "pontos": [
+  "titulo": "O VTI subiu. E daí? Por que responsividade a volume não é indicação de volume",
+  "resumo": "Um teste de elevação passiva das pernas pode ser positivo mesmo quando o próximo bolus é uma má ideia. Três perguntas diferentes estão escondidas dentro da mesma decisão.",
+  "minutos": 9,
+  "abertura": "Imagine dois pacientes no mesmo plantão. Ambos estão com choque séptico, já receberam ressuscitação inicial e têm VTI de 14 cm. Durante a elevação passiva das pernas, o VTI sobe para 16 cm em ambos.\n\nNo paciente A, há sinais de hipoperfusão e suspeita de déficit de pré-carga, sem sinais claros de intolerância ao volume. No paciente B, há disfunção de ventrículo direito, congestão venosa importante e piora da oxigenação. Os números do teste são idênticos. A decisão clínica deveria ser idêntica?\n\nEste é um caso hipotético. A diferença entre os pacientes não está nos 2 cm de VTI. Está no que você espera ganhar com o fluido — e no preço que o organismo precisará pagar por ele.",
+  "secoes": [
     {
-      "titulo": "Um teste de responsividade positivo não é uma prescrição de soro",
-      "artigo": "2026-12-21-arise-fluids",
-      "provocacao": "Um paciente séptico congesto pode continuar responsivo a volume. Parece paradoxal até lembrar que aumentar o débito cardíaco e melhorar a perfusão tecidual não são a mesma coisa.",
-      "fisiologia": "Pense em duas perguntas independentes: aumentar a pré-carga produziria mais fluxo? E o paciente toleraria o custo desse aumento de pré-carga? A elevação passiva das pernas pode ajudar na primeira, se o efeito for medido por uma variável de fluxo (por exemplo, VTI) com técnica adequada. Na segunda, entram congestão pulmonar, função ventricular direita, complacência e pressão venosa. Na presença de congestão, a pressão de perfusão de um órgão pode ser prejudicada mesmo com uma pressão arterial aparentemente satisfatória. Uma resposta transitória de fluxo não garante benefício durável.",
-      "evidencia": "No ARISE FLUIDS, a diferença no volume de 24 horas foi de aproximadamente 1,1 L a favor da estratégia vasopressora precoce, mas ambas alcançaram mediana de 76 dias vivos fora do hospital em 90 dias. O menor edema pulmonar relatado com menos fluido é um sinal de segurança relevante, não demonstra superioridade geral. A análise de tolerância a fluidos aqui é uma extrapolação fisiológica, não um algoritmo validado por esse ensaio.",
-      "beiraLeito": "Quando a hipotensão persiste após a ressuscitação inicial, separe a necessidade de aumentar fluxo da necessidade de aumentar pressão arterial. Reavalie perfusão, provável causa e congestão; use testes dinâmicos quando confiáveis. Não transforme um VTI que sobe em ordem automática de expansão. Tampouco use um achado isolado de congestão para negar volume quando há hipovolemia relevante.",
-      "limite": "Não extrapolar estratégias de choque séptico para hemorragia, choque cardiogênico ou hipovolemia não tratada. A decisão depende de avaliação clínica e diretrizes, não apenas de POCUS."
+      "titulo": "O problema com a pergunta que fazemos",
+      "paragrafos": [
+        "A pergunta mais comum à beira do leito é: «O paciente é responsivo a volume?». Ela parece muito sensata. O problema é que, frequentemente, ela está sendo usada para responder a uma pergunta diferente: «Devo administrar mais volume?».",
+        "Responsividade descreve uma propriedade hemodinâmica: o fluxo pode aumentar se a pré-carga aumentar. Necessidade de volume é uma indicação terapêutica. Tolerância descreve o risco de dano, por exemplo, de edema pulmonar ou congestão venosa. Não existe nenhum motivo fisiológico para que as três variáveis sempre caminhem juntas."
+      ],
+      "figura": {
+        "arquivo": "comentarios/figuras/2026-12-21-dois-pacientes.svg",
+        "alt": "Dois pacientes hipotéticos têm a mesma elevação de VTI de 14 para 16 cm, mas um tem baixa suspeita de intolerância e o outro apresenta congestão importante.",
+        "legenda": "Figura 1. Exemplo hipotético: aumento de VTI de 14,3% em ambos, supondo medida confiável e condições comparáveis. O teste não mede o risco de congestão."
+      }
     },
     {
-      "titulo": "Bicarbonato pode melhorar a gasometria e aumentar o trabalho ventilatório",
-      "artigo": "2026-12-21-soda-bic",
-      "provocacao": "Imagine duas gasometrias com o mesmo pH e o mesmo bicarbonato: uma após perda digestiva de base, outra durante choque com produção persistente de ácidos. O número é igual. O problema a resolver, não.",
-      "fisiologia": "A reação do bicarbonato com íons hidrogênio produz CO₂, que precisa ser eliminado pela ventilação. Em pacientes com reserva ventilatória limitada, uma carga adicional de CO₂ pode ser relevante. Elevar o pH extracelular não demonstra que a perfusão, a causa da acidose ou a função renal tenham melhorado. Por outro lado, reposição de base em perdas reais de bicarbonato e acidemia grave com LRA são cenários diferentes da tentativa de simplesmente normalizar lactato ou pH.",
-      "evidencia": "O composto renal e mortalidade do SODa-BIC ocorreu em 40,2% com bicarbonato e 39,4% com placebo. O ensaio não demonstrou benefício nesse desfecho e o intervalo de confiança permite efeitos menores em ambas as direções. Como o estudo selecionou pacientes com limites de PaCO₂, sua população não representa todos os pacientes com acidose mista grave. Não é evidência de proibição universal do bicarbonato.",
-      "beiraLeito": "Antes de discutir bicarbonato, explicite o mecanismo da acidemia, a capacidade de compensação ventilatória, a trajetória da perfusão, o potássio, a função renal e o balanço hídrico. Se a intervenção for considerada por uma indicação clínica específica, defina o objetivo e o que motivaria reavaliação. Evite prolongar uma tentativa de correção química quando há indicação estabelecida de terapia renal substitutiva.",
-      "limite": "Essa análise não estabelece limiar ou dose de bicarbonato. A SSC 2026 distingue acidemia hipoperfusional de acidemia grave com LRA; a abordagem deve depender do paciente e da indicação."
+      "titulo": "Dois compartimentos, duas consequências",
+      "paragrafos": [
+        "Quando acrescentamos fluido ao sistema circulatório, parte do efeito desejado é aumentar a pressão de enchimento sistêmico e o retorno venoso. Se o coração tem reserva de pré-carga, o volume sistólico pode subir. Isso é o que tentamos inferir com um teste dinâmico.",
+        "Mas o aumento da pressão venosa também pode ser indesejável. Pense em um órgão entre dois territórios: o sangue entra pelo lado arterial e precisa encontrar uma saída pelo lado venoso. Se a pressão à saída aumenta, o gradiente de perfusão efetivo pode diminuir, mesmo que a PAM continue igual. No rim essa relação é mais complexa do que PAM menos PVC, mas a analogia ajuda a lembrar que pressão venosa não é hemodinamicamente neutra.",
+        "O ventrículo direito acrescenta outra dificuldade. Dilatação e elevação de suas pressões de enchimento podem piorar a interação entre os ventrículos e a congestão sistêmica. Portanto, uma resposta inicial favorável de fluxo é apenas parte da história. O benefício deve persistir, e não gerar uma nova limitação."
+      ],
+      "destaque": "A curva de Frank-Starling responde à pergunta sobre fluxo. Ela não é uma curva de segurança do fluido.",
+      "figura": {
+        "arquivo": "comentarios/figuras/2026-12-21-gradiente.svg",
+        "alt": "Esquema qualitativo: nos dois cenários a pressão arterial é semelhante; quando a pressão de saída venosa está elevada, o gradiente disponível para perfusão pode ser menor.",
+        "legenda": "Figura 2. Ilustração fisiológica conceitual, sem valores reais ou cálculo de perfusão renal; o gradiente depende do órgão, das pressões locais e de outros fatores."
+      }
     },
     {
-      "titulo": "Antes de prescrever um mucoativo, localize o problema mecânico",
-      "artigo": "2026-12-21-march",
-      "provocacao": "Se o pico de pressão aumenta abruptamente em um paciente ventilado e a pressão de platô permanece semelhante, a prioridade pode ser investigar resistência aumentada da via aérea, não adicionar medicação para secreções à prescrição diária.",
-      "fisiologia": "No modo volume-controlado, com fluxo e condições comparáveis e sem esforço importante, o gradiente entre pico e platô ajuda a separar o componente resistivo do componente elástico. Tubo dobrado, secreção, broncoespasmo ou problema no circuito podem elevar resistência. Se pico e platô sobem juntos, é necessário considerar também elastância, volume, auto-PEEP e outras causas. Nenhum desses padrões sozinho fecha diagnóstico. O mecanismo causal muda a intervenção mais útil.",
-      "evidencia": "O MARCH não encontrou redução significativa da duração da ventilação com carbocisteína ou salina hipertônica. Houve mais hipoxemia durante nebulização hipertônica. Esse resultado avalia tratamento mucoativo de rotina nessa população, não substitui avaliação e tratamento urgentes de obstrução mecânica aguda, nem responde por todas as doenças crônicas com indicação específica de mucoativos.",
-      "beiraLeito": "Na deterioração ventilatória aguda, reavalie o paciente, a via aérea artificial, o circuito, as curvas e as condições hemodinâmicas; trate causas reversíveis identificadas conforme protocolos de emergência. Em retenção não aguda, verifique umidificação, técnica de aspiração e fisioterapia indicadas antes de presumir que fluidificar secreção vai reduzir a duração da ventilação.",
-      "limite": "Não usar a interpretação do gradiente pico-platô como substituto de avaliação presencial ou atrasar o manejo de uma emergência respiratória."
+      "titulo": "O teste reversível: uma vantagem, não um veredito",
+      "paragrafos": [
+        "A elevação passiva das pernas (PLR) é interessante porque desloca sangue em direção ao compartimento central temporariamente, sem que seja necessário infundir uma bolsa de solução. Se a pré-carga aumenta e o débito também aumenta, há evidência de reserva de pré-carga.",
+        "Uma metanálise de Monnet et al. encontrou como melhor ponto de corte um aumento do débito cardíaco de cerca de 10% (±2%). Quando a resposta é inferida apenas pela pressão de pulso, a sensibilidade é menor. [1] O teste deve ser interpretado com monitorização de fluxo confiável; a mudança do VTI é útil em condições técnicas adequadas, com medida rápida e repetível, e sem assumir que mede o débito se frequência cardíaca ou outras condições mudaram.",
+        "Um sinal negativo confiável enfraquece a hipótese de que mais pré-carga produzirá o aumento de fluxo esperado. Um resultado duvidoso é outra categoria: não foi possível responder à pergunta. Não confunda uma medida ruim com ausência de responsividade."
+      ]
+    },
+    {
+      "titulo": "O que o ARISE FLUIDS nos ensinou — e o que ele não testou",
+      "paragrafos": [
+        "O ensaio randomizou adultos com choque séptico na emergência para estratégias de menor volume com vasopressor mais precoce ou maior volume com vasopressor mais tardio. A estratégia com vasopressor precoce poupou aproximadamente 1,1 litro nas primeiras 24 horas. Nas duas estratégias, a mediana foi de 76 dias vivos fora do hospital até o dia 90 (diferença de 0 dias; IC95% −2,7 a 2,7). Edema pulmonar foi reportado em 0,6% versus 5,0%, respectivamente. [2]",
+        "O resultado é útil por duas razões. Primeiro, não sustenta que a estratégia com menor volume seja universalmente superior no desfecho primário. Segundo, a diferença no edema pulmonar reforça por que o custo do fluido merece atenção — um sinal de segurança que não resolve sozinho a escolha da estratégia. O estudo não randomizou os dois fenótipos do nosso exemplo e não validou uma regra baseada em PLR ou congestão. Tampouco demonstrou equivalência formal.",
+        "A Surviving Sepsis Campaign de 2026 mantém uma recomendação condicional de ressuscitação inicial com cristaloide, com reavaliação frequente. Após a ressuscitação inicial, admite estratégia liberal ou restritiva conforme características do paciente e do serviço, e sugere parâmetros dinâmicos em vez de variáveis estáticas ou exame isoladamente. [3]"
+      ],
+      "artigo": "2026-12-21-arise-fluids"
+    },
+    {
+      "titulo": "Separando as três perguntas na beira do leito",
+      "paragrafos": [
+        "Depois de iniciar ressuscitação apropriada, diante da hipoperfusão persistente, tente distinguir três coisas. A primeira é se há um problema de perfusão que possa ser corrigido por aumento de fluxo decorrente de pré-carga. A segunda é se o fluxo realmente aumentaria com mais pré-carga. A terceira é se a intervenção tem uma relação benefício-risco aceitável.",
+        "Observe a perfusão junto à evolução clínica: tempo de enchimento capilar, estado mental e diurese quando interpretáveis, tendência do lactato dentro do contexto e avaliação hemodinâmica. Avalie tolerância com oxigenação, congestão pulmonar, ecocardiografia e sinais de congestão venosa contextualizados. Nenhum desses sinais isoladamente indica ou contraindica volume. [3–4]",
+        "Quando a avaliação favorece volume, o objetivo deve ser definido antes da intervenção, com monitorização e reavaliação. Quando não favorece, investigue o mecanismo da hipoperfusão e alternativas apropriadas a ele, em vez de simplesmente trocar soro por vasopressor de forma automática."
+      ],
+      "figura": {
+        "arquivo": "comentarios/figuras/2026-12-21-fluxo.svg",
+        "alt": "Fluxograma conceitual pós-ressuscitação inicial: hipoperfusão persistente respondível a pré-carga, teste de responsividade confiável, tolerância e balanço benefício-risco; se não, reavaliar mecanismo; se sim, considerar exposição monitorizada e reavaliar.",
+        "legenda": "Figura 3. Mapa de raciocínio para discussão clínica, não protocolo validado de prescrição. Não substitui ressuscitação imediata, controle de foco, avaliação de causas urgentes e diretrizes."
+      }
+    },
+    {
+      "titulo": "Onde esse raciocínio pode nos enganar",
+      "lista": [
+        "Evitar fluido a qualquer custo é tão inadequado quanto administrá-lo apenas porque a PLR é positiva: hipovolemia real pode exigir expansão.",
+        "Uma PVC elevada ou linhas B no ultrassom não são, isoladamente, prova de que o paciente não tolerará volume.",
+        "Uma elevação transitória do VTI não mostra que a perfusão tecidual vai melhorar de modo sustentado. Reavaliar o resultado clínico é indispensável.",
+        "O raciocínio não é um algoritmo para hemorragia ativa, choque obstrutivo ou situações que exigem ressuscitação emergencial específica."
+      ]
     }
   ],
-  "fechamento": "O hábito que vale testar no próximo plantão: antes de qualquer intervenção, escreva mentalmente qual mecanismo ela pretende corrigir, qual desfecho do paciente deveria melhorar e qual sinal indicaria que ela está fazendo mal. Se a única resposta for um número mais bonito, ainda falta uma parte da decisão.",
+  "fechamento": "O próximo bolus precisa ter uma indicação, um efeito esperado e uma estratégia de reavaliação. O teste dinâmico resolve apenas uma dessas perguntas. Em vez de perguntar somente se o paciente é responsivo, pergunte: existe um problema corrigível com volume, há evidência de que o fluxo aumentará, e ele tolerará o preço desse aumento?",
   "referencias": [
     {
-      "titulo": "ARISE FLUIDS — NEJM, 2026 (ensaio clínico)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42274006/"
+      "titulo": "[1] Monnet X, Marik PE, Teboul JL. Passive leg raising for predicting fluid responsiveness: a systematic review and meta-analysis. Intensive Care Med, 2016.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26825952/"
     },
     {
-      "titulo": "SODa-BIC — NEJM, 2026 (ensaio clínico)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42283370/"
+      "titulo": "[2] ARISE FLUIDS Investigators. Vasopressors or Fluids in Early Septic Shock. NEJM, 2026. DOI: 10.1056/NEJMoa2516225.",
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2516225"
     },
     {
-      "titulo": "MARCH — NEJM, 2026 (ensaio clínico)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42267821/"
-    },
-    {
-      "titulo": "Surviving Sepsis Campaign 2026 (diretriz)",
+      "titulo": "[3] Surviving Sepsis Campaign. International Guidelines for Management of Sepsis and Septic Shock, 2026.",
       "url": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
     },
     {
-      "titulo": "AARC — aspiração de vias aéreas artificiais, 2022 (diretriz)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/35078900/"
-    },
-    {
-      "titulo": "EMCrit/IBCC — distúrbios metabólicos ácido-base (leitura complementar, Josh Farkas)",
-      "url": "https://emcrit.org/ibcc/agma/"
-    },
-    {
-      "titulo": "PulmCrit — BICAR-ICU e fisiologia do pH (comentário complementar, Josh Farkas, 2018)",
-      "url": "https://emcrit.org/pulmcrit/bicar-icu/"
-    },
-    {
-      "titulo": "Argaiz et al. — responsividade e tolerância a fluidos (revisão, 2022)",
+      "titulo": "[4] Argaiz ER et al. Fluid management in acute kidney injury: from evaluating fluid responsiveness towards assessment of fluid tolerance. Eur Heart J Acute Cardiovasc Care, 2022.",
       "url": "https://pubmed.ncbi.nlm.nih.gov/36069621/"
     },
     {
-      "titulo": "Hess — mecânica respiratória na ventilação mecânica (revisão, 2014)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/25336536/"
+      "titulo": "Referência editorial de abordagem didática: Josh Farkas, PulmCrit — Rocketamine vs. keturonium for rapid sequence intubation (2017).",
+      "url": "https://emcrit.org/pulmcrit/pulmcrit-rocketamine-vs-keturonium-rapid-sequence-intubation/"
     }
   ]
 }
