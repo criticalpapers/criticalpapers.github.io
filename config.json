@@ -2,10 +2,10 @@
   "nome": "Critical Papers",
   "marca": "AXISMED",
   "dono": "AXISMED",
-  "repo": "fabiogonzagas/artigos",
-  "site": "https://fabiogonzagas.github.io/artigos/",
+  "repo": "criticalpapers/criticalpapers.github.io",
+  "site": "https://criticalpapers.github.io/",
   "email": "fabiogonzaga.consultoria@gmail.com",
-  "vapidPublica": "BGqJp_TBvLKawiE6oFiz7kyCs5coCZ-XbAVaSR0y8-CWVeVOGDLlVkwZMkGD9TsthFdP9Xg8CRm14BJyHJJpqjA",
+  "vapidPublica": "",
   "indicados": {
     "nome": "um especialista",
     "curto": "Indicados"

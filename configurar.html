@@ -73,8 +73,11 @@ ol{padding-left:20px;margin:8px 0 0;color:var(--ink2);font-size:15px}li{margin:5
 const $ = s => document.querySelector(s);
 const b64url = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 // Preenche usuário e repositório a partir do endereço (usuario.github.io/repositorio/)
-(() => { const m = location.hostname.match(/^([^.]+)\.github\.io$/); if (m) { $('#usuario').value = m[1]; const r = location.pathname.split('/')[1]; if (r && !r.endsWith('.html')) $('#repo').value = r; } })();
+(() => { const m = location.hostname.match(/^([^.]+)\.github\.io$/); if (m) { $('#usuario').value = m[1]; const r = location.pathname.split('/')[1]; $('#repo').value = r && !r.endsWith('.html') ? r : `${m[1]}.github.io`; } })();
 fetch('config.json', { cache: 'no-store' }).then(r => r.json()).then(c => {
+  if (c.repo && c.repo.includes('/')) { const [owner, repo] = c.repo.split('/'); $('#usuario').value = owner; $('#repo').value = repo; }
+  if (c.nome) $('#nome').value = c.nome;
+  if (c.indicados?.nome && c.indicados.nome !== 'um especialista') $('#esp').value = c.indicados.nome;
   if (c.vapidPublica) $('#ja').style.display = 'block';
   if (c.marca && c.marca !== 'SEU NOME') $('#marca').value = c.marca;
   if (c.dono && c.dono !== 'SEU NOME') $('#dono').value = c.dono;
@@ -87,7 +90,8 @@ $('#gerar').onclick = async () => {
   const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
   const publica = b64url(new Uint8Array(await crypto.subtle.exportKey('raw', k.publicKey)));
   const privada = (await crypto.subtle.exportKey('jwk', k.privateKey)).d;
-  const site = `https://${usuario.toLowerCase()}.github.io/${repo}/`;
+  const host = `${usuario.toLowerCase()}.github.io`;
+  const site = `https://${host}/${repo.toLowerCase() === host ? '' : repo + '/'}`;
   const esp = v('esp');
   const cfg = { nome: v('nome') || 'Leitura Científica', marca: v('marca'), dono: v('dono') || v('marca'), repo: `${usuario}/${repo}`, site, email: v('email'), vapidPublica: publica,
     indicados: { nome: esp || 'um especialista', curto: esp ? esp.split(' ')[0] : 'Indicados' } };
