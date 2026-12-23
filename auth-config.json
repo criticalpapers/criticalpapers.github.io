@@ -1,6 +1,6 @@
 {
   "url": "https://qwxwpwlkvrtujtkbnibx.supabase.co",
   "publishableKey": "sb_publishable_Th7opEa0_MgGXKmeOZHCKA_1m6nWJE0",
-  "googleEnabled": false,
+  "googleEnabled": true,
   "emailPublicSignup": false
 }
