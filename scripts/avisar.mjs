@@ -1,6 +1,7 @@
 // Envio multiaparelho. Nunca imprime endpoints, chaves, tokens ou corpos de erro.
 import fs from 'node:fs';
 import {createECDH} from 'node:crypto';
+import {mensagens} from './mensagens-avisos.mjs';
 const cfg=JSON.parse(fs.readFileSync('config.json','utf8'));
 const auth=JSON.parse(fs.readFileSync('auth-config.json','utf8'));
 const mode=process.argv[2]||'edicao';
@@ -19,15 +20,12 @@ try {
 }
 catch {fail('Chaves VAPID inválidas.');}
 const index=JSON.parse(fs.readFileSync('edicoes/index.json','utf8'));
-const ed=index.edicoes[0], menno=(index.menno||[])[0];
-const dateId=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
-const msgs=[];
-if(mode==='edicao'){
-  if(dateId(ed?.id))msgs.push({kind:'edicao',id:ed.id,data:{title:'Critical Papers · Edição nova',body:'Três artigos, questões e análise crítica. Confira a nova edição.',url:cfg.site+'#/',tag:'edicao-'+ed.id}});
-  if(dateId(menno?.id))msgs.push({kind:'menno',id:menno.id,data:{title:'Critical Papers · Indicados',body:'Novas indicações de leitura disponíveis.',url:cfg.site+'#/',tag:'menno-'+menno.id}});
-}
-if(['edicao','teste'].includes(mode))msgs.push({kind:'teste',id:new Date().toISOString().slice(0,10),data:{title:'Critical Papers',body:'Teste de notificações recebido neste aparelho.',url:cfg.site+'#/ajustes',tag:'teste'}});
-else fail('Modo inválido.');
+let comentarios=[];
+try { comentarios=JSON.parse(fs.readFileSync('comentarios/index.json','utf8')); }
+catch { console.log('Índice editorial indisponível; preservando os demais avisos.'); }
+let msgs;
+try { msgs=mensagens({mode,site:cfg.site,index,comentarios}); }
+catch { fail('Modo inválido.'); }
 async function rpc(name,body){
   const res=await fetch(auth.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:auth.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({...body,p_token:token}),signal:AbortSignal.timeout(15000)});
   if(!res.ok)throw Error('RPC '+res.status);
@@ -56,7 +54,7 @@ for(const m of msgs){
     if(!batch.length)break;
     for(let i=0;i<batch.length;i+=5)await Promise.all(batch.slice(i,i+5).map(async s=>{
       let result;
-      try {const sub=safeSub(s);await webpush.sendNotification(sub,JSON.stringify(m.data),{TTL:m.kind==='teste'?3600:259200,urgency:'normal',timeout:10000});result='sent';}
+      try {const sub=safeSub(s);await webpush.sendNotification(sub,JSON.stringify(m.data),{TTL:m.ttl,urgency:'normal',timeout:10000});result='sent';}
       catch(e){if([404,410].includes(e?.statusCode))result='expired';else{errors++;return;}}
       try {await rpc('cp_push_ack',{p_kind:m.kind,p_edition:m.id,p_id:s.id,p_result:result});if(result==='sent')sent++;else expired++;}
       catch {errors++;}

@@ -597,7 +597,7 @@ function telaAjustes() {
   }
   const nNotas = Object.values(EU.notas).filter(n => n.t).length;
   return `<div class="sec-t" style="margin-top:22px"><h2>Ajustes</h2></div>
-  <section class="box"><h2><span class="ic" style="background:var(--mg-l)">🔔</span>Avisos de edição nova</h2><p style="margin:0;color:var(--ink2);font-size:15px">Todo sábado de manhã chegam 3 artigos novos. Ative para receber uma notificação neste aparelho.</p>${blocoNotif}</section>
+  <section class="box"><h2><span class="ic" style="background:var(--mg-l)">🔔</span>Avisos do Critical Papers</h2><p style="margin:0;color:var(--ink2);font-size:15px">Novos artigos, provocações do Fora da curva e um lembrete de estudo às quartas. Você pode desligar apenas o lembrete semanal.</p>${blocoNotif}</section>
   ${!instalado ? `<section class="box"><h2><span class="ic" style="background:var(--mg-l)">📲</span>Colocar na tela inicial</h2><ol class="passos">${ios ? '<li>No Safari, toque em <b>Compartilhar</b>.</li><li>Toque em <b>Adicionar à Tela de Início</b>.</li>' : '<li>No Chrome, toque nos <b>três pontinhos</b>.</li><li>Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li>'}</ol><div class="btns" id="instalar"></div></section>` : ''}
   <section class="box"><h2><span class="ic" style="background:#e9f8ef">💾</span>Backup das suas anotações</h2>
     <p style="margin:0;color:var(--ink2);font-size:15px">${window.CPConta?.active()?'A conta sincroniza seus dados; este arquivo é uma cópia de segurança':'Como visitante, os dados ficam guardados neste aparelho'} (${Object.keys(EU.lidos).length} lido${Object.keys(EU.lidos).length === 1 ? '' : 's'}, ${nNotas} anotaç${nNotas === 1 ? 'ão' : 'ões'}). Faça um backup de vez em quando e use “Restaurar” para levar para outro aparelho.</p>
@@ -625,6 +625,12 @@ async function estadoPush() {
     el.className = 'status '+(ativo?'ok':'');
     el.textContent = ativo?'✓ Avisos ativados neste aparelho.':sub?'Inscrição antiga ou incompleta. Reative neste aparelho.':'Avisos desligados neste aparelho.';
     bt.innerHTML = ativo?'<button class="btn line" id="desativar">Desligar</button><button class="btn line" id="testarPush">Solicitar teste</button>':'<button class="btn prim" id="ativar">🔔 '+(sub?'Reativar':'Ativar')+' avisos</button>';
+    if(ativo&&window.CPConta.pushStudyStatus){
+      try {
+        const pref = await window.CPConta.pushStudyStatus(sub.endpoint);
+        if(bt.isConnected) bt.innerHTML+='<button class="btn line" id="lembretePush" data-enabled="'+(pref?'true':'false')+'">'+(pref?'Desligar lembrete semanal':'Ativar lembrete semanal')+'</button>';
+      } catch { if(bt.isConnected)bt.innerHTML+='<button class="btn line" id="verificarPush">Verificar preferências</button>'; }
+    }
     if(sub&&!ativo)bt.innerHTML+='<button class="btn line" id="desativar">Desligar</button>';
   } catch {
     if(el.isConnected){el.className='status warn';el.textContent='Não foi possível verificar. Confira sua conexão.';bt.innerHTML='<button class="btn line" id="verificarPush">Verificar novamente</button><button class="btn line" id="desativar">Desligar</button>';}
@@ -643,7 +649,7 @@ async function ativarPush() {
     }
     sub=sub||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ParaBytes(CONFIG.vapidPublica)});
     const j=sub.toJSON();
-    if(!(await window.CPConta.pushRegister(j,INDICE.edicoes[0]?.id||'',(INDICE.menno||[])[0]?.id||''))){
+    if(!(await window.CPConta.pushRegister(j,INDICE.edicoes[0]?.id||'',(INDICE.menno||[])[0]?.id||'',COMENTARIOS[0]?.id||INDICE.edicoes[0]?.id||''))){
       await sub.unsubscribe();throw Error('register');
     }
     toast('Avisos ativados neste aparelho.');
@@ -658,6 +664,16 @@ async function desativarPush() {
     toast('Avisos desligados neste aparelho.');
   } catch {toast('Não foi possível desligar os avisos. Confira as permissões do navegador.');}
   finally{pushBusy=false;estadoPush();}
+}
+async function alternarLembretePush(enabled) {
+  if(pushBusy||!window.CPConta?.active())return;
+  pushBusy=true;
+  try {
+    const sub=await (await pushReg()).pushManager.getSubscription();
+    if(!sub||!await window.CPConta.pushStudySet(sub.endpoint,enabled))throw Error('preference');
+    toast(enabled?'Lembrete de estudo ativado.':'Lembrete de estudo desligado; artigos e Fora da curva continuam.');
+  } catch {toast('Não foi possível alterar a preferência. Tente novamente.');}
+  finally {pushBusy=false;estadoPush();}
 }
 async function testarPush(){
   try{
@@ -781,6 +797,7 @@ document.addEventListener('click', async e => {
   if (t.closest('#ativar')) return ativarPush();
   if (t.closest('#desativar')) return modal('<h3>Desligar os avisos?</h3><p>Este aparelho deixará de receber notificações.</p>', [{ t: 'Cancelar' }, { t: 'Desligar', cls: 'ink', f: desativarPush }]);
   if (t.closest('#testarPush')) return testarPush();
+  if (t.closest('#lembretePush')) return alternarLembretePush(t.closest('#lembretePush').dataset.enabled!=='true');
   if (t.closest('#verificarPush')) return estadoPush();
   if (t.closest('#exportar')) return exportar();
   if (t.closest('#importar')) return $('#arquivo').click();

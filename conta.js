@@ -134,7 +134,9 @@ window.CPConta=(()=>{
     return data===true;
   }
   const pushStatus=endpoint=>pushRpc('cp_push_status',{p_endpoint:endpoint});
-  const pushRegister=(j,ed,menno)=>pushRpc('cp_push_register',{p_endpoint:j.endpoint,p_p256dh:j.keys?.p256dh,p_auth:j.keys?.auth,p_edition:ed,p_menno:menno});
+  const pushRegister=(j,ed,menno,comentario)=>pushRpc('cp_push_register_v2',{p_endpoint:j.endpoint,p_p256dh:j.keys?.p256dh,p_auth:j.keys?.auth,p_edition:ed,p_menno:menno,p_commentary:comentario});
+  const pushStudyStatus=endpoint=>pushRpc('cp_push_study_status',{p_endpoint:endpoint});
+  const pushStudySet=(endpoint,enabled)=>pushRpc('cp_push_set_study',{p_endpoint:endpoint,p_enabled:enabled});
   const pushUnregister=endpoint=>pushRpc('cp_push_unregister',{p_endpoint:endpoint});
   const pushTest=endpoint=>pushRpc('cp_push_request_test',{p_endpoint:endpoint});
   async function stopDevice(){
@@ -263,5 +265,5 @@ window.CPConta=(()=>{
   }
   document.addEventListener('submit',e=>{if(e.target.id==='cp-auth-form')submit(e);});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b||b.disabled)return;e.preventDefault();actions(b.dataset.cp);});
-  return {boot,form,bar,save,active:()=>!!user,pushEnabled,pushStatus,pushRegister,pushUnregister,pushTest};
+  return {boot,form,bar,save,active:()=>!!user,pushEnabled,pushStatus,pushRegister,pushUnregister,pushTest,pushStudyStatus,pushStudySet};
 })();

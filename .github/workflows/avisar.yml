@@ -2,9 +2,10 @@ name: Avisar edição nova
 on:
   push:
     branches: [main]
-    paths: ['edicoes/index.json']
+    paths: ['edicoes/index.json', 'comentarios/index.json']
   schedule:
     - cron: '17 13 * * *'
+    - cron: '17 22 * * 3' # quarta-feira, 19:17 em Salvador
   workflow_dispatch:
     inputs:
       teste:
@@ -28,15 +29,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Testar conteúdo dos avisos
+        run: node --test scripts/mensagens-avisos.test.mjs
       - run: npm install --no-save --ignore-scripts web-push@3.6.7
       - name: Enviar notificações privadas
         env:
           VAPID_PRIVADA: ${{ secrets.CP_VAPID_PRIVADA }}
           PUSH_DISPATCH_TOKEN: ${{ secrets.CP_PUSH_DISPATCH_TOKEN }}
           TESTE: ${{ inputs.teste }}
+          CRON: ${{ github.event.schedule }}
         run: |
           if [ "$TESTE" = "true" ]; then
             node scripts/avisar.mjs teste
+          elif [ "$CRON" = "17 22 * * 3" ]; then
+            node scripts/avisar.mjs lembrete
           else
             node scripts/avisar.mjs edicao
           fi
