@@ -2,9 +2,9 @@
 <h1>Configuração administrativa de avisos</h1><p>Use somente se você administra o Critical Papers. As credenciais abaixo são geradas neste navegador, não são enviadas ao site, não aparecem na tela e não ficam armazenadas. Não feche a página até terminar.</p>
 <section><h2>1. Preparar o banco</h2><p>Execute a <a href="https://github.com/criticalpapers/criticalpapers.github.io/blob/main/scripts/migracao-notificacoes.sql" target="_blank" rel="noopener">migração de notificações</a> no SQL Editor do Supabase. Essa migração não contém segredos.</p></section>
 <section><h2>2. Gerar credenciais</h2><button id="gerar">Gerar uma única vez</button><p id="status" role="status"></p><div id="chaves" hidden>
-<p>Abra <a href="https://github.com/criticalpapers/criticalpapers.github.io/settings/secrets/actions" target="_blank" rel="noopener">GitHub Actions Secrets</a>. Atualize ou crie o segredo <b>VAPID_PRIVADA</b> usando o botão a seguir. Cole somente no campo Secret.</p><button id="vapid">Copiar VAPID_PRIVADA</button>
-<p>Crie outro segredo, <b>PUSH_DISPATCH_TOKEN</b>, também colando somente no campo Secret.</p><button id="token">Copiar PUSH_DISPATCH_TOKEN</button>
-<p>No SQL Editor do Supabase, execute o comando que copia apenas o hash da credencial de envio, nunca a credencial original.</p><button id="sql">Copiar SQL do hash</button>
+<p>Abra <a href="https://github.com/criticalpapers/criticalpapers.github.io/settings/secrets/actions" target="_blank" rel="noopener">GitHub Actions Secrets</a>. Atualize ou crie o segredo <b>VAPID_PRIVADA</b> usando o botão a seguir. Cole somente no campo Secret.</p><label>Chave privada (oculta) <input id="vapidMasked" type="password" readonly autocomplete="off" aria-label="Chave privada VAPID"></label><button id="vapid">Copiar VAPID_PRIVADA</button>
+<p>Crie outro segredo, <b>PUSH_DISPATCH_TOKEN</b>, também colando somente no campo Secret.</p><label>Token (oculto) <input id="tokenMasked" type="password" readonly autocomplete="off" aria-label="Token de envio"></label><button id="token">Copiar PUSH_DISPATCH_TOKEN</button>
+<p>No SQL Editor do Supabase, execute o comando que copia apenas o hash da credencial de envio, nunca a credencial original.</p><label>Comando SQL do hash <textarea readonly id="sqlValue" rows="3" style="width:100%" aria-label="Comando SQL do hash"></textarea></label><button id="sql">Copiar SQL do hash</button>
 <p>Atualize a propriedade <code>vapidPublica</code> em <a href="https://github.com/criticalpapers/criticalpapers.github.io/edit/main/config.json" target="_blank" rel="noopener">config.json</a> com a chave pública gerada:</p><button id="pub">Copiar chave pública</button><p><code id="pubvis"></code></p>
 <p><small>Após configurar e verificar o banco, habilite <code>pushEnabled</code> em auth-config.json. A alteração da chave VAPID exige que aparelhos associados à chave antiga sejam reativados.</small></p></div></section><p><a href="./">Voltar ao Critical Papers</a></p>
 <script>
@@ -16,7 +16,7 @@ $('gerar').onclick=async()=>{try{
   const token=b64(crypto.getRandomValues(new Uint8Array(32)));
   const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))].map(x=>x.toString(16).padStart(2,'0')).join('');
   values={vapid:jwk.d,token,pub:b64(raw),sql:"insert into public.cp_push_dispatch_auth(singleton,token_sha256) values(true,'"+hash+"') on conflict(singleton) do update set token_sha256=excluded.token_sha256;"};
-  $('pubvis').textContent=values.pub;$('chaves').hidden=false;$('status').textContent='Credenciais geradas localmente. Não feche esta página.';
+  $('vapidMasked').value=values.vapid;$('tokenMasked').value=values.token;$('sqlValue').value=values.sql;$('pubvis').textContent=values.pub;$('chaves').hidden=false;$('status').textContent='Credenciais geradas localmente. Não feche esta página.';
 }catch{$('gerar').disabled=false;$('status').textContent='Não foi possível gerar. Use um navegador atual em HTTPS.';}};
 for(const id of ['vapid','token','sql','pub'])$(id).onclick=async()=>{try{await navigator.clipboard.writeText(values[id]);$('status').textContent='Copiado. Cole somente no destino indicado.';}catch{$('status').textContent='Cópia bloqueada. Verifique a permissão da área de transferência.';}};
 })();
