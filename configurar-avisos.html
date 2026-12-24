@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Configurar avisos — Critical Papers</title><style>body{max-width:650px;margin:28px auto;padding:0 18px;font:16px/1.6 system-ui;color:#172126;background:#f7f9f9}section{background:white;border:1px solid #dce5e3;border-radius:16px;padding:20px;margin:16px 0}h1,h2{line-height:1.2}button,a{font:inherit}button{border:0;border-radius:9px;background:#175c52;color:white;padding:12px 16px;margin:4px 0;cursor:pointer}button:disabled{opacity:.5;cursor:default}code{overflow-wrap:anywhere}a{color:#175c52}p{margin:10px 0}small{color:#47565a}</style></head><body>
+<h1>Configuração administrativa de avisos</h1><p>Use somente se você administra o Critical Papers. As credenciais abaixo são geradas neste navegador, não são enviadas ao site, não aparecem na tela e não ficam armazenadas. Não feche a página até terminar.</p>
+<section><h2>1. Preparar o banco</h2><p>Execute a <a href="https://github.com/criticalpapers/criticalpapers.github.io/blob/main/scripts/migracao-notificacoes.sql" target="_blank" rel="noopener">migração de notificações</a> no SQL Editor do Supabase. Essa migração não contém segredos.</p></section>
+<section><h2>2. Gerar credenciais</h2><button id="gerar">Gerar uma única vez</button><p id="status" role="status"></p><div id="chaves" hidden>
+<p>Abra <a href="https://github.com/criticalpapers/criticalpapers.github.io/settings/secrets/actions" target="_blank" rel="noopener">GitHub Actions Secrets</a>. Atualize ou crie o segredo <b>VAPID_PRIVADA</b> usando o botão a seguir. Cole somente no campo Secret.</p><button id="vapid">Copiar VAPID_PRIVADA</button>
+<p>Crie outro segredo, <b>PUSH_DISPATCH_TOKEN</b>, também colando somente no campo Secret.</p><button id="token">Copiar PUSH_DISPATCH_TOKEN</button>
+<p>No SQL Editor do Supabase, execute o comando que copia apenas o hash da credencial de envio, nunca a credencial original.</p><button id="sql">Copiar SQL do hash</button>
+<p>Atualize a propriedade <code>vapidPublica</code> em <a href="https://github.com/criticalpapers/criticalpapers.github.io/edit/main/config.json" target="_blank" rel="noopener">config.json</a> com a chave pública gerada:</p><button id="pub">Copiar chave pública</button><p><code id="pubvis"></code></p>
+<p><small>Após configurar e verificar o banco, habilite <code>pushEnabled</code> em auth-config.json. A alteração da chave VAPID exige que aparelhos associados à chave antiga sejam reativados.</small></p></div></section><p><a href="./">Voltar ao Critical Papers</a></p>
+<script>
+(()=>{'use strict';let values=null;const $=id=>document.getElementById(id);const b64=bytes=>btoa(String.fromCharCode(...bytes)).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
+$('gerar').onclick=async()=>{try{
+  $('gerar').disabled=true;
+  const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const raw=new Uint8Array(await crypto.subtle.exportKey('raw',pair.publicKey)),jwk=await crypto.subtle.exportKey('jwk',pair.privateKey);
+  const token=b64(crypto.getRandomValues(new Uint8Array(32)));
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  values={vapid:jwk.d,token,pub:b64(raw),sql:"insert into public.cp_push_dispatch_auth(singleton,token_sha256) values(true,'"+hash+"') on conflict(singleton) do update set token_sha256=excluded.token_sha256;"};
+  $('pubvis').textContent=values.pub;$('chaves').hidden=false;$('status').textContent='Credenciais geradas localmente. Não feche esta página.';
+}catch{$('gerar').disabled=false;$('status').textContent='Não foi possível gerar. Use um navegador atual em HTTPS.';}};
+for(const id of ['vapid','token','sql','pub'])$(id).onclick=async()=>{try{await navigator.clipboard.writeText(values[id]);$('status').textContent='Copiado. Cole somente no destino indicado.';}catch{$('status').textContent='Cópia bloqueada. Verifique a permissão da área de transferência.';}};
+})();
+</script></body></html>

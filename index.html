@@ -578,19 +578,22 @@ async function telaArtigo(id) {
 
 function telaAjustes() {
   const suporte = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const perm = window.Notification ? Notification.permission : 'default';
   let blocoNotif;
   if (ios && !instalado) {
-    blocoNotif = `<div class="status warn">📲 No iPhone, as notificações só funcionam com o app na tela inicial.</div><ol class="passos"><li>Abra este endereço no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta).</li><li>Toque em <b>Adicionar à Tela de Início</b>.</li><li>Abra o app pelo ícone novo e volte aqui.</li></ol>`;
-  } else if (!ios) {
-    blocoNotif = `<div class="status">O registro privado é dedicado ao seu iPhone. Abra o Critical Papers pelo ícone instalado na tela inicial do iPhone para configurar.</div>`;
+    blocoNotif = `<div class="status warn">No iPhone e iPad, instale o app na tela inicial (iOS/iPadOS 16.4 ou posterior).</div><ol class="passos"><li>Abra este endereço no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b>.</li><li>Toque em <b>Adicionar à Tela de Início</b>.</li><li>Abra o novo ícone, entre na conta e volte a Avisos.</li></ol>`;
+  } else if (!window.CPConta?.pushEnabled() || !CONFIG.vapidPublica) {
+    blocoNotif = '<div class="status">O sistema de notificações está em configuração. Você poderá ativá-lo aqui quando estiver disponível.</div>';
+  } else if (!window.CPConta.active()) {
+    blocoNotif = '<div class="status">Entre na sua conta para cadastrar este aparelho de forma privada.</div><a class="btn ink" href="#/conta">Entrar / criar conta</a>';
   } else if (!suporte) {
-    blocoNotif = `<div class="status warn">Este navegador não aceita notificações de sites. Use o Chrome (Android) ou o Safari com o app na tela inicial (iPhone).</div>`;
+    blocoNotif = '<div class="status warn">Este navegador não aceita Web Push. Use um navegador compatível ou abra o app instalado no iPhone.</div>';
   } else if (perm === 'denied') {
-    blocoNotif = `<div class="status warn">As notificações foram bloqueadas para este app. Libere nas configurações do celular (Notificações → Critical Papers) e volte aqui.</div>`;
+    blocoNotif = '<div class="status warn">Notificações bloqueadas. Libere a permissão nas configurações do aparelho ou navegador.</div>';
   } else {
-    blocoNotif = `<div id="estadoPush" class="status">Verificando este aparelho…</div><div class="btns" id="botoesPush"></div><div id="codigoPush"></div>`;
+    blocoNotif = '<div id="estadoPush" class="status" role="status">Verificando este aparelho…</div><div class="btns" id="botoesPush"></div><p style="font-size:13px;color:var(--ink3)">Você escolhe quais aparelhos recebem avisos. As inscrições ficam privadas; não é necessário acesso ao GitHub.</p>';
   }
   const nNotas = Object.values(EU.notas).filter(n => n.t).length;
   return `<div class="sec-t" style="margin-top:22px"><h2>Ajustes</h2></div>
@@ -606,46 +609,62 @@ function telaAjustes() {
 
 /* ====== Notificações (Web Push) ====== */
 function b64ParaBytes(b) { const p = '='.repeat((4 - b.length % 4) % 4); const s = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); }
-async function idAparelho(endpoint) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint)); return [...new Uint8Array(h)].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join(''); }
-// Somente a inscrição nativa fica no iPhone. Nada é publicado em issues, URLs, logs ou arquivos.
+const pushReg = () => Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('worker')),8000))]);
+function chavePushIgual(sub) {
+  const old = sub?.options?.applicationServerKey;
+  if (!old) return false;
+  const a = new Uint8Array(old), b = b64ParaBytes(CONFIG.vapidPublica);
+  return a.length === b.length && a.every((v,i)=>v===b[i]);
+}
 async function estadoPush() {
-  const el = $('#estadoPush'), bt = $('#botoesPush'), painel = $('#codigoPush'); if (!el || !bt || !painel) return;
-  const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
-  if (!el.isConnected) return;
-  if (!sub) { el.className = 'status'; el.textContent = 'Os avisos estão desligados neste iPhone.'; bt.innerHTML = '<button class="btn prim" id="ativar">🔔 Ativar avisos</button>'; painel.innerHTML = '<p style="font-size:13px;color:var(--ink3)">A inscrição será guardada de forma privada no GitHub Actions Secrets, nunca em arquivos públicos.</p>'; return; }
-  mostrarRegistro(sub, await idAparelho(sub.endpoint));
-}
-function mostrarRegistro(sub, id) {
-  const el = $('#estadoPush'), bt = $('#botoesPush'), painel = $('#codigoPush'); if (!el || !bt || !painel) return;
-  const repo = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(CONFIG.repo) ? CONFIG.repo : '';
-  if (!repo) { el.textContent = 'Repositório não configurado.'; return; }
-  const confirmado = EU.pushConfirmado === id;
-  el.className = 'status ' + (confirmado ? 'ok' : 'warn');
-  el.textContent = confirmado ? '✓ Você confirmou o recebimento do teste neste iPhone.' : 'Inscrição criada. Salve-a como segredo e confirme a notificação de teste.';
-  bt.innerHTML = '<button class="btn prim" id="copiarInscricao">Copiar inscrição privada</button><button class="btn line" id="desativar">Desligar</button>';
-  painel.innerHTML = `<ol class="passos"><li>Toque em <b>Copiar inscrição privada</b>. Não envie o conteúdo por mensagem nem cole em uma issue.</li><li>Abra <a href="https://github.com/${esc(repo)}/settings/secrets/actions/new" target="_blank" rel="noopener noreferrer"><b>Novo segredo no GitHub ↗</b></a>. Nome: <b>PUSH_IPHONE</b>. Cole a inscrição no campo <b>Secret</b>, toque em <b>Add secret</b>. Se o segredo já existir, atualize-o em Settings → Secrets and variables → Actions.</li><li>Em <a href="https://github.com/${esc(repo)}/actions/workflows/avisar.yml" target="_blank" rel="noopener noreferrer"><b>Enviar teste de notificação ↗</b></a>, toque em <b>Run workflow</b>, mantenha <b>Enviar notificação de teste ao iPhone</b> marcado e execute na branch <b>main</b>.</li><li>Quando a notificação chegar, volte aqui e confirme o teste.</li></ol><div class="btns" style="margin-top:12px"><button class="btn line" id="confirmarTeste">Recebi a notificação de teste</button></div><p style="font-size:13px;color:var(--ink3)">Um iPhone por vez. A inscrição privada não é salva no site; apenas a confirmação local do teste. Se trocar de aparelho, substitua PUSH_IPHONE.</p>`;
-  $('#copiarInscricao').onclick = async () => {
-    try { await navigator.clipboard.writeText(JSON.stringify(sub.toJSON())); toast('Inscrição copiada. Cole somente no campo Secret do GitHub.'); }
-    catch { toast('Não foi possível copiar. Verifique a permissão da área de transferência e tente novamente.'); }
-  };
-  $('#confirmarTeste').onclick = () => { EU.pushConfirmado = id; salvar(); estadoPush(); toast('Teste confirmado neste iPhone.'); };
-}
-async function ativarPush() {
+  const el = $('#estadoPush'), bt = $('#botoesPush'); if (!el || !bt) return;
   try {
-    if (!CONFIG.vapidPublica) { toast('A chave pública de avisos não foi configurada.'); return; }
-    if (await Notification.requestPermission() !== 'granted') { toast('Permissão negada'); return render(); }
-    const reg = await navigator.serviceWorker.ready;
-    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ParaBytes(CONFIG.vapidPublica) });
-    mostrarRegistro(sub, await idAparelho(sub.endpoint));
-  } catch { toast('Não foi possível ativar. Confira a instalação na tela inicial e as permissões de avisos.'); }
+    const reg = await pushReg(), sub = await reg.pushManager.getSubscription();
+    const ativo = !!sub && chavePushIgual(sub) && await window.CPConta.pushStatus(sub.endpoint);
+    if (!el.isConnected) return;
+    el.className = 'status '+(ativo?'ok':'');
+    el.textContent = ativo?'✓ Avisos ativados neste aparelho.':sub?'Inscrição antiga ou incompleta. Reative neste aparelho.':'Avisos desligados neste aparelho.';
+    bt.innerHTML = ativo?'<button class="btn line" id="desativar">Desligar</button><button class="btn line" id="testarPush">Solicitar teste</button>':'<button class="btn prim" id="ativar">🔔 '+(sub?'Reativar':'Ativar')+' avisos</button>';
+    if(sub&&!ativo)bt.innerHTML+='<button class="btn line" id="desativar">Desligar</button>';
+  } catch {
+    if(el.isConnected){el.className='status warn';el.textContent='Não foi possível verificar. Confira sua conexão.';bt.innerHTML='<button class="btn line" id="verificarPush">Verificar novamente</button><button class="btn line" id="desativar">Desligar</button>';}
+  }
+}
+let pushBusy=false;
+async function ativarPush() {
+  if(pushBusy||!window.CPConta?.active()||!window.CPConta.pushEnabled())return;
+  pushBusy=true;
+  try {
+    if (await Notification.requestPermission() !== 'granted') { toast('Permissão não concedida.'); return render(); }
+    const reg = await pushReg();
+    let sub=await reg.pushManager.getSubscription();
+    if(sub&&(!chavePushIgual(sub)||!(await window.CPConta.pushStatus(sub.endpoint)))){
+      await sub.unsubscribe();sub=null;
+    }
+    sub=sub||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ParaBytes(CONFIG.vapidPublica)});
+    const j=sub.toJSON();
+    if(!(await window.CPConta.pushRegister(j,INDICE.edicoes[0]?.id||'',(INDICE.menno||[])[0]?.id||''))){
+      await sub.unsubscribe();throw Error('register');
+    }
+    toast('Avisos ativados neste aparelho.');
+  } catch { toast('Não foi possível ativar. Confira a conexão e as permissões.'); }
+  finally {pushBusy=false;estadoPush();}
 }
 async function desativarPush() {
+  if(pushBusy)return;pushBusy=true;
   try {
-    const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
-    if (sub) await sub.unsubscribe();
-    delete EU.pushConfirmado; salvar();
-    toast('Avisos desligados. Remova também o segredo PUSH_IPHONE no GitHub.'); estadoPush();
-  } catch { toast('Não foi possível desligar os avisos.'); }
+    const reg=await pushReg(), sub=await reg.pushManager.getSubscription();
+    if(sub){try{await window.CPConta.pushUnregister(sub.endpoint);}catch{}await sub.unsubscribe();}
+    toast('Avisos desligados neste aparelho.');
+  } catch {toast('Não foi possível desligar os avisos. Confira as permissões do navegador.');}
+  finally{pushBusy=false;estadoPush();}
+}
+async function testarPush(){
+  try{
+    const sub=await (await pushReg()).pushManager.getSubscription();
+    if(!sub||!await window.CPConta.pushTest(sub.endpoint)){toast('Teste indisponível ou já solicitado nas últimas 24 horas.');return;}
+    toast('Teste solicitado. Será enviado na próxima execução do serviço.');
+  }catch{toast('Não foi possível solicitar o teste.');}
 }
 
 /* ====== Instalação (Android/Chrome) ====== */
@@ -760,7 +779,9 @@ document.addEventListener('click', async e => {
     return;
   }
   if (t.closest('#ativar')) return ativarPush();
-  if (t.closest('#desativar')) return modal('<h3>Desligar os avisos?</h3><p>O iPhone deixa de receber notificações. Depois remova o segredo PUSH_IPHONE em Settings → Secrets and variables → Actions, no GitHub.</p>', [{ t: 'Cancelar' }, { t: 'Desligar', cls: 'ink', f: desativarPush }]);
+  if (t.closest('#desativar')) return modal('<h3>Desligar os avisos?</h3><p>Este aparelho deixará de receber notificações.</p>', [{ t: 'Cancelar' }, { t: 'Desligar', cls: 'ink', f: desativarPush }]);
+  if (t.closest('#testarPush')) return testarPush();
+  if (t.closest('#verificarPush')) return estadoPush();
   if (t.closest('#exportar')) return exportar();
   if (t.closest('#importar')) return $('#arquivo').click();
   if (t.closest('#btnInstalar') && pedidoInstalar) { pedidoInstalar.prompt(); pedidoInstalar = null; }
@@ -785,7 +806,8 @@ document.addEventListener('visibilitychange', async () => {
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 render();
-if(window.CPConta) window.CPConta.boot({guest:lerVisitante,current:()=>EU,update:state=>{EU=state; QSEL=null; QATUAL='';},render:()=>{const y=scrollY; render().then(()=>scrollTo(0,y));}});
+if(window.CPConta) window.CPConta.boot({guest:lerVisitante,current:()=>EU,catalog:()=>INDICE?todos():[],update:state=>{EU=state; QSEL=null; QATUAL='';},render:()=>{const y=scrollY; render().then(()=>scrollTo(0,y));}});
 </script>
 </body>
 </html>
+

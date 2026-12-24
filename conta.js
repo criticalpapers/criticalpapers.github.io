@@ -54,7 +54,7 @@ window.CPConta=(()=>{
       await applySession(data.session);ready=true;refresh();
     }catch{lastError='A conexão com as contas está indisponível. A leitura como visitante continua funcionando.';ready=false;refresh();}
     addEventListener('online',()=>{if(user)sync().then(()=>pull(false));});
-    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user)sync().then(()=>pull(false));});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user){sync().then(()=>pull(false));recordActivity();}});
   }
   async function applySession(session){
     const next=session?.user;
@@ -73,7 +73,7 @@ window.CPConta=(()=>{
     await pull(true,stamp);
     if(stamp!==generation)return;
     if(pending.size)waitSync();
-    getStats();
+    recordActivity();getStats();
   }
   async function pull(redraw=true,stamp=generation){
     if(!user||!client||stopped||inFlight)return;
@@ -125,10 +125,52 @@ window.CPConta=(()=>{
     })();
     inFlight=task;try{return await task;}finally{if(inFlight===task)inFlight=null;}
   }
+  const pushEnabled=()=>!!cfg?.pushEnabled;
+  async function pushRpc(name,params){
+    if(!user||!client||!pushEnabled())throw Error('unavailable');
+    const uid=user.id;
+    const {data,error}=await client.rpc(name,params);
+    if(error||user?.id!==uid)throw Error('unavailable');
+    return data===true;
+  }
+  const pushStatus=endpoint=>pushRpc('cp_push_status',{p_endpoint:endpoint});
+  const pushRegister=(j,ed,menno)=>pushRpc('cp_push_register',{p_endpoint:j.endpoint,p_p256dh:j.keys?.p256dh,p_auth:j.keys?.auth,p_edition:ed,p_menno:menno});
+  const pushUnregister=endpoint=>pushRpc('cp_push_unregister',{p_endpoint:endpoint});
+  const pushTest=endpoint=>pushRpc('cp_push_request_test',{p_endpoint:endpoint});
+  async function stopDevice(){
+    if(!navigator.serviceWorker)return true;
+    try{
+      const reg=await navigator.serviceWorker.getRegistration(),sub=await reg?.pushManager?.getSubscription();
+      if(sub){try{await pushUnregister(sub.endpoint);}catch{}await sub.unsubscribe();}
+      return true;
+    }catch{return false;}
+  }
+  let activityDay='',activityUser='';
+  async function recordActivity(){
+    if(!user||!client||!cfg?.adminMetricsEnabled)return;
+    const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bahia',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),id=user.id;
+    if(day===activityDay&&id===activityUser)return;
+    try{const {error}=await client.rpc('cp_reader_activity_today');if(!error&&user?.id===id){activityDay=day;activityUser=id;}}catch{}
+  }
   async function getStats(){
     if(!user||!client)return;
-    const id=user.id;const {data,error}=await client.rpc('reader_statistics');
-    if(user?.id===id&&!error&&data){stats=data;if(location.hash==='#/conta')refresh();}
+    const id=user.id;const {data,error}=await client.rpc(cfg?.adminMetricsEnabled?'reader_statistics_v2':'reader_statistics');
+    if(user?.id===id&&!error){stats=data;if(location.hash==='#/conta')refresh();}
+  }
+  const count=n=>Number.isFinite(Number(n))?Number(n).toLocaleString('pt-BR'):'—';
+  const metric=(n,label)=>'<div><strong>'+esc(count(n))+'</strong><small>'+esc(label)+'</small></div>';
+  function adminPanel(){
+    const titles=new Map((hooks.catalog?.()||[]).map(a=>[a.id,a.titulo]));
+    const list=(label,rows,desc)=>'<h3 style="margin:20px 0 8px;font-size:16px">'+esc(label)+'</h3>'+(rows?.length?'<ul class="passos">'+rows.map(r=>'<li>'+esc(desc(r))+'</li>').join('')+'</ul>':'<p style="font-size:13px">Ainda não há dados agregados suficientes.</p>');
+    let out='<section class="box cp-auth"><h2>Painel administrativo</h2><p>Totais agregados, sem acesso a notas ou respostas individuais.</p><div class="cp-metrics">'+metric(stats.leitores,'Contas')+metric(stats.leituras,'Leituras')+metric(stats.questoes,'Questões')+'</div>';
+    if(cfg?.adminMetricsEnabled){
+      out+='<div class="cp-metrics">'+metric(stats.ativos7,'Ativos / 7 dias')+metric(stats.ativos30,'Ativos / 30 dias')+metric(stats.aparelhos,'Aparelhos inscritos')+'</div>';
+      out+=list('Artigos mais lidos',stats.artigos_top,r=>(titles.get(r.id)||r.id)+' · '+count(r.leitores)+' leitores');
+      out+=list('Questões mais praticadas',stats.questoes_top,r=>r.id+' · '+count(r.leitores)+' leitores · '+count(r.erraram)+' com erro registrado');
+      out+=list('Engajamento por edição',stats.edicoes,r=>r.id+' · '+count(r.leitores)+' leitores · '+count(r.leituras)+' leituras · '+count(r.questoes)+' questões');
+      out+='<small>Detalhamento só quando pelo menos três leitores participaram. Atividade registrada por dia, sem rastrear navegação individual.</small>';
+    }
+    return out+'<button class="btn line full" data-cp="stats">Atualizar estatísticas</button></section>';
   }
   function bar(){
     const label=user?'Minha conta':'Entrar / criar conta';
@@ -144,7 +186,7 @@ window.CPConta=(()=>{
       let out='<section class="box cp-auth"><h2>Minha conta</h2><p class="cp-user-email">'+esc(user.email||'Leitor conectado')+'</p><p id="cp-sync-status" role="status">'+esc(syncText||'Conectado')+'</p><div class="cp-metrics"><div><strong>'+Object.keys(hooks.current().lidos||{}).length+'</strong><small>Leituras</small></div><div><strong>'+Object.keys(hooks.current().questoes||{}).length+'</strong><small>Questões</small></div><div><strong>'+Object.keys(hooks.current().notas||{}).length+'</strong><small>Anotações</small></div></div><button class="btn line full" data-cp="sync">Sincronizar agora</button>';
       if(hasGuest)out+='<button class="btn line full" data-cp="import-guest">Importar dados de visitante deste aparelho</button><small>Faça isso somente se os registros de visitante forem seus.</small>';
       out+='<button class="btn ink full" data-cp="logout">Sair da conta</button><a href="#/" class="cp-skip">Voltar à leitura</a>'+alertHtml()+'</section>';
-      if(stats)out+='<section class="box cp-auth"><h2>Painel administrativo</h2><p>Totais agregados, sem acesso a notas individuais.</p><div class="cp-metrics"><div><strong>'+esc(stats.leitores)+'</strong><small>Contas</small></div><div><strong>'+esc(stats.leituras)+'</strong><small>Leituras</small></div><div><strong>'+esc(stats.questoes)+'</strong><small>Questões</small></div></div><button class="btn line full" data-cp="stats">Atualizar estatísticas</button></section>';
+      if(stats&&Object.hasOwn(stats,'leitores'))out+=adminPanel();
       return out+'<section class="box cp-auth"><h2>Privacidade</h2><p>Seus dados de leitura, respostas e notas são vinculados à sua conta. Não inclua dados identificáveis de pacientes. Exporte uma cópia na aba Avisos antes de excluir sua conta.</p><button class="btn line full cp-danger" data-cp="delete">Excluir minha conta</button></section>';
     }
     const signup=mode==='signup',forgot=mode==='forgot';
@@ -152,7 +194,7 @@ window.CPConta=(()=>{
     let out='<section class="box cp-auth"><h2>'+title+'</h2><p>Sincronize leituras, questões e anotações entre seus aparelhos.</p>';
     if(!ready)out+='<p class="cp-feedback">Conectando ao serviço de autenticação… Se estiver sem internet, continue como visitante.</p>';
     if(!forgot)out+='<button data-cp="google" class="cp-google" '+(cfg?.googleEnabled&&ready?'':'disabled')+'><span class="cp-google-g" aria-hidden="true">G</span> Entrar com Google</button>'+(!cfg?.googleEnabled?'<small>Login Google em configuração.</small>':'')+'<div class="cp-or">ou</div>';
-    if(signup&&!cfg?.emailPublicSignup)out+='<p class="cp-feedback">Cadastro em fase de teste. Por enquanto, e-mails de confirmação são restritos aos endereços autorizados pelo administrador.</p>';
+    if(signup&&!cfg?.emailPublicSignup)out+='<p class="cp-feedback">Cadastro externo em configuração. Por enquanto, e-mails de confirmação são restritos aos endereços autorizados pelo administrador.</p>';
     if(forgot&&!cfg?.emailPublicSignup)out+='<p class="cp-feedback">Recuperação por e-mail em fase de teste.</p>';
     out+='<form id="cp-auth-form"><label>E-mail<input name="email" type="email" autocomplete="email" inputmode="email" required></label>';
     if(!forgot)out+='<label>Senha<input name="password" type="password" autocomplete="'+(signup?'new-password':'current-password')+'" '+(signup?'minlength="10"':'')+' required></label>';
@@ -206,11 +248,13 @@ window.CPConta=(()=>{
     }
     if(action==='logout'&&user){
       if(!(await sync())){lastError='Há alterações ainda não sincronizadas. Conecte-se à internet antes de sair para não perder dados.';refresh();return;}
+      if(!await stopDevice()){lastError='Não foi possível desativar os avisos deste aparelho. Desative-os nas configurações do aparelho antes de sair.';refresh();return;}
       await client.auth.signOut({scope:'local'});await applySession(null);mode='login';location.hash='#/';refresh();return;
     }
     if(action==='delete'&&user){
       if(!confirm('Excluir definitivamente sua conta e todos os registros na nuvem? Exporte um backup antes.'))return;
       if(prompt('Digite EXCLUIR para confirmar a exclusão permanente:')!=='EXCLUIR')return;
+      await stopDevice();
       stopped=true;clearTimeout(syncTimer);if(inFlight)await inFlight;
       const {error}=await client.rpc('delete_my_reader_account');
       if(error){stopped=false;lastError='Não foi possível excluir a conta.';refresh();return;}
@@ -219,5 +263,5 @@ window.CPConta=(()=>{
   }
   document.addEventListener('submit',e=>{if(e.target.id==='cp-auth-form')submit(e);});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b||b.disabled)return;e.preventDefault();actions(b.dataset.cp);});
-  return {boot,form,bar,save,active:()=>!!user};
+  return {boot,form,bar,save,active:()=>!!user,pushEnabled,pushStatus,pushRegister,pushUnregister,pushTest};
 })();

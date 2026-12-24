@@ -1,7 +1,7 @@
 // Leitura Científica — service worker
 // Páginas e edições: busca a versão nova na rede e usa a cópia guardada sem internet.
 // Ícones e fontes: usa a cópia guardada.
-const CACHE = 'leitura-cientifica-v4';
+const CACHE = 'leitura-cientifica-v5';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png', './edicoes/index.json', './config.json', './comentarios/index.json', './conta.js', './auth-config.json'];
 
 self.addEventListener('install', e => {
@@ -61,3 +61,4 @@ self.addEventListener('notificationclick', e => {
     return self.clients.openWindow(alvo);
   }));
 });
+

@@ -1,55 +1,59 @@
-// A inscrição é lida unicamente de GitHub Actions Secret PUSH_IPHONE.
-// Nunca registre o endpoint, as chaves da inscrição, o corpo do erro ou a chave VAPID.
+// Envio multiaparelho. Nunca imprime endpoints, chaves, tokens ou corpos de erro.
 import fs from 'node:fs';
-import webpush from 'web-push';
-
-const [modo, arg] = process.argv.slice(2);
-const CFG = JSON.parse(fs.readFileSync('config.json', 'utf8'));
-const PUBLICA = CFG.vapidPublica;
-const PRIVADA = process.env.VAPID_PRIVADA;
-const INSCRICAO = process.env.PUSH_IPHONE;
-const SITE = CFG.site || `https://${CFG.repo.split('/')[0].toLowerCase()}.github.io/${CFG.repo.split('/')[1]}/`;
-const NOME = CFG.nome || 'Critical Papers';
-const INDICADOS = (CFG.indicados && CFG.indicados.nome) || 'Indicados';
-const falhar = msg => { console.error(msg); process.exit(1); };
-if (!PUBLICA || !PRIVADA || !INSCRICAO) {
-  console.log('Falta a configuração privada de notificações. Nenhuma inscrição foi acessada ou enviada.');
-  process.exit(modo === 'edicao' ? 0 : 1);
+const cfg=JSON.parse(fs.readFileSync('config.json','utf8'));
+const auth=JSON.parse(fs.readFileSync('auth-config.json','utf8'));
+const mode=process.argv[2]||'edicao';
+if (!auth.pushEnabled) { console.log('Avisos ainda não habilitados.'); process.exit(0); }
+const fail=msg=>{console.error(msg);process.exit(1);};
+const token=process.env.PUSH_DISPATCH_TOKEN||'';
+const privateKey=process.env.VAPID_PRIVADA||'';
+if (!/^[A-Za-z0-9_-]{43}$/.test(token)||!privateKey||!cfg.vapidPublica||
+    !/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(auth.url)||!auth.publishableKey) fail('Configuração dos avisos incompleta.');
+const {default:webpush}=await import('web-push');
+try {webpush.setVapidDetails('mailto:'+cfg.email,cfg.vapidPublica,privateKey);}
+catch {fail('Chaves VAPID inválidas.');}
+const index=JSON.parse(fs.readFileSync('edicoes/index.json','utf8'));
+const ed=index.edicoes[0], menno=(index.menno||[])[0];
+const dateId=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const msgs=[];
+if(mode==='edicao'){
+  if(dateId(ed?.id))msgs.push({kind:'edicao',id:ed.id,data:{title:'Critical Papers · Edição nova',body:'Três artigos, questões e análise crítica. Confira a nova edição.',url:cfg.site+'#/',tag:'edicao-'+ed.id}});
+  if(dateId(menno?.id))msgs.push({kind:'menno',id:menno.id,data:{title:'Critical Papers · Indicados',body:'Novas indicações de leitura disponíveis.',url:cfg.site+'#/',tag:'menno-'+menno.id}});
 }
-let sub;
-try {
-  sub = JSON.parse(INSCRICAO);
-  const url = new URL(sub.endpoint);
-  const host = url.hostname;
-  if (url.protocol !== 'https:' || url.username || url.password || url.port || !(host === 'push.apple.com' || host.endsWith('.push.apple.com')) || !sub.keys || !/^[A-Za-z0-9_-]+$/.test(sub.keys.p256dh) || !/^[A-Za-z0-9_-]+$/.test(sub.keys.auth)) throw new Error('invalid');
-  if (Buffer.from(sub.keys.p256dh, 'base64url').length !== 65 || Buffer.from(sub.keys.auth, 'base64url').length !== 16) throw new Error('invalid');
-  webpush.setVapidDetails('mailto:' + (CFG.email || 'avisos@example.com'), PUBLICA, PRIVADA);
-} catch { falhar('Inscrição do iPhone ou configuração VAPID inválida. Confira os segredos sem divulgá-los.'); }
-
-const ULT = 'avisos/ultimo-aviso.txt', ULT_MENNO = 'avisos/ultimo-aviso-menno.txt';
-const lerUlt = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : '';
-const msgs = [];
-if (modo === 'edicao') {
-  const idx = JSON.parse(fs.readFileSync('edicoes/index.json', 'utf8'));
-  const ed = idx.edicoes[0];
-  if (ed && ed.id > lerUlt(ULT)) msgs.push({ marker: ULT, id: ed.id, data: { title: `📚 ${ed.titulo}: ${ed.artigos.length} artigos novos`, body: ed.chamada, url: SITE + '#/', tag: 'edicao-' + ed.id } });
-  const lote = (idx.menno || [])[0];
-  if (lote && lote.id > lerUlt(ULT_MENNO)) msgs.push({ marker: ULT_MENNO, id: lote.id, data: { title: `📌 ${INDICADOS}: novos artigos`, body: lote.chamada || lote.artigos.map(a => a.titulo).join(' · '), url: SITE + '#/', tag: 'menno-' + lote.id } });
-} else if (modo === 'teste') {
-  msgs.push({ data: { title: '🔔 Critical Papers', body: 'Notificações configuradas! Você receberá as novas edições neste iPhone.', url: SITE + '#/ajustes', tag: 'teste' } });
-} else if (modo === 'mensagem') {
-  msgs.push({ data: { title: NOME, body: arg || 'Mensagem de teste', url: SITE, tag: 'mensagem' } });
-} else falhar('Modo de aviso desconhecido.');
-if (!msgs.length) { console.log('Nada novo para avisar.'); process.exit(0); }
-let enviadas = 0;
-for (const msg of msgs) {
-  try {
-    await webpush.sendNotification(sub, JSON.stringify(msg.data), { TTL: 60 * 60 * 24 * 3, urgency: 'normal' });
-    if (msg.marker) fs.writeFileSync(msg.marker, msg.id + '\n');
-    enviadas++;
-  } catch (erro) {
-    const status = Number.isInteger(erro?.statusCode) ? erro.statusCode : 'desconhecido';
-    falhar(status === 404 || status === 410 ? 'A inscrição expirou. Reative os avisos no iPhone e atualize PUSH_IPHONE.' : `O serviço push recusou a notificação (status ${status}). Nenhum dado privado foi registrado.`);
+if(['edicao','teste'].includes(mode))msgs.push({kind:'teste',id:new Date().toISOString().slice(0,10),data:{title:'Critical Papers',body:'Teste de notificações recebido neste aparelho.',url:cfg.site+'#/ajustes',tag:'teste'}});
+else fail('Modo inválido.');
+async function rpc(name,body){
+  const res=await fetch(auth.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:auth.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({...body,p_token:token}),signal:AbortSignal.timeout(15000)});
+  if(!res.ok)throw Error('RPC '+res.status);
+  return res.json();
+}
+function safeSub(s){
+  const u=new URL(s.endpoint), host=u.hostname;
+  if(u.protocol!=='https:'||u.username||u.password||u.port||u.hash||s.endpoint.length>2048||
+     !(host==='push.apple.com'||host.endsWith('.push.apple.com')||host==='fcm.googleapis.com'||host==='updates.push.services.mozilla.com')||
+     !/^[A-Za-z0-9_-]{87}$/.test(s.p256dh)||! /^[A-Za-z0-9_-]{22}$/.test(s.auth_key))throw Error('invalid');
+  return {endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth_key}};
+}
+let sent=0,expired=0,errors=0;
+for(const m of msgs){
+  let after=null;
+  for(let page=0;page<200;page++){
+    let batch;
+    try {batch=await rpc('cp_push_fetch',{p_kind:m.kind,p_edition:m.id,p_after:after,p_limit:50});}
+    catch {fail('Falha na consulta privada para envio.');}
+    if(!Array.isArray(batch)||batch.length>50)fail('Resposta inesperada do serviço de avisos.');
+    if(!batch.length)break;
+    for(let i=0;i<batch.length;i+=5)await Promise.all(batch.slice(i,i+5).map(async s=>{
+      let result;
+      try {const sub=safeSub(s);await webpush.sendNotification(sub,JSON.stringify(m.data),{TTL:m.kind==='teste'?3600:259200,urgency:'normal',timeout:10000});result='sent';}
+      catch(e){if([404,410].includes(e?.statusCode))result='expired';else{errors++;return;}}
+      try {await rpc('cp_push_ack',{p_kind:m.kind,p_edition:m.id,p_id:s.id,p_result:result});if(result==='sent')sent++;else expired++;}
+      catch {errors++;}
+    }));
+    after=batch.at(-1).id;
+    if(batch.length<50)break;
+    if(page===199){errors++;console.log('Limite de lotes atingido; nova execução necessária.');}
   }
 }
-console.log(`Notificações aceitas pelo serviço push: ${enviadas}. A entrega final depende do aparelho.`);
+console.log('Aceitas pelo serviço push: '+sent+'; inscrições expiradas removidas: '+expired+'; falhas: '+errors+'. Entrega depende do dispositivo.');
+if(errors)process.exitCode=1;

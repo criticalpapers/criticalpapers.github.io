@@ -4,7 +4,7 @@ App (PWA) com 3 artigos científicos por semana, prioritariamente sobre terapia 
 
 Categorias aceitas no campo `area` de cada artigo: `terapia-intensiva`, `medicina-emergencia`, `clinica-medica` e `fisiopatologia-mbe`.
 
-Os dados de quem usa o app (nome, repositório, chave pública dos avisos) ficam em **`config.json`**. Preencha pela página **`configurar.html`** do próprio app.
+Os dados de quem usa o app (nome, repositório, chave pública dos avisos) ficam em **`config.json`**. Para os avisos, use a nova página administrativa **`configurar-avisos.html`**.
 
 ## O que o app faz
 - Mostra a edição da semana e todas as anteriores (Biblioteca, com busca e filtros por área).
@@ -12,7 +12,7 @@ Os dados de quem usa o app (nome, repositório, chave pública dos avisos) ficam
 - Marcar como lido, dar estrelas e escrever anotações próprias. Tudo fica guardado no aparelho de cada pessoa, com backup em arquivo (aba Avisos → Backup). Amigos que usam o mesmo app não veem as marcações uns dos outros.
 - Aba **Questões**: questões no estilo de prova de faculdade, com gabarito comentado.
 - Seção **Fora da curva**: comentário original por edição, em medicina intensiva, com provocação clínica, fisiopatologia, evidência, aplicação, limites e referências.
-- Notificação privada no iPhone quando sai uma edição nova.
+- Notificações privadas por aparelho quando sai uma edição nova (após configuração).
 
 ## Como as edições entram
 Uma tarefa agendada de IA roda todo sábado de manhã (prompt em `PROMPT-2-EDICAO-SEMANAL.md`, no kit):
@@ -44,17 +44,16 @@ Cada edição apresenta um editorial independente e original em formato de ensai
 Em `comentarios/AAAA-MM-DD.json` use id, titulo, resumo, minutos, abertura, secoes (array de objetos com titulo, paragrafos [array de strings], lista [opcional], destaque [opcional], artigo [id relacionado opcional], figura [opcional]), fechamento e referencias (array de objetos {titulo,url} com URLs HTTPS verificáveis). A figura é {arquivo,alt,legenda}: use arquivos de imagem originais em `comentarios/figuras/AAAA-MM-DD-nome.svg` (ou png/webp/jpg), sem links externos, scripts ou imagens copiadas. Use figuras acessíveis e legíveis no celular: gráficos com unidades e escala quando quantitativos, modelos conceituais explicitamente identificados, comparações e fluxogramas quando esclarecem uma decisão. Não invente resultados ou trate hipótese como dado observado. Pelo menos duas figuras úteis por edição; um fluxograma quando aplicável ao tema. A renderização aceita os antigos arquivos com pontos para compatibilidade. Atualize `comentarios/index.json` com id, titulo, resumo, minutos, preservando todas as entradas. O comentário não altera os arquivos em `edicoes/` nem o validador.
 
 ## Notificações privadas (Web Push)
-- Chave pública: `vapidPublica` em `config.json`. Chave privada: segredo **VAPID_PRIVADA** em Settings → Secrets and variables → Actions. Não gere outras chaves se as atuais funcionam.
-- No iPhone, abra pelo Safari, toque em Compartilhar → Adicionar à Tela de Início e abra o ícone instalado. Na aba Avisos → Ativar avisos → Permitir.
-- Toque em Copiar inscrição privada, abra Novo segredo no GitHub e crie **PUSH_IPHONE** com o conteúdo copiado no campo Secret (não em config.json, issues, variáveis, mensagens ou arquivos). Se já existir, atualize o segredo.
-- Para testar, abra Actions → Avisar edição nova → Run workflow (main), deixe o teste marcado e execute. Confirme no app apenas depois de receber a notificação. Não há consulta pública à inscrição.
-- O workflow só usa a inscrição privada na branch main. Guarda exclusivamente datas de envio no repositório, não escreve endpoints ou chaves nos logs. A publicação não depende de o aparelho estar cadastrado.
-- Um iPhone por vez. Se trocar de aparelho, reative e atualize PUSH_IPHONE. Se a inscrição expirar, o workflow indica que é preciso atualizar o segredo. Para desligar, desative no app e remova PUSH_IPHONE no GitHub.
-- Para mandar uma mensagem manual: Actions → Avisar edição nova → Run workflow, desmarque teste, preencha a mensagem e execute. Não coloque dados pessoais na mensagem.
 
+- Cada leitor conectado pode ativar/desativar avisos por aparelho. No iPhone/iPad (16.4+), abra pelo Safari, toque em Compartilhar → Adicionar à Tela de Início, abra o ícone e entre na conta. Depois: Avisos → Ativar avisos → Permitir.
+- O app cadastra a inscrição privada no Supabase, sem publicar endpoints ou chaves. O GitHub Actions envia avisos após o índice receber uma edição nova, e tenta novamente diariamente; inscrições expiradas são removidas. Um teste pode ser solicitado por aparelho e processado na execução manual ou diária.
+- O mecanismo multiaparelho exige a migração SQL `scripts/migracao-notificacoes.sql`, a geração de credenciais em `configurar-avisos.html`, os secrets `VAPID_PRIVADA` e `PUSH_DISPATCH_TOKEN`, e a chave pública em `config.json`. Só habilite `pushEnabled` após verificar a configuração. Não utilize mais PUSH_IPHONE para novas inscrições. Nunca publique credenciais.
+- A migração `scripts/migracao-painel.sql` acrescenta métricas agregadas de atividade, aparelhos e artigos/questões. Habilite `adminMetricsEnabled` apenas após validar a autorização do administrador e de uma conta comum; nenhum dado individual é exposto no app.
+- A conta de visitante e a leitura pública continuam disponíveis. O mecanismo usa apenas o plano gratuito do Supabase e os runners padrão do GitHub Actions em repositório público, sujeito às condições e limites dos provedores.
 
 ## Contas de leitores (Supabase)
 
 O site continua público para visitantes. A tela Perfil permite usar contas individuais. `auth-config.json` contém somente URL e chave **publicável** (não é chave de administração); não coloque senhas, tokens privados, chaves de serviço, credenciais Google ou SMTP no repositório. O cliente oficial do Supabase é carregado em versão fixada. As operações de conta são direcionadas ao Supabase por HTTPS. `conta.js` separa os registros por conta, salva mudanças por item e conserva dados de visitante em armazenamento separado. Importação do visitante requer escolha explícita. As anotações são educacionais; não inclua dados identificáveis de pacientes. O administrador dispõe de função de estatísticas agregadas, sem leitura de notas na interface. Ative RLS e teste o isolamento antes de disponibilizar a criação de contas. Não altere `conta.js`, `auth-config.json` nem regras do Supabase durante as publicações semanais.
 
 O envio de confirmação e recuperação para leitores externos depende de SMTP transacional configurado (mantenha confirmação obrigatória). Só defina emailPublicSignup como true após testes de entrega. Google depende de Client ID/Secret configurados privadamente no Supabase e publicação do app OAuth no Google; só defina googleEnabled como true após testar. O modo de visitante nunca depende de login. As notificações múltiplas ainda precisam de configuração de backend; o registro privado original não foi alterado.
+

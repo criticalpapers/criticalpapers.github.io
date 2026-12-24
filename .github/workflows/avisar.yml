@@ -1,56 +1,42 @@
 name: Avisar edição nova
-
 on:
   push:
     branches: [main]
     paths: ['edicoes/index.json']
+  schedule:
+    - cron: '17 13 * * *'
   workflow_dispatch:
     inputs:
       teste:
-        description: 'Enviar notificação de teste ao iPhone'
+        description: 'Enviar somente testes solicitados pelos leitores'
         type: boolean
         default: true
-      mensagem:
-        description: 'Mensagem livre (opcional; desmarque teste)'
-        type: string
-        required: false
-
 permissions:
-  contents: write
-
+  contents: read
 concurrency:
   group: avisos
   cancel-in-progress: false
-
 jobs:
   avisar:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm install --no-save --ignore-scripts web-push@3.6.7
-      - name: Enviar notificação privada
+      - name: Enviar notificações privadas
         env:
           VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
-          PUSH_IPHONE: ${{ secrets.PUSH_IPHONE }}
+          PUSH_DISPATCH_TOKEN: ${{ secrets.PUSH_DISPATCH_TOKEN }}
           TESTE: ${{ inputs.teste }}
-          MENSAGEM: ${{ inputs.mensagem }}
         run: |
           if [ "$TESTE" = "true" ]; then
             node scripts/avisar.mjs teste
-          elif [ -n "$MENSAGEM" ]; then
-            node scripts/avisar.mjs mensagem "$MENSAGEM"
           else
             node scripts/avisar.mjs edicao
           fi
-      - name: Guardar somente datas de envio
-        run: |
-          git config user.name "critical-papers[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in avisos/ultimo-aviso.txt avisos/ultimo-aviso-menno.txt; do
-            if [ -f "$f" ]; then git add "$f"; fi
-          done
-          git diff --cached --quiet || (git commit -m "Avisos: registro do envio" && git pull --rebase && git push)
