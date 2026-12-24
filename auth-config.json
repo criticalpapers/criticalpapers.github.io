@@ -2,7 +2,7 @@
   "url": "https://qwxwpwlkvrtujtkbnibx.supabase.co",
   "publishableKey": "sb_publishable_Th7opEa0_MgGXKmeOZHCKA_1m6nWJE0",
   "googleEnabled": true,
-  "emailPublicSignup": false,
+  "emailPublicSignup": true,
   "pushEnabled": true,
   "adminMetricsEnabled": true
 }
