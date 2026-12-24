@@ -31,8 +31,8 @@ jobs:
       - run: npm install --no-save --ignore-scripts web-push@3.6.7
       - name: Enviar notificações privadas
         env:
-          VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
-          PUSH_DISPATCH_TOKEN: ${{ secrets.PUSH_DISPATCH_TOKEN }}
+          VAPID_PRIVADA: ${{ secrets.CP_VAPID_PRIVADA }}
+          PUSH_DISPATCH_TOKEN: ${{ secrets.CP_PUSH_DISPATCH_TOKEN }}
           TESTE: ${{ inputs.teste }}
         run: |
           if [ "$TESTE" = "true" ]; then
