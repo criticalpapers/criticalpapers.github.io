@@ -4,5 +4,5 @@
   "googleEnabled": true,
   "emailPublicSignup": false,
   "pushEnabled": false,
-  "adminMetricsEnabled": false
+  "adminMetricsEnabled": true
 }
