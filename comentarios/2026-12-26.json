@@ -1,0 +1,107 @@
+{
+  "id": "2026-12-26",
+  "titulo": "O paciente estava com pressão normal. Por que intubá-lo pode derrubar o ventrículo direito?",
+  "resumo": "No TEP com sobrecarga de VD, uma pressão arterial preservada pode esconder dependência de compensações. A transição para pressão positiva e a indução alteram essas compensações simultaneamente.",
+  "minutos": 10,
+  "abertura": "Caso hipotético: um homem de 63 anos chega com dispneia, taquicardia, SpO₂ de 89% com oxigênio convencional e PAS de 105 mmHg. A angiotomografia confirma embolia pulmonar. O ecocardiograma mostra VD dilatado e septo achatado. À primeira vista, a pressão arterial ainda parece aceitável. A equipe começa a discutir intubação porque a frequência respiratória está elevada.\n\nHá uma pergunta mais importante antes de selecionar o hipnótico: o que está mantendo o débito cardíaco agora? E quais dessas compensações vamos retirar em poucos segundos? O objetivo não é evitar intubação a qualquer preço, e sim reconhecer o risco de uma transição fisiológica que pode ser especialmente mal tolerada pelo ventrículo direito (VD).",
+  "secoes": [
+    {
+      "titulo": "Uma pressão preservada pode ser uma pressão emprestada",
+      "paragrafos": [
+        "A obstrução do leito vascular pelo trombo e a vasoconstrição pulmonar elevam a resistência vascular pulmonar. O VD, adaptado a circular contra baixa pós-carga, tem pouca margem para aumentar abruptamente sua pressão sistólica. Se dilata, cresce a tensão parietal e aumenta a demanda miocárdica de oxigênio. Ao mesmo tempo, a perfusão coronariana direita pode cair quando a pressão arterial sistêmica cai e a pressão intracavitária do VD sobe.",
+        "Por interdependência ventricular e restrição pericárdica, o VD distendido pode deslocar o septo em direção ao ventrículo esquerdo e prejudicar seu enchimento diastólico. Assim, a falha primária no circuito pulmonar acaba reduzindo o volume sistólico sistêmico. A taquicardia e o aumento da resistência vascular sistêmica ainda podem sustentar a pressão arterial. Pense na aproximação PAM ≈ débito cardíaco × resistência vascular sistêmica + PVC: uma PAM aparentemente razoável não garante fluxo adequado.",
+        "Não se deve diagnosticar choque apenas por dilatação do VD ou taquicardia: compare perfusão periférica, estado mental, diurese quando pertinente, lactato contextualizado e tendências. Um valor inicial de pressão isolado não mede a reserva para enfrentar a próxima intervenção."
+      ],
+      "figura": {
+        "arquivo": "comentarios/figuras/2026-12-26-cadeia-vd.svg",
+        "alt": "Cadeia conceitual: obstrução pulmonar aumenta pós-carga de VD, dilata VD e desloca septo; enchimento de VE e débito caem, compensação simpática sustenta temporariamente a pressão.",
+        "legenda": "Figura 1. Mecanismos conceituais de falência aguda de VD. Não representa medidas de um paciente real; a intensidade de cada elo é variável."
+      }
+    },
+    {
+      "titulo": "A segunda agressão: mudar o gradiente de retorno venoso",
+      "paragrafos": [
+        "Durante respiração espontânea, a pressão intratorácica torna-se mais negativa na inspiração e pode favorecer o retorno venoso. Ao passar para ventilação com pressão positiva, a pressão pleural e a pressão atrial direita podem aumentar. O gradiente entre pressão média de enchimento sistêmico e pressão atrial direita, determinante do retorno venoso juntamente com a resistência ao retorno, diminui se os demais fatores permanecerem constantes. Isso reduz a oferta de pré-carga ao VD.",
+        "A pressão positiva também pode modificar a pós-carga desse ventrículo. Com hiperinsuflação ou sobredistensão, capilares alveolares podem ser comprimidos. Em outro paciente, o recrutamento de pulmão previamente colapsado e a correção de hipoxemia podem reduzir a vasoconstrição hipóxica e melhorar a circulação pulmonar. A relação entre volume pulmonar e resistência vascular é, portanto, não linear. O efeito da PEEP (pressão positiva ao fim da expiração) depende do volume pulmonar alcançado, da complacência e do estado hemodinâmico.",
+        "No TEP grave o VD já começa em uma posição desfavorável. A combinação de menor retorno, possível elevação adicional de pós-carga e vasodilatação da indução pode reduzir o fluxo de maneira rápida. Não existe uma PEEP universalmente segura: tanto eliminar PEEP em um pulmão hipoxêmico quanto elevá-la sem avaliar a circulação pode trazer dano."
+      ],
+      "figura": {
+        "arquivo": "comentarios/figuras/2026-12-26-pressao-positiva.svg",
+        "alt": "Diagrama comparativo: ventilação espontânea com pressão pleural mais negativa tende a favorecer retorno; ventilação positiva eleva pressão atrial direita, podendo reduzir retorno; recrutamento pode reduzir vasoconstrição hipóxica e sobredistensão pode aumentar resistência vascular pulmonar.",
+        "legenda": "Figura 2. Comparação qualitativa, mantendo demais variáveis constantes. Pressões pleural e atrial não são equivalentes; dependem da transmissão de pressão, complacência e condições cardíacas."
+      }
+    },
+    {
+      "titulo": "A droga de indução é apenas uma parte da transição",
+      "paragrafos": [
+        "Etomidato e cetamina ilustram um problema de raciocínio farmacológico. O primeiro tem perfil relativamente estável do ponto de vista cardiovascular, mas inibe síntese de cortisol. A segunda pode amplificar efeitos simpáticos, porém também possui efeitos diretos de depressão da contratilidade e vasodilatação. Em um organismo dependente de compensação adrenérgica, a ação líquida não é garantida. É uma hipótese fisiológica, não um teste à beira do leito que determine a escolha sozinho.",
+        "O RSI [1] randomizou 2.365 pacientes críticos: colapso cardiovascular ocorreu em 22,1% sob cetamina e 17,0% sob etomidato, diferença de 5,1 pontos percentuais (IC95% 1,9–8,3). Mortalidade hospitalar até 28 dias foi semelhante na comparação de superioridade (28,1% × 29,1%; diferença ajustada −0,8 p.p.; IC95% −4,5 a 2,9). Como a equipe sabia a alocação e o colapso incluía escalonamento de vasopressor, a magnitude exige cautela. O estudo não randomizou exclusivamente pacientes com TEP e não prova superioridade de um fármaco no VD agudamente insuficiente.",
+        "Uma dose de hipnótico não é toda a sedação do doente crítico. Preparar suporte circulatório, evitar hipnose insuficiente durante bloqueio e manter analgesia e sedação apropriadas após o procedimento são tarefas independentes. A SCCM [2] orienta combinar hipnótico e bloqueio neuromuscular na sequência rápida e não usar corticoide exclusivamente para reverter supressão adrenal do etomidato."
+      ],
+      "artigo": "2026-12-26-rsi"
+    },
+    {
+      "titulo": "Oxigenação: o objetivo é comprar tempo sem consumir a reserva circulatória",
+      "paragrafos": [
+        "O ensaio PREOXI [3], em 1.301 adultos críticos, mostrou menos dessaturação abaixo de 85% entre indução e dois minutos após intubação com pré-oxigenação por ventilação não invasiva (9,1%) do que com máscara de oxigênio (18,5%); redução absoluta de 9,4 p.p., IC95% 5,6–13,2. Isso é evidência direta para o método de pré-oxigenação na população estudada, não valida uma estratégia de pressão positiva em todo TEP com choque.",
+        "A diretriz AHA/ACC de TEP de 2026 [4] considera útil a cânula nasal de alto fluxo na hipoxemia moderada/grave e orienta evitar sedação profunda e ventilação invasiva quando não há indicação clínica, com suporte hemodinâmico disponível se houver necessidade de intubar em categorias C–E. A VNI pode ajudar pacientes selecionados, mas é necessário ponderar a tolerância circulatória, capacidade de proteger a via aérea e risco de aspiração. Vômito ativo ou impossibilidade de usar a interface requerem alternativa. Não prolongue tentativa de suporte não invasivo diante de indicação inequívoca de via aérea definitiva."
+      ]
+    },
+    {
+      "titulo": "A decisão de reperfundir precede a discussão sobre o ventilador",
+      "paragrafos": [
+        "O PEITHO-3 [5] testou trombólise em dose reduzida em TEP de risco intermediário enriquecido por critérios clínicos. O composto de eficácia ocorreu em 14 de 399 com alteplase e 20 de 399 com placebo, ambos anticoagulados, sem superioridade demonstrada. Sangramento grave ocorreu em seis de 395 versus nenhum de 400. Havia previsão de reperfusão de resgate se o paciente deteriorasse.",
+        "No nosso caso, a pergunta não é «isto proíbe trombólise?». O risco clínico muda se surgirem hipotensão persistente, hipoperfusão ou falência cardiopulmonar incipiente, o que pode justificar terapia avançada conforme contraindicações e recursos. A diretriz [4] distingue risco intermediário, falência incipiente e choque estabelecido. Não se deve esperar colapso completo para reavaliar gravidade ou acionar retaguarda.",
+        "À beira do leito, coordene a avaliação de reperfusão e o suporte de oxigenação e perfusão. A intervenção que melhora a saturação pode não preservar débito, e uma intervenção que aumenta a pressão pode não corrigir a obstrução. Se a via aérea for inevitável, mobilize previamente a equipe, suporte hemodinâmico e estratégia de resgate conforme disponibilidade, sempre que o tempo clínico permitir."
+      ],
+      "artigo": "2026-12-26-peitho3",
+      "figura": {
+        "arquivo": "comentarios/figuras/2026-12-26-fluxo-vd.svg",
+        "alt": "Mapa conceitual: avaliar perfusão e indicação de via aérea e acionar reperfusão quando houver deterioração; se via aérea não imprescindível, suporte de oxigênio e reavaliação; se imprescindível, preparar equipe e suporte circulatório; após intubação reavaliar pressão, perfusão e ventilação.",
+        "legenda": "Figura 3. Mapa didático não validado. Não substitui avaliação de contraindicações, protocolo de TEP ou intervenção urgente quando indicada. Adaptado conceitualmente a partir da diretriz AHA/ACC 2026 e dos estudos [1,3,5], sem reproduzir figuras."
+      }
+    },
+    {
+      "titulo": "Quando a regra intuitiva falha",
+      "paragrafos": [
+        "Nem toda hipoxemia em TEP vem de insuficiência de VD. Pneumonia concomitante, edema ou outra doença parenquimatosa podem tornar o recrutamento muito útil. Também não é possível presumir que qualquer queda de pressão após intubação seja falência de VD: verifique posição do tubo, pneumotórax, hipovolemia, efeitos dos fármacos, hiperinsuflação dinâmica e outras causas urgentes.",
+        "Um paciente com insuficiência respiratória refratária, fadiga grave ou incapacidade de proteger a via aérea não deve ser deixado sem suporte invasivo apenas pelo risco cardiovascular. A estratégia é antecipar a deterioração e reavaliar pressão, débito/perfusão, capnografia e oxigenação depois da transição, tratando seu mecanismo. Este raciocínio é uma síntese fisiológica educacional; não é um algoritmo de ventilação ou reperfusão validado prospectivamente."
+      ]
+    }
+  ],
+  "fechamento": "O erro não está em intubar um paciente que precisa ser intubado. Está em pressupor que a circulação continuará funcionando da mesma maneira depois da indução e do início da pressão positiva. Em um VD sob grande pós-carga, a pressão arterial prévia pode ser fruto de uma compensação frágil. Reconhecer o que sustenta o fluxo, preservar o que for possível durante a transição e tratar a causa do choque são as prioridades.",
+  "referencias": [
+    {
+      "titulo": "[1] Casey JD et al. Ketamine or Etomidate for Tracheal Intubation of Critically Ill Adults. NEJM 2026;394:1608–1620.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41369227/"
+    },
+    {
+      "titulo": "[2] SCCM. Guidelines for Rapid Sequence Intubation in the Critically Ill Adult Patient, 2023.",
+      "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/guidelines-rapid-sequence-intubation"
+    },
+    {
+      "titulo": "[3] Gibbs KW et al. Noninvasive Ventilation for Preoxygenation during Emergency Intubation (PREOXI). NEJM 2024.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38869091/"
+    },
+    {
+      "titulo": "[4] AHA/ACC e sociedades parceiras. Guideline for Evaluation and Management of Acute Pulmonary Embolism in Adults, 2026 (seções 4.2.3 e 4.4.1).",
+      "url": "https://www.jacc.org/doi/10.1016/j.jacc.2025.11.005"
+    },
+    {
+      "titulo": "[5] Sanchez O et al. Reduced-dose intravenous thrombolysis for acute intermediate-risk pulmonary embolism (PEITHO-3). Lancet, 2026.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43186684/"
+    },
+    {
+      "titulo": "[6] American Thoracic Society. Update on Management of Adult Patients With ARDS, 2024 (mecanismos e limites da PEEP; não específica para TEP).",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870893/"
+    },
+    {
+      "titulo": "Referência de método pedagógico (comentário educacional, não evidência primária): Josh Farkas, PulmCrit, discussão de sequência rápida de intubação, 2017.",
+      "url": "https://emcrit.org/pulmcrit/pulmcrit-rocketamine-vs-keturonium-rapid-sequence-intubation/"
+    },
+    {
+      "titulo": "Referência de discussão clínica: IBCC, Intubation for the critically ill patient (EMCrit; comentário educacional).",
+      "url": "https://emcrit.org/ibcc/tube/"
+    }
+  ]
+}

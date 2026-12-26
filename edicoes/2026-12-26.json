@@ -1,0 +1,647 @@
+{
+  "id": "2026-12-26",
+  "numero": 2,
+  "data": "2026-12-26",
+  "titulo": "Edição nº 2",
+  "chamada": "Intubação do paciente instável, sedação na ventilação mecânica e reperfusão no TEP: três ensaios para decisões de alto risco.",
+  "dica": {
+    "titulo": "Risco basal: o que importa é quantos eventos podem ser evitados",
+    "texto": [
+      "O mesmo efeito relativo pode representar ganhos absolutos muito distintos. Se um tratamento reduzir o risco em 30%, em uma população com risco basal de 20% a redução absoluta será de 6 pontos percentuais; se o risco basal for 5%, será de 1,5 ponto percentual. São exemplos hipotéticos, não estimativas causais de um ensaio.",
+      "Um cálculo amostral depende das taxas previstas. Se o controle apresenta menos eventos que o esperado, pode faltar informação para detectar uma diferença de magnitude plausível mesmo que o recrutamento alcance a meta. O IC é mais informativo do que uma discussão retrospectiva de poder.",
+      "Antes de transportar um NNT ou NNH ao seu plantão, confira população, horizonte temporal, desfecho e incerteza. Não compare reciprocamente números de eventos de gravidades diferentes como se fossem equivalentes.",
+      "Exercício: no PEITHO-3, compare a previsão de 11,2% no controle com os cerca de 5% observados. No RSI, calcule o excesso absoluto do colapso composto e explique por que esse número não representa paradas cardíacas."
+    ]
+  },
+  "artigos": [
+    {
+      "id": "2026-12-26-rsi",
+      "area": "medicina-emergencia",
+      "titulo": "Cetamina ou etomidato para intubação de adultos críticos: ensaio RSI",
+      "original": "Ketamine or Etomidate for Tracheal Intubation of Critically Ill Adults",
+      "autores": "Jonathan D. Casey, Kevin P. Seitz, Brian E. Driver et al.; RSI Investigators e Pragmatic Critical Care Research Group",
+      "revista": "New England Journal of Medicine",
+      "ano": 2026,
+      "ref": "394(16):1608–1620; publicação eletrônica em 09/12/2025",
+      "doi": "10.1056/NEJMoa2511420",
+      "pmid": "41369227",
+      "pmc": "PMC12711137",
+      "acesso": "Resumo original NEJM e PubMed, seções do manuscrito de acesso aberto no PMC12711137 e trechos do protocolo/SAP PMC12747562 indexados na busca; acesso direto integral ao PMC bloqueado por verificação automática. Formulários individuais de conflitos não conferidos.",
+      "tipo": "Ensaio clínico randomizado multicêntrico, pragmático, aberto, de superioridade",
+      "minutos": 10,
+      "nota": "Alta, com ressalva para desfecho hemodinâmico em ensaio aberto",
+      "nivel": 3,
+      "umaLinha": "A cetamina não reduziu a mortalidade hospitalar até 28 dias em relação ao etomidato e foi associada a maior frequência de colapso cardiovascular peri-intubação.",
+      "porque": "Atribuir à cetamina estabilidade hemodinâmica intrínseca pode ser enganoso em um adulto com reserva cardiovascular pequena. O estudo confronta duas hipóteses fisiológicas: a supressão adrenal pelo etomidato e o efeito simpaticomimético da cetamina. É uma comparação de escolha do agente de indução, não de uma sequência de intubação inteira.",
+      "ficha": [
+        [
+          "Desenho",
+          "ECR paralelo em 14 emergências e UTIs nos Estados Unidos, recrutamento de abril de 2022 a agosto de 2025."
+        ],
+        [
+          "População",
+          "Adultos com intubação emergencial; 55,7% em emergência, 44,3% em UTI. A mediana de idade foi 60 anos, 46,7% tinham sepse/choque séptico, 22% já recebiam vasopressor. Trauma foi reservado a outro estudo."
+        ],
+        [
+          "Randomização",
+          "Alocação pretendida 1:1; comparação pragmática por agente atribuído. A equipe escolhia a dose clínica dentro de um esquema proposto e mantinha autonomia sobre as outras intervenções."
+        ],
+        [
+          "Cegamento",
+          "Aberto: o médico sabia qual agente utilizava, podendo alterar o limiar para iniciar vasopressor. Mortalidade é menos suscetível a esse viés."
+        ],
+        [
+          "Registro",
+          "NCT05277896; protocolo e plano de análise publicados (PMC12747562)."
+        ],
+        [
+          "Cálculo amostral",
+          "O plano previu 2.364 pacientes; 2.365 constituíram a população final do ensaio. O detalhamento integral dos pressupostos não foi acessado diretamente nesta consulta."
+        ],
+        [
+          "Perdas e análise",
+          "2.367 inscritos; dois posteriormente reconhecidos como encarcerados foram excluídos. Entre 2.365 da população, seis não tinham informação do desfecho primário (três por braço); as denominadores do resultado são 1.173 e 1.186."
+        ],
+        [
+          "Estatística",
+          "Diferença de risco ajustada pelo centro para mortalidade, com IC95%. Colapso cardiovascular foi secundário; não equiparar sua evidência à do desfecho primário, nem presumir multiplicidade controlada sem consultar todas as análises."
+        ],
+        [
+          "Financiamento e conflitos",
+          "PCORI e outros financiadores, incluindo NHLBI. A página do NEJM lista apoios adicionais a pesquisadores, alguns de indústria, e disponibiliza declarações individuais; não conferidas na íntegra."
+        ],
+        [
+          "Fontes conferidas",
+          "NEJM DOI 10.1056/NEJMoa2511420; PubMed 41369227; manuscrito PMC12711137; protocolo/SAP PMC12747562; diretriz SCCM de sequência rápida de 2023."
+        ]
+      ],
+      "numeros": [
+        {
+          "v": "2.365",
+          "l": "pacientes na população do ensaio; 1.176 cetamina e 1.189 etomidato"
+        },
+        {
+          "v": "28,1% × 29,1%",
+          "l": "morte hospitalar até o dia 28; diferença ajustada −0,8 ponto percentual (IC95% −4,5 a +2,9; p=0,65)"
+        },
+        {
+          "v": "22,1% × 17,0%",
+          "l": "colapso cardiovascular peri-intubação; diferença +5,1 pontos percentuais (IC95% +1,9 a +8,3)"
+        },
+        {
+          "v": "≈20",
+          "l": "número necessário para dano descritivo, calculado como 1/0,051, para um colapso cardiovascular adicional; não para morte"
+        }
+      ],
+      "secoes": [
+        {
+          "t": "A pergunta",
+          "p": [
+            "A cetamina reduz o risco de morte hospitalar até o dia 28 quando comparada ao etomidato como hipnótico de indução em intubação de adultos críticos?",
+            "A cetamina antagoniza receptores NMDA e pode aumentar o tônus simpático. Entretanto, seus efeitos diretos incluem depressão miocárdica e vasodilatação. O etomidato tem relativo perfil de estabilidade cardiovascular, mas inibe a 11β-hidroxilase, reduzindo a síntese adrenal de cortisol. A comparação clínica exige mais do que estas duas descrições farmacológicas."
+          ]
+        },
+        {
+          "t": "Como fizeram (métodos)",
+          "p": [
+            "Os investigadores compararam a atribuição de um dos dois hipnóticos em um cenário real de emergência e UTI. O protocolo permitia doses adaptadas à situação clínica. Vasopressores, bloqueadores neuromusculares, fluidos e sedoanalgesia subsequente eram definidos pelas equipes. Não se trata de comparação entre cetamina sem suporte e etomidato sem suporte.",
+            "O desfecho principal é morte hospitalar por qualquer causa até o dia 28, que não equivale a toda mortalidade independentemente do local até esse dia. O colapso cardiovascular secundário é um composto: pressão sistólica abaixo de 65 mmHg, início ou aumento de vasopressor, ou parada cardíaca. Cada componente tem significado clínico e sensibilidade ao viés diferentes."
+          ]
+        },
+        {
+          "t": "O que encontraram (resultados)",
+          "p": [
+            "O desfecho principal ocorreu em 330/1.173 versus 345/1.186, diferença ajustada pelo centro de −0,8 ponto percentual. O IC95% de −4,5 a +2,9 pontos percentuais admite efeitos menores nas duas direções; a hipótese de superioridade não foi confirmada. A diferença bruta de cerca de −1 ponto percentual não deve substituir a estimativa ajustada publicada.",
+            "Colapso ocorreu em 260/1.176 (22,1%) com cetamina e 202/1.189 (17,0%) com etomidato. O excesso absoluto de 5,1 pontos percentuais representa aproximadamente um evento composto adicional por 20 pacientes expostos. A magnitude é clinicamente relevante, mas o início/aumento de vasopressor é dependente da conduta de médicos não cegados.",
+            "Os desfechos de segurança pré-especificados foram descritos como semelhantes no resumo. Isso não implica ausência de qualquer risco farmacológico, nem permite inferir a incidência de todos os eventos raros sem as tabelas completas."
+          ]
+        },
+        {
+          "t": "O que os autores discutem",
+          "p": [
+            "O resumo conclui que a cetamina não diminuiu significativamente a morte hospitalar até o dia 28. Os mecanismos opostos discutidos na introdução do manuscrito ajudam a compreender por que o suposto benefício da cetamina pode não se traduzir em sobrevida; a revisão não atribui aos autores detalhes da discussão que não foram acessíveis integralmente.",
+            "A leitura clínica é que a história simpaticomimética não garante estabilidade em choque estabelecido. A hipótese de reserva adrenérgica insuficiente é fisiologicamente plausível, mas não foi mensurada como mediador individual no ensaio. A escolha do hipnótico tampouco substitui preparo circulatório, pré-oxigenação e plano de resgate. A SCCM 2023 já desaconselhava corticoide exclusivamente para neutralizar supressão adrenal do etomidato."
+          ]
+        },
+        {
+          "t": "Conclusão",
+          "p": [
+            "Não há evidência de superioridade da cetamina em mortalidade hospitalar até 28 dias. O sinal de colapso cardiovascular favorece atenção especial ao etomidato quando a reserva circulatória é pequena, com avaliação de contraindicações e circunstâncias, não uma regra de preferência absoluta."
+          ]
+        }
+      ],
+      "limitacoes": [
+        "Desenho aberto e decisões associadas ao composto de colapso podem modificar a incidência observada.",
+        "O ensaio testa agentes e doses escolhidas pelo médico, não uma dose específica universal; não resolve a seleção para trauma, intubação eletiva ou cenários excluídos.",
+        "O padrão de suporte e experiência das equipes norte-americanas pode diferir de serviços brasileiros com pessoal e monitorização limitados.",
+        "Amostra grande, mas IC ainda admite benefício e dano moderados. Subgrupos não autorizam prescrição automática por fenótipo.",
+        "Não foi possível acessar todas as tabelas de segurança, ajustes ou declarações financeiras individuais."
+      ],
+      "aplicacao": [
+        "Antes da indução, identificar hipotensão compensada, dependência de catecolaminas, hipovolemia, disfunção de VD e hipoxemia; preparar suporte circulatório e oxigenação conforme o mecanismo, sem atrasar via aérea salvadora.",
+        "Se os dois agentes forem apropriados e disponíveis, considerar etomidato quando o risco de colapso domina a decisão. Avaliar alergia, indicação e contexto; a cetamina ainda pode ter utilidade em situações selecionadas, como broncoespasmo, sem superioridade demonstrada pelo RSI nesse subgrupo.",
+        "Garantir hipnose junto ao bloqueador e sedoanalgesia após intubação; a duração da paralisia pode superar a do hipnótico.",
+        "Não prescrever corticoide apenas por uma dose de etomidato; avaliar indicação independente (por exemplo, no choque séptico) conforme diretrizes."
+      ],
+      "glossario": [
+        [
+          "11β-hidroxilase",
+          "Enzima adrenal envolvida na produção de cortisol."
+        ],
+        [
+          "Reserva adrenérgica",
+          "Capacidade de sustentar resposta cardiovascular à ativação simpática; conceito fisiológico, não biomarcador medido no RSI."
+        ],
+        [
+          "Colapso cardiovascular",
+          "Composto definido pelo estudo por hipotensão grave, escalonamento de vasopressor ou parada."
+        ],
+        [
+          "Diferença ajustada de risco",
+          "Diferença de probabilidades estimada considerando covariáveis definidas; aqui o centro."
+        ],
+        [
+          "NNH descritivo",
+          "Recíproco da diferença de risco de dano, dependente do evento, população e horizonte temporal."
+        ]
+      ],
+      "perguntas": [
+        "Qual componente do desfecho cardiovascular é mais vulnerável ao desenho aberto?",
+        "Em qual fenótipo de choque a transição da ventilação espontânea para pressão positiva pode ser o determinante dominante do colapso?",
+        "Por que um resultado neutro de mortalidade não invalida avaliar um efeito hemodinâmico imediato?"
+      ]
+    },
+    {
+      "id": "2026-12-26-save-icu",
+      "area": "terapia-intensiva",
+      "titulo": "Sedação inalatória com isoflurano na insuficiência respiratória hipoxêmica: SAVE-ICU",
+      "original": "Isoflurane-Based Inhaled Sedation in Mechanically Ventilated Adults With Acute Hypoxemic Respiratory Failure: The SAVE-ICU Randomized Clinical Trial",
+      "autores": "Angela Jerath, Marat Slessarev, Claudio Martin et al.; SAVE-ICU Investigators e Canadian Critical Care Trials Group",
+      "revista": "JAMA",
+      "ano": 2026,
+      "ref": "336(23):2144–2153; publicado on-line em 14/10/2026",
+      "doi": "10.1001/jama.2026.18471",
+      "pmid": "42872958",
+      "pmc": "PMC13670124",
+      "acesso": "Resumo original no JAMA e PubMed, protocolo aberto BMJ Open 15:e108441 (PMC12519663), SAP de 22/01/2026 no ClinicalTrials.gov NCT04415060; texto integral de resultados não acessível (PMC previsto para 14/04/2027).",
+      "tipo": "Ensaio clínico randomizado pragmático, aberto, multicêntrico, de superioridade",
+      "minutos": 10,
+      "nota": "Alta, com ressalvas para cegamento, dados faltantes e desfechos secundários",
+      "nivel": 3,
+      "umaLinha": "Trocar a estratégia de sedação intravenosa por uma baseada em isoflurano, admitindo adjuvantes IV, não reduziu mortalidade hospitalar e não acelerou a liberação da ventilação mecânica.",
+      "porque": "Voláteis têm eliminação pulmonar e podem oferecer uma opção quando sedativos IV acumulam ou são escassos. Porém, a introdução de um circuito vaporizador, o espaço morto instrumental, o manejo de gases residuais e a necessidade de treinamento mudam o conjunto da intervenção. O ensaio testa o benefício líquido em uma população respiratória grave.",
+      "ficha": [
+        [
+          "Desenho",
+          "ECR aberto, 14 UTIs canadenses, setembro de 2020 a março de 2025, com seguimento até junho de 2025."
+        ],
+        [
+          "População",
+          "Adultos sob VM invasiva, sedação iniciada havia menos de 72 horas, insuficiência hipoxêmica por COVID-19 ou não COVID (PaO₂/FiO₂ abaixo de 300 mmHg). Média de idade 61,1 anos; PaO₂/FiO₂ médio 152,6 mmHg."
+        ],
+        [
+          "Randomização",
+          "Central computadorizada 1:1 em blocos permutados não revelados, estratificada por centro, idade e PaO₂/FiO₂, conforme plano."
+        ],
+        [
+          "Cegamento",
+          "Aberto pela natureza do dispositivo. Mortalidade objetiva; indicação de terapias adjuvantes e avaliação do despertar podem sofrer viés."
+        ],
+        [
+          "Registro",
+          "NCT04415060; protocolo BMJ Open 2025, e108441; SAP de janeiro de 2026, antes do fechamento/descegamento de dados conforme documento."
+        ],
+        [
+          "Cálculo amostral",
+          "758 pacientes, supondo mortalidade controle 40% e redução absoluta desejada de 10 p.p., poder 80%, alfa 0,05 e 5% de retirada. Meta estendida para até 800 para acomodar retiradas."
+        ],
+        [
+          "Perdas e análise",
+          "786 randomizados; 780 incluídos na população principal (385/395). Mortalidade disponível para 769 (379/390). Sem acesso integral para verificar razões individuais e todas as análises de sensibilidade."
+        ],
+        [
+          "Estatística",
+          "RR com IC95%; SAP especifica modelo misto log-binomial ou Poisson modificado e ajuste por estratos. Os demais objetivos planejados foram secundários após atingir o tamanho para mortalidade; cautela com multiplicidade."
+        ],
+        [
+          "Financiamento e conflitos",
+          "CIHR, Governo de Ontário e Alternate Funding Plan conforme SAP. PubMed declara apoios públicos a autores e honorários de E. Goligher de fabricantes fora do estudo, além de outros financiamentos e royalties editoriais descritos. Não foi consultado cada formulário final."
+        ],
+        [
+          "Fontes conferidas",
+          "PMID 42872958; JAMA DOI 10.1001/jama.2026.18471; protocolo DOI 10.1136/bmjopen-2025-108441; SAP https://cdn.clinicaltrials.gov/large-docs/60/NCT04415060/SAP_000.pdf; PADIS SCCM 2025."
+        ]
+      ],
+      "numeros": [
+        {
+          "v": "786",
+          "l": "randomizados, dos quais 780 na população de análise"
+        },
+        {
+          "v": "42,5% × 43,8%",
+          "l": "mortalidade hospitalar (161/379 × 171/390); RR 0,98 (IC95% 0,84–1,14; p=0,85)"
+        },
+        {
+          "v": "+8,89 p.p.",
+          "l": "diferença publicada no uso de terapias adjuvantes para hipoxemia (IC95% +1,95 a +15,83)"
+        },
+        {
+          "v": "−0,95 dia",
+          "l": "diferença de dias livres de delirium e coma até o dia 14 (IC95% −1,69 a −0,22)"
+        }
+      ],
+      "secoes": [
+        {
+          "t": "A pergunta",
+          "p": [
+            "Em pacientes hipoxêmicos já ventilados, uma estratégia de sedação por isoflurano diminui mortalidade hospitalar em comparação com a prática de sedação intravenosa?",
+            "O efeito desejado não é apenas um despertar mais rápido após desligar o agente. Seria preciso que a intervenção diminuísse exposição prejudicial a sedação profunda, duração de ventilação ou lesão orgânica de magnitude suficiente para mudar resultados centrados no paciente."
+          ]
+        },
+        {
+          "t": "Como fizeram (métodos)",
+          "p": [
+            "O ensaio foi iniciado durante a pandemia e concebeu uma hierarquia de desfechos com necessidades amostrais distintas, para manter a utilidade do estudo caso o recrutamento fosse interrompido. A amostra atingiu o patamar previsto para mortalidade, que se manteve como primário, conforme o SAP.",
+            "O grupo inalatório foi submetido à sedação baseada em isoflurano com sedativos IV complementares se a meta não fosse atingida. O controle recebeu prática IV habitual, com meta individual. Ambos podiam receber bloqueio neuromuscular, prona e outros suportes conforme indicação. O contraste estudado é uma <b>estratégia</b>, não isoflurano isolado versus uma única molécula.",
+            "O protocolo exigia sistema apropriado de vaporização, monitor de concentração gasosa e remoção dos gases residuais; excluía risco de hipertermia maligna, pressão intracraniana elevada, volumes correntes muito baixos (abaixo de 200 mL), entre outros. Isso importa para transportar a intervenção a outra UTI."
+          ]
+        },
+        {
+          "t": "O que encontraram (resultados)",
+          "p": [
+            "A mortalidade hospitalar foi 42,5% na estratégia inalatória e 43,8% na IV. A diferença bruta é de cerca de −1,3 ponto percentual, enquanto o RR publicado foi 0,98 (IC95% 0,84–1,14). Em termos relativos, o IC admite uma redução de 16% ou aumento de 14%; não houve demonstração de superioridade.",
+            "Em cada dia dos primeiros 14 dias após randomização, cerca de 49,9% a 55,4% dos participantes inalados receberam sedativo IV concomitante. A estratégia não necessariamente eliminou a exposição intravenosa. Dias livres de ventilação, de UTI e de hospital foram semelhantes; qualidade de vida e incapacidade aos três meses não diferiram no estudo.",
+            "A necessidade de terapia adicional contra hipoxemia foi 239 (63,9%) versus 214 (55,0%), diferença publicada de 8,89 p.p. Houve 0,95 dia a menos livre de delirium e coma com inalatórios. São resultados secundários, sujeitos à multiplicidade e a diferenças de decisão clínica. Não demonstram que o isoflurano sozinho causou piora de oxigenação em todos os pacientes."
+          ]
+        },
+        {
+          "t": "O que os autores discutem",
+          "p": [
+            "O resumo conclui que uma estratégia predominantemente com isoflurano não reduziu a mortalidade. O protocolo documenta o racional farmacocinético e o contexto de escassez de agentes durante a pandemia; não foi possível conferir a discussão integral do artigo final.",
+            "Na interpretação editorial, a depuração rápida de um fármaco não é o mesmo que recuperar consciência ou prontidão para extubação: doença crítica, analgesia concomitante, disfunção neurológica, profundidade de sedação e escolha do momento de despertar importam. A PADIS 2025 favorece condicionalmente dexmedetomidina frente ao propofol quando sedação leve ou redução de delirium é prioridade; não é uma comparação direta com isoflurano."
+          ]
+        },
+        {
+          "t": "Conclusão",
+          "p": [
+            "Não há suporte para substituir rotineiramente a estratégia IV por isoflurano com a expectativa de melhorar sobrevida em insuficiência respiratória hipoxêmica. Usos excepcionais, logística e segurança precisam ser discutidos separadamente."
+          ]
+        }
+      ],
+      "limitacoes": [
+        "Ensaio aberto; uso de terapias adicionais e avaliação de coma/delirium têm componentes dependentes da assistência.",
+        "A sedação IV concomitante foi frequente no braço inalatório; não se pode estimar o efeito de monoterapia ou de um agente IV específico.",
+        "O protocolo abrangeu período pandêmico e população selecionada; a transportabilidade depende de equipe, vaporizador, monitorização e exaustão adequados, nem sempre disponíveis no Brasil.",
+        "Não extrapolar para estados que exigem outra estratégia, como crise asmática refratária, hipertensão intracraniana ou pacientes excluídos; subgrupos sem interação significativa não provam efeito idêntico.",
+        "Texto integral dos resultados não acessado; dados de eventos específicos, desvios e análises de sensibilidade não puderam ser avaliados plenamente."
+      ],
+      "aplicacao": [
+        "Em VM, definir e revisar meta de sedação (por exemplo, RASS) segundo conforto, ventilação protetora, assincronia, bloqueio e segurança. Tratar dor e fatores reversíveis antes de simplesmente ampliar hipnose.",
+        "Não indicar sedação volátil de rotina esperando benefício de mortalidade. Se contemplada por indisponibilidade de IV ou indicação especializada, usar equipe treinada, equipamento e monitoração adequados e considerar contraindicações como susceptibilidade à hipertermia maligna.",
+        "Avaliar espaço morto adicional e ventilação minuto/PaCO₂ nos dispositivos de anestesia inalatória. O SAVE-ICU não quantificou no resumo a contribuição desse mecanismo.",
+        "Planejar despertar e avaliação diária de liberação da ventilação quando apropriado; não aplicar sedação leve durante situações que exijam profundidade maior sem avaliar risco."
+      ],
+      "glossario": [
+        [
+          "Isoflurano",
+          "Anestésico volátil administrado por sistema apropriado, eliminado principalmente pelos pulmões."
+        ],
+        [
+          "PaO₂/FiO₂",
+          "Relação de oxigenação arterial, contextualizada com ventilação e suporte."
+        ],
+        [
+          "Espaço morto instrumental",
+          "Volume de equipamento que pode aumentar reinalação de CO₂ e demanda ventilatória."
+        ],
+        [
+          "RASS",
+          "Escala de agitação/sedação de Richmond."
+        ],
+        [
+          "RR",
+          "Razão de risco; valor 1 é ausência de diferença relativa na estimativa."
+        ]
+      ],
+      "perguntas": [
+        "Qual efeito a sedação IV concomitante tem sobre a interpretação causal do SAVE-ICU?",
+        "Por que o aumento de terapias para hipoxemia não prova que o isoflurano piora a relação PaO₂/FiO₂?",
+        "Quais critérios operacionais mínimos você exigiria antes de utilizar um volátil na UTI?"
+      ]
+    },
+    {
+      "id": "2026-12-26-peitho3",
+      "area": "clinica-medica",
+      "titulo": "Trombólise intravenosa em dose reduzida no TEP de risco intermediário: PEITHO-3",
+      "original": "Reduced-dose intravenous thrombolysis for acute intermediate-risk pulmonary embolism (PEITHO-3): an international, randomised, double-blind, placebo-controlled trial",
+      "autores": "Olivier Sanchez, Helena Pereira, Nicolas Meneveau et al.; PEITHO-3",
+      "revista": "The Lancet",
+      "ano": 2026,
+      "ref": "Publicação eletrônica antecipada em 14/12/2026; S0140-6736(26)02412-8",
+      "doi": "10.1016/S0140-6736(26)02412-8",
+      "pmid": "43186684",
+      "pmc": "",
+      "acesso": "Resumo original do PubMed e página do Lancet/ScienceDirect; artigo de desenho e plano prévio aberto PMC9197594. Texto integral final e formulários de conflito de interesse não disponíveis na consulta.",
+      "tipo": "Ensaio randomizado internacional, duplo-cego, placebo-controlado, adaptativo, de superioridade",
+      "minutos": 10,
+      "nota": "Alta, com imprecisão por poucos eventos e acesso parcial aos resultados",
+      "nivel": 3,
+      "umaLinha": "Uma dose reduzida de alteplase, adicionada à anticoagulação em TEP selecionado de risco intermediário, não demonstrou superioridade em eventos clínicos e houve sangramento grave numericamente mais frequente.",
+      "porque": "No TEP intermediário com disfunção do VD e troponina positiva, a tentação é reperfundir antes de deterioração. Reduzir a dose do trombolítico pode parecer capaz de preservar o benefício e evitar hemorragia, mas o risco basal de deterioração e o risco de sangramento são decisivos.",
+      "ficha": [
+        [
+          "Desenho",
+          "ECR acadêmico em 58 hospitais de dez países, braços paralelos 1:1, desenho adaptativo, agosto de 2021 a março de 2026."
+        ],
+        [
+          "População",
+          "Adultos com razão diâmetros VD/VE maior que 1,0 por TC ou eco, troponina elevada e ao menos um critério adicional de gravidade (PAS abaixo de 110 mmHg, taquipneia/hipoxemia ou insuficiência cardíaca crônica). Mediana de idade 70,2 anos."
+        ],
+        [
+          "Randomização",
+          "Sistema central via web, sequência computacional com blocos variáveis; estratificação por país e idade (75 anos)."
+        ],
+        [
+          "Cegamento",
+          "Duplo-cego, incluindo pacientes, investigadores e adjudicadores independentes."
+        ],
+        [
+          "Registro",
+          "NCT04430569; justificativa e desenho publicados em PMC9197594."
+        ],
+        [
+          "Cálculo amostral",
+          "Plano inicial estimou eventos de 11,2% no controle e 5,0% na intervenção, poder 80%, 305 por braço, alvo de 650 com perdas. Previa análise interina e adaptação. O estudo final randomizou 800; não foi acessado o detalhe da decisão de ajuste."
+        ],
+        [
+          "Perdas e análise",
+          "800 randomizados; 798 na população de intenção de tratar, 399 por grupo. Segurança: 395 alteplase e 400 placebo. Razões exatas de exclusão não verificadas."
+        ],
+        [
+          "Estatística",
+          "Diferença absoluta ajustada e OR com IC95,1% no primário (ajuste coerente com desenho sequencial); p=0,29. Sangramento com OR e IC95% muito largo."
+        ],
+        [
+          "Financiamento e conflitos",
+          "Ministério da Saúde francês, German Research Foundation, CIHR, CanVECTOR e Boehringer Ingelheim. Declarações individuais finais e papel detalhado de cada financiador não puderam ser verificados."
+        ],
+        [
+          "Fontes conferidas",
+          "Lancet DOI 10.1016/S0140-6736(26)02412-8; PubMed 43186684; PMC9197594; diretriz multissocietária AHA/ACC 2026, DOI 10.1016/j.jacc.2025.11.005."
+        ]
+      ],
+      "numeros": [
+        {
+          "v": "800",
+          "l": "randomizados; intenção de tratar 399 por braço"
+        },
+        {
+          "v": "14/399 × 20/399",
+          "l": "composto em 30 dias (3,5% × 5,0%, calculados dos denominadores); diferença ajustada −1,5 p.p. (IC95,1% −4,3 a +1,3; p=0,29)"
+        },
+        {
+          "v": "0,69",
+          "l": "OR ajustada do composto de eficácia (IC95,1% 0,34–1,38)"
+        },
+        {
+          "v": "6/395 × 0/400",
+          "l": "hemorragia fatal ou GUSTO grave/ameaçadora à vida; OR 13,39 (IC95% 0,82–217,59), duas hemorragias intracranianas"
+        }
+      ],
+      "secoes": [
+        {
+          "t": "A pergunta",
+          "p": [
+            "Em adultos selecionados com TEP agudo de risco intermediário, disfunção do VD, troponina elevada e sinais adicionais de gravidade, a trombólise sistêmica de dose reduzida além da anticoagulação reduz morte, deterioração hemodinâmica ou recorrência sintomática em 30 dias?",
+            "A obstrução vascular pulmonar aumenta a pós-carga do VD, podendo produzir choque. A fibrinólise acelera a remoção do trombo, mas não age apenas na artéria pulmonar; a hemorragia intracraniana é um custo potencial mesmo em doses menores."
+          ]
+        },
+        {
+          "t": "Como fizeram (métodos)",
+          "p": [
+            "Após confirmação dos critérios, os pacientes foram alocados em até seis horas a alteplase 0,6 mg/kg (máximo 50 mg) infundida em 15 minutos ou placebo, com anticoagulação terapêutica para ambos. Esses são os parâmetros do estudo, não uma recomendação de dose para todo TEP. Reperfusão de resgate era permitida se houvesse deterioração hemodinâmica.",
+            "O desfecho principal combina morte por qualquer causa, descompensação hemodinâmica e recorrência sintomática até o dia 30. Eventos graves de sangramento foram definidos pelo padrão GUSTO (fatal ou grave/ameaça à vida). O mascaramento dos adjudicadores fortalece a avaliação do composto.",
+            "O cálculo original partiu de uma incidência de 11,2% no controle, estimada de população histórica enriquecida do PEITHO anterior. A incidência real foi aproximadamente 5% no placebo, o que torna menor o número de eventos informativos, mesmo com ampliação do recrutamento."
+          ]
+        },
+        {
+          "t": "O que encontraram (resultados)",
+          "p": [
+            "Na intenção de tratar, foram 14 versus 20 eventos do composto. A diferença ajustada foi −1,5 p.p. (IC95,1% −4,3 a +1,3); OR 0,69 (IC95,1% 0,34–1,38), p=0,29. A redução relativa bruta em risco calculada é de 30%, mas não é um efeito confirmatório e OR não é RR.",
+            "Na população de segurança, foram seis eventos graves em 395 (1,52%) com alteplase e nenhum em 400 no controle. Dois foram intracranianos e quatro relacionados a comprometimento hemodinâmico; nenhum fatal. O IC95% da OR (0,82–217,59) é extremamente amplo, reflexo de raridade dos eventos e célula zero. Não se pode afirmar segurança equivalente nem risco relativo infinito como estimativa confiável.",
+            "A diferença absoluta bruta de sangramento foi cerca de +1,52 p.p.; NNH descritivo arredondado para 66. A comparação com um NNT de eficácia baseado na estimativa pontual, cerca de 67, não é um balanço formal: os eventos têm gravidade diferente, populações de análise diferentes e estimativas imprecisas."
+          ]
+        },
+        {
+          "t": "O que os autores discutem",
+          "p": [
+            "A interpretação publicada reconhece ausência de superioridade, menor incidência de eventos que a inicialmente esperada e sangramento numericamente mais frequente com alteplase. A discussão final não estava disponível integralmente.",
+            "A diretriz AHA/ACC 2026 (anterior a este ensaio) caracteriza a trombólise sistêmica em C3 (VD anormal e biomarcador positivo) como incerta, admite consideração em D1–D2 (falência cardiopulmonar incipiente) e a considera razoável em E1–E2 quando avançar reperfusão e o risco hemorrágico são aceitáveis. Esta taxonomia não é idêntica ao critério de inclusão do PEITHO-3. A evidência do novo ensaio não deve ser usada para vetar reperfusão de resgate em choque."
+          ]
+        },
+        {
+          "t": "Conclusão",
+          "p": [
+            "Não demonstrada superioridade clínica da alteplase em dose reduzida acrescentada à anticoagulação no risco intermediário selecionado. O risco hemorrágico permanece real. A estratégia de vigilância com possibilidade de escalonamento conforme deterioração continua essencial."
+          ]
+        }
+      ],
+      "limitacoes": [
+        "Poucos eventos de eficácia e hemorragia: imprecisão substancial, inclusive na análise de segurança e subgrupos.",
+        "Não houve comparação direta com alteplase em dose convencional, trombólise por cateter ou trombectomia; não extrapolar doses nem efeito relativo entre técnicas.",
+        "A amostra é selecionada e predominantemente idosa. Não resolve reperfusão de emergência em choque obstrutivo estabelecido nem casos com contraindicações hemorrágicas.",
+        "Transporte ao SUS ou a serviços sem retaguarda de reperfusão demanda planejamento de vigilância e transferência.",
+        "Acesso ao resumo e desenho prévio, não ao relatório integral; não foram verificadas análises de todos os componentes, desfechos tardios, perdas por motivo e conflitos individuais."
+      ],
+      "aplicacao": [
+        "Em TEP com VD alterado e troponina positiva, documentar gravidade, tendência de perfusão, necessidade de oxigênio e risco de sangramento. A presença isolada dos marcadores não é indicação automática de trombólise sistêmica.",
+        "Para paciente sem deterioração, proceder a anticoagulação terapêutica quando não contraindicado e monitorização apropriada, com plano de resgate e discussão de especialistas/transferência conforme recursos.",
+        "Se houver hipotensão, hipoperfusão, deterioração ou parada, reclassificar imediatamente e considerar reperfusão urgente adequada; o PEITHO-3 não testa negar esse tratamento. Avaliar contraindicações e opções alternativas quando trombólise for imprópria.",
+        "Não confundir dose reduzida com ausência de risco hemorrágico; verificar história de hemorragia intracraniana, sangramento ativo, procedimentos recentes e demais contraindicações segundo diretriz."
+      ],
+      "glossario": [
+        [
+          "VD/VE",
+          "Relação de diâmetros ventriculares utilizada como indicador de sobrecarga do VD."
+        ],
+        [
+          "TEP intermediário-alto",
+          "Categoria de risco de pacientes sem instabilidade franca, com alterações no VD e biomarcadores, dentro de estratificação adequada."
+        ],
+        [
+          "GUSTO",
+          "Classificação de sangramento; o ensaio considerou hemorragia fatal/grave ou ameaçadora à vida."
+        ],
+        [
+          "OR",
+          "Razão de chances: não equivale à razão de riscos."
+        ],
+        [
+          "Desenho adaptativo",
+          "Permite mudanças planejadas de condução/amostra com controle de erro, segundo regras prévias."
+        ]
+      ],
+      "perguntas": [
+        "Como uma incidência de 5% no controle, em vez de 11,2%, afeta o poder para detectar a diferença prevista?",
+        "Quais achados de deterioração fariam mudar a estratégia de monitorização para reperfusão de resgate?",
+        "Por que não é legítimo concluir que dose reduzida é superior à convencional a partir do PEITHO-3?"
+      ]
+    }
+  ],
+  "questoes": [
+    {
+      "id": "q1",
+      "tipo": "multipla",
+      "estilo": "Caso de via aérea de alto risco",
+      "banca": "Faculdade · FMB–UFBA",
+      "nivel": "aplicar",
+      "artigos": [
+        "2026-12-26-rsi"
+      ],
+      "enunciado": "Paciente de 64 anos com choque distributivo, PAM de 66 mmHg sob noradrenalina titulada, hipoxemia progressiva e indicação inequívoca de intubação. Não há contraindicação conhecida a cetamina nem a etomidato. Considerando o RSI, qual plano é mais consistente com os dados e a segurança?",
+      "alternativas": [
+        "Preferir cetamina pela redução demonstrada de mortalidade e manter o suporte atual.",
+        "Preferir cetamina por estabilidade circulatória previsível e dispensar suporte adicional imediato.",
+        "Utilizar bloqueador isolado para eliminar a depressão cardiovascular dos hipnóticos.",
+        "Considerar etomidato, preparar suporte circulatório e pré-oxigenação e reavaliar após indução.",
+        "Aguardar normalização completa do lactato antes de qualquer tentativa de intubação."
+      ],
+      "correta": 3,
+      "resposta": "<b>D.</b> A escolha de etomidato é defensável em reserva hemodinâmica estreita: colapso ocorreu em 17,0% versus 22,1%, embora o desenho aberto e o composto limitem a inferência. A antecipa benefício de mortalidade não demonstrado. B confunde efeito adrenérgico com garantia individual. C deixa o paciente sem hipnose sob paralisia. E atrasa intervenção necessária e não individualiza suporte. Preparar vasopressor, oxigenação e resgate continua essencial.",
+      "releia": "RSI: O que encontraram; Aplicação clínica."
+    },
+    {
+      "id": "q2",
+      "tipo": "multipla",
+      "estilo": "Avaliação de estimativa de risco e viés",
+      "banca": "Medicina · Leitura crítica de ensaios",
+      "nivel": "analisar",
+      "artigos": [
+        "2026-12-26-rsi"
+      ],
+      "enunciado": "Um colega afirma que a diferença de 5,1 pontos percentuais de colapso cardiovascular (IC95% 1,9 a 8,3) no RSI comprova que a cetamina causa uma parada cardíaca adicional a cada 20 intubações. Qual correção é adequada?",
+      "alternativas": [
+        "O número está correto para parada cardíaca, porque o composto inclui esse componente.",
+        "O número é descritivo para colapso composto, cujo componente vasopressor é sensível ao desenho aberto.",
+        "O número indica redução relativa de 5,1%, equivalente a proteção cardiovascular com cetamina.",
+        "O número não pode ser calculado em nenhum cenário porque o primário foi neutro.",
+        "O intervalo de confiança garante que cada paciente tem risco adicional entre 1,9% e 8,3%."
+      ],
+      "correta": 1,
+      "resposta": "<b>B.</b> 1/0,051≈19,6: cerca de 20 por evento do composto, não por parada. A atribui causalidade a um componente não isolado. C confunde pontos percentuais com redução relativa; a frequência é maior com cetamina. D trata um resultado secundário como inválido apenas porque o primário é neutro. E confunde IC com limite biológico individual. O limiar de vasopressor pode ter sido afetado pelo não cegamento.",
+      "releia": "RSI: ficha, colapso cardiovascular e limitações."
+    },
+    {
+      "id": "q3",
+      "tipo": "multipla",
+      "estilo": "Mecânica ventilatória e espaço morto",
+      "banca": "Fisioterapia · Terapia intensiva respiratória",
+      "nivel": "analisar",
+      "artigos": [
+        "2026-12-26-save-icu"
+      ],
+      "enunciado": "Paciente hipotético em VM controlada tem volume corrente de 360 mL e frequência de 24/min, com espaço morto total estimado de 160 mL por ciclo. Um dispositivo acrescenta 50 mL de espaço morto efetivo. Admitindo produção de CO₂ constante, ausência de alteração dos demais compartimentos e nenhuma mudança dos parâmetros, qual resposta é correta? Use ventilação alveolar = (volume corrente − espaço morto) × frequência.",
+      "alternativas": [
+        "A ventilação alveolar permanece 8,64 L/min, pois a frequência e o volume corrente não mudaram.",
+        "A ventilação alveolar permanece 4,8 L/min, pois o espaço morto instrumental não altera a troca de CO₂.",
+        "A ventilação alveolar cai de 4,8 a 3,6 L/min, e a PaCO₂ tende a aumentar.",
+        "A ventilação alveolar aumenta para 6 L/min, e a PaCO₂ tende a diminuir.",
+        "A ventilação alveolar é compensada automaticamente, ainda que parâmetros e produção de CO₂ sejam fixos."
+      ],
+      "correta": 2,
+      "resposta": "<b>C.</b> A ventilação alveolar passa de (360−160)×24=4.800 mL/min para (360−210)×24=3.600 mL/min, queda de 25%. Em regime estável e com VCO₂ constante, PaCO₂ tende a aumentar inversamente (aproximadamente 33%, se hipóteses válidas). A e B confundem ventilação minuto e alveolar; D inverte o efeito; E pressupõe compensação que o caso exclui. Não é uma demonstração de mecanismo do SAVE-ICU, mas um exemplo do custo fisiológico potencial do dispositivo. Na prática, confirmar gasometria, capnografia e condições clínicas antes de ajustes, preservando proteção pulmonar.",
+      "releia": "SAVE-ICU: Como fizeram; Aplicação clínica e espaço morto instrumental."
+    },
+    {
+      "id": "q4",
+      "tipo": "multipla",
+      "estilo": "Transferência de evidência para protocolo de sedação",
+      "banca": "Medicina · Residência e terapia intensiva",
+      "nivel": "avaliar",
+      "artigos": [
+        "2026-12-26-save-icu"
+      ],
+      "enunciado": "Uma UTI avalia comprar vaporizadores para substituir toda a sedação IV rotineira por isoflurano em pacientes hipoxêmicos. O SAVE-ICU encontrou RR de mortalidade hospitalar 0,98 (IC95% 0,84–1,14) e uso IV concomitante em cerca de metade dos pacientes do braço inalatório nos primeiros 14 dias. Qual parecer é metodologicamente adequado?",
+      "alternativas": [
+        "Não justificar substituição universal por benefício de sobrevida; avaliar indicação seletiva e viabilidade.",
+        "Adotar a substituição porque o RR de 0,98 estabelece equivalência clínica entre as estratégias.",
+        "Adotar a substituição porque o IC demonstra redução de mortalidade de 16% na população.",
+        "Proibir qualquer uso de voláteis porque o aumento das terapias adjuvantes prova dano universal.",
+        "Excluir do braço inalatório todos que receberam IV e considerar o restante uma comparação randomizada original."
+      ],
+      "correta": 0,
+      "resposta": "<b>A.</b> O estudo não demonstrou superioridade; a decisão logística tem de considerar custos, treinamento, indicação, riscos e alternativa efetivamente utilizada. B confunde RR próximo de 1 com equivalência. C interpreta o limite favorável como efeito observado confirmado. D transforma um achado secundário em proibição universal. E elimina a randomização sem justificativa: sedativos IV eram permitidos como parte da estratégia.",
+      "releia": "SAVE-ICU: O que encontraram; Limitações."
+    },
+    {
+      "id": "q5",
+      "tipo": "multipla",
+      "estilo": "Estratificação e escalonamento no TEP",
+      "banca": "Faculdade · FMB–UFBA",
+      "nivel": "aplicar",
+      "artigos": [
+        "2026-12-26-peitho3"
+      ],
+      "enunciado": "Mulher de 72 anos com TEP confirmado por angio-TC, VD/VE 1,2, troponina acima do limite, PAS 112 mmHg, FR 27/min, lactato 1,5 mmol/L, sem sinais de hipoperfusão ou hipotensão prévia. Sem contraindicação à anticoagulação. Está em hospital com monitorização e acesso a equipe de reperfusão. Qual é a melhor interpretação inicial do PEITHO-3 e da diretriz AHA/ACC 2026?",
+      "alternativas": [
+        "Trombolisar de rotina em dose reduzida, pois o benefício líquido foi demonstrado.",
+        "Dar alta precoce, pois a PAS normal exclui risco relevante de deterioração.",
+        "Trombolisar em dose convencional, pois troponina positiva estabelece indicação imediata.",
+        "Suspender anticoagulação e reservar alteplase em dose reduzida como monoterapia inicial.",
+        "Anticoagular, monitorar perfusão e oxigenação e preparar estratégia de resgate se houver deterioração."
+      ],
+      "correta": 4,
+      "resposta": "<b>E.</b> A paciente tem achados de risco aumentado, sem falência circulatória manifesta. A estratégia de anticoagulação com vigilância e resgate conforme deterioração é coerente; o PEITHO-3 encontrou redução não conclusiva do composto e seis sangramentos graves com alteplase. A assume benefício comprovado, B interpreta ausência de hipotensão como risco trivial, C confunde marcadores de VD com indicação de reperfusão obrigatória e D troca anticoagulação por trombólise. Reclassificar se surgirem sinais de falência incipiente ou choque.",
+      "releia": "PEITHO-3: Como fizeram; Aplicação e diretriz."
+    },
+    {
+      "id": "q6",
+      "tipo": "multipla",
+      "estilo": "Risco basal e potência estatística",
+      "banca": "Medicina · Epidemiologia aplicada",
+      "nivel": "analisar",
+      "artigos": [
+        "2026-12-26-peitho3"
+      ],
+      "enunciado": "O desenho do PEITHO-3 esperava 11,2% de eventos no controle, mas observou 20/399 (aproximadamente 5,0%). No braço alteplase houve 14/399. Qual interpretação é correta?",
+      "alternativas": [
+        "A diferença observada foi de aproximadamente 30 pontos percentuais no desfecho composto.",
+        "A menor frequência no controle reduz a informação sobre eficácia e o ganho absoluto potencial para dado efeito relativo.",
+        "A OR de 0,69 demonstra redução absoluta de 31 pontos percentuais em 30 dias.",
+        "A randomização garante a ocorrência dos 11,2% de eventos previstos no controle.",
+        "A ausência de sangramento grave no controle prova que a anticoagulação não pode causar hemorragia."
+      ],
+      "correta": 1,
+      "resposta": "<b>B.</b> Menor incidência basal implica menos eventos; a redução relativa bruta de 30% corresponde a um ganho absoluto observado de cerca de 1,5 p.p. O IC ajustado de −4,3 a +1,3 p.p. não confirma benefício e inclui dano. A confunde redução absoluta e relativa; C superestima efeito com base na OR; D confunde randomização com garantir a incidência prevista; E confunde ausência de eventos no controle com risco verdadeiro zero e não considera o IC muito amplo da segurança.",
+      "releia": "PEITHO-3: Cálculo amostral; Resultados."
+    },
+    {
+      "id": "q7",
+      "tipo": "discursiva",
+      "estilo": "Estação de raciocínio clínico integrador",
+      "banca": "Faculdade · FMB–UFBA",
+      "nivel": "criar",
+      "artigos": [
+        "2026-12-26-rsi",
+        "2026-12-26-peitho3"
+      ],
+      "enunciado": "Homem de 59 anos com TEP confirmado, disfunção importante de VD e troponina elevada. Em observação monitorizada, passa a apresentar PAM de 57 mmHg apesar do suporte inicial, extremidades frias, alteração do sensório e hipoxemia grave refratária. A equipe precisa decidir sobre reperfusão e preparar via aérea por deterioração.\nConstrua um plano fundamentado em mecanismos, incluindo: (1) reclassificação do TEP e limite de extrapolação do PEITHO-3; (2) riscos da transição para pressão positiva e da indução; (3) escolha de hipnótico e preparação para colapso; (4) monitorização, reavaliação e retaguarda.",
+      "resposta": "<b>Padrão de resposta:</b> (1) agora há sinais de hipoperfusão e hipotensão com provável choque obstrutivo, a confirmar dinamicamente, não mais o cenário estável intermediário; acionar avaliação de reperfusão urgente e contraindicações/opções, sem transpor resultado do PEITHO-3 para negar resgate. Anticoagular quando possível conforme estratégia e risco. (2) VD já enfrenta pós-carga aumentada; queda de retorno venoso com pressão positiva e redução de tônus/contratilidade pela sedação podem reduzir débito e perfusão coronariana. Hipoxemia, hipercapnia e acidemia podem aumentar resistência pulmonar. (3) Evitar intubar apenas por marcadores de risco, mas não retardar se hipoxemia refratária/via aérea não protegida. Preparar equipe, suporte hemodinâmico, pré-oxigenação individualizada e plano de resgate; etomidato é opção defensável em reserva estreita, RSI encontrou colapso 17,0% versus 22,1%, sem prova de mortalidade diferente, e não estudou TEP isoladamente. Não usar bloqueador sem hipnose. (4) acompanhar pressão, perfusão, capnografia, oxigenação, eco quando viável, ajustar ventilação com cautela, instituir sedoanalgesia pós-intubação, acionar reperfusão/retaguarda conforme disponibilidade. A diretriz AHA/ACC 2026 orienta apoio circulatório disponível na intubação de TEP grave. Respostas alternativas bem justificadas são aceitáveis; não se exige uma dose ou técnica universal.",
+      "releia": "RSI: Aplicação; PEITHO-3: Limitações; Fora da curva."
+    },
+    {
+      "id": "q8",
+      "tipo": "discursiva",
+      "estilo": "Discussão de protocolo e continuidade do cuidado",
+      "banca": "Medicina · Terapia intensiva",
+      "nivel": "avaliar",
+      "artigos": [
+        "2026-12-26-rsi",
+        "2026-12-26-save-icu"
+      ],
+      "enunciado": "Após intubação de uma paciente com pneumonia hipoxêmica, a equipe escolheu etomidato e bloqueador. Nas primeiras horas ela recebe sedação intravenosa e apresenta assincronia. Um colega argumenta que o RSI mostrou que o etomidato é melhor sedativo e que portanto o SAVE-ICU torna desnecessária qualquer avaliação da estratégia de manutenção. Diferencie as perguntas dos ensaios e proponha como avaliar a sedação nas próximas horas.",
+      "resposta": "<b>Padrão de resposta:</b> O RSI comparou um hipnótico de indução (mortalidade hospitalar até 28 dias, colapso peri-intubação secundário); não testa sedação de manutenção. O SAVE-ICU avalia estratégia inalatória com adjuvantes IV versus rotina IV em insuficiência hipoxêmica já ventilada, sem superioridade em mortalidade (RR 0,98; IC95% 0,84–1,14). Identificar dor, tubo, secreções, drive, suporte e mecânica antes de aumentar sedação; definir meta de RASS e analgesia, garantir hipnose durante paralisia, avaliar necessidade de sedação profunda temporária versus alvo mais leve, monitorar pressão, ventilação, delirium e liberação quando apropriada. Volátil não é rotina, nem contraindicado universalmente; equipamento e experiência importam. PADIS 2025 dá orientação condicional para dexmedetomidina sobre propofol se sedação leve/delirium forem prioridades. Não extrapolar superioridade entre agentes ou para situações ausentes dos ensaios.",
+      "releia": "RSI e SAVE-ICU: A pergunta; Como fizeram; Aplicação clínica."
+    }
+  ]
+}
